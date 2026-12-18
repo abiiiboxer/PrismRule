@@ -16,6 +16,7 @@ $srcFile = Join-Path $root 'sources.txt'
 $cache   = Join-Path $root 'source'
 $outDir      = Join-Path $root 'Rule/Surge'
 $clashOutDir = Join-Path $root 'Rule/Clash'
+$customDir   = Join-Path $root 'custom'
 $utf8        = New-Object System.Text.UTF8Encoding($false)
 New-Item -ItemType Directory -Force $cache, $outDir, $clashOutDir | Out-Null
 
@@ -169,7 +170,7 @@ foreach ($e in $entries) {
             Members  = New-Object System.Collections.ArrayList
             Opts     = ''
             Out      = $null
-            InCount  = 0; DupCount = 0; RefAddCount = 0; SubCount = 0
+            InCount  = 0; DupCount = 0; RefAddCount = 0; CustomCount = 0; SubCount = 0
         }
     }
     [void]$groups[$gName].Members.Add($e)
@@ -203,8 +204,11 @@ foreach ($g in $ordered) {
     $g.Opts = ($o -join ',')
     $allowRef = ($noSupplement -notcontains $g.Name) -and (-not $g.External)
 
-    # 未合并且不从参考库补充的独立规则集: 原样保留, 不删任何规则
-    if ($g.Members.Count -eq 1 -and -not $allowRef) {
+    $customFile = Join-Path $customDir "$($g.Name).list"
+    $hasCustom  = Test-Path $customFile
+
+    # 未合并、不从参考库补充且无自定义规则的独立规则集: 原样保留, 不删任何规则
+    if ($g.Members.Count -eq 1 -and -not $allowRef -and -not $hasCustom) {
         $e = $g.Members[0]
         $g.InCount = $e.Rules.Count
         $g.Out = $e.Rules
@@ -253,6 +257,15 @@ foreach ($g in $ordered) {
                     $out.Add($r)
                 }
             }
+        }
+    }
+    # 最后合并 custom/<Name>.list 中的手动自定义规则 (优先级最高, 永不被剔除)
+    if ($hasCustom) {
+        $fakeCustom = [pscustomobject]@{ Cache = $customFile; Type = $g.Type }
+        foreach ($r in (Get-Rules $fakeCustom)) {
+            if (-not $local.Add($r.Key)) { continue }
+            $g.CustomCount++
+            $out.Add($r)
         }
     }
     $g.Out = $out

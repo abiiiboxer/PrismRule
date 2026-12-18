@@ -1,6 +1,12 @@
 name: Update Rules
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'custom/**'
+      - 'sources.txt'
   schedule:
     # 每天北京时间 04:00 (UTC 20:00) 自动更新
     - cron: '0 20 * * *'
