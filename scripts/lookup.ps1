@@ -12,8 +12,8 @@ foreach ($l in $conf) {
         $type = $Matches[1]; $url = $Matches[2]; $pol = $Matches[3]
         $name = [IO.Path]::GetFileName($url)
         $base = [IO.Path]::GetFileNameWithoutExtension($url)
-        $path = Join-Path $root "rule/Surge/$base/$name"
-        if (-not (Test-Path $path)) { $path = Join-Path $root "rule/Surge/$name" }
+        $path = Join-Path $root "Rule/Surge/$base/$name"
+        if (-not (Test-Path $path)) { $path = Join-Path $root "Rule/Surge/$name" }
         if (-not (Test-Path $path)) { continue }
         $dom = New-Object 'System.Collections.Generic.HashSet[string]'
         $suf = New-Object 'System.Collections.Generic.HashSet[string]'

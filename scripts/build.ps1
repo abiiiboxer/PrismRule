@@ -3,7 +3,7 @@
   - 按 [Proxy Group] 合并同类规则集; 未合并的独立规则集原样保留
   - 每个合并文件内部只做完全去重 (不做关键字/后缀覆盖删减)
   - 从 Google / Microsoft / Apple 三个大厂合集里剔除已拆分的子服务规则 (YouTube/Gemini/Copilot/GitHub/Xbox/AppleMusic/AppleTV)
-  - 生成 rule/Surge/*.list、surge_rule.conf 与 REPORT.md
+  - 生成 Rule/Surge/<Name>/<Name>.list、surge_rule.conf 与 REPORT.md
   用法: powershell -ExecutionPolicy Bypass -File scripts/build.ps1 [-NoDownload] [-RepoRaw https://raw.githubusercontent.com/<user>/<repo>/main]
 #>
 param(
@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 $root    = Split-Path $PSScriptRoot -Parent
 $srcFile = Join-Path $root 'sources.txt'
 $cache   = Join-Path $root 'source'
-$outDir  = Join-Path $root 'rule/Surge'
+$outDir  = Join-Path $root 'Rule/Surge'
 $utf8    = New-Object System.Text.UTF8Encoding($false)
 New-Item -ItemType Directory -Force $cache, $outDir | Out-Null
 
@@ -291,7 +291,7 @@ foreach ($g in $ordered) {
     [IO.File]::WriteAllText((Join-Path $gDir "$($g.Name).list"), $sb.ToString().Replace("`r`n", "`n"), $utf8)
 
     # 每个规则集目录的 README.md
-    $rawUrl = "$RepoRaw/rule/Surge/$($g.Name)/$($g.Name).list"
+    $rawUrl = "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list"
     $opt    = if ($g.Opts) { ",$($g.Opts)" } else { '' }
     $rm = New-Object System.Text.StringBuilder
     [void]$rm.AppendLine("# $($g.Name)`n")
@@ -324,7 +324,7 @@ foreach ($g in $ordered) {
 $cfg = New-Object System.Text.StringBuilder
 [void]$cfg.AppendLine('[Rule]')
 foreach ($g in $ordered) {
-    $url = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/rule/Surge/$($g.Name)/$($g.Name).list" }
+    $url = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
     $opt = if ($g.Opts) { ",$($g.Opts)" } else { '' }
     [void]$cfg.AppendLine("$($g.Type),$url,$($g.Policy)$opt,`"update-interval=86400`"")
 }
@@ -346,8 +346,8 @@ foreach ($g in $ordered) {
     if ($g.External) {
         [void]$rootRm.AppendLine("| $($g.Name) | $($g.Policy) | $($g.Type) | $($g.Out.Count) | 外部直链 | [link]($($g.Members[0].Url)) |")
     } else {
-        $dirLink = "./rule/Surge/$($g.Name)"
-        $rawUrl  = "$RepoRaw/rule/Surge/$($g.Name)/$($g.Name).list"
+        $dirLink = "./Rule/Surge/$($g.Name)"
+        $rawUrl  = "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list"
         [void]$rootRm.AppendLine("| $($g.Name) | $($g.Policy) | $($g.Type) | $($g.Out.Count) | [查看]($dirLink) | [raw]($rawUrl) |")
     }
 }

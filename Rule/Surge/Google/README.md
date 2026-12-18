@@ -1,0 +1,38 @@
+# Google
+
+- **策略组**：`谷歌服务`
+- **规则总数**：861 条
+- **更新时间**：2026-12-18 13:34:12 UTC
+- **Raw 链接**：https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Surge/Google/Google.list
+
+## Surge 配置
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Surge/Google/Google.list,谷歌服务,"update-interval=86400"
+```
+
+## 规则统计
+
+| 类型 | 数量 |
+|---|---:|
+| DOMAIN | 28 |
+| DOMAIN-KEYWORD | 7 |
+| DOMAIN-SUFFIX | 786 |
+| IP-CIDR | 28 |
+| PROCESS-NAME | 8 |
+| URL-REGEX | 1 |
+| USER-AGENT | 3 |
+| **TOTAL** | **861** |
+
+## 来源列表
+
+- [Google](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Google/Google.list)
+- [GoogleDrive](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/GoogleDrive/GoogleDrive.list)
+- [GoogleVoice](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/GoogleVoice/GoogleVoice.list)
+- [Chromecast](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Chromecast/Chromecast.list)
+- [GoogleFCM](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/GoogleFCM/GoogleFCM.list)
+- [GoogleEarth](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/GoogleEarth/GoogleEarth.list)
+
+> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **100** 条规则。
+
+> 已剔除拆分至其他策略组的子服务规则（YouTube / YouTubeMusic / Gemini）共 **181** 条。
