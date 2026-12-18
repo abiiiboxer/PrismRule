@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout PrismRule
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
 
       - name: Clone reference repositories
         run: |
