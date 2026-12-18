@@ -43,8 +43,8 @@ $policyName = @{
 }
 # DIRECT 与 全球直连 合并为同一个出口
 $policyAlias = @{ 'DIRECT' = '全球直连' }
-# 只合并这两个仓库的规则; 其他外部仓库 (如 VirgilClyne) 保持原链接
-$mergeOwners = @('conbbyn', 'laobanbiefangcu')
+# 仅保留外部直链、不托管到本库的规则集名 (其余加进 sources.txt 的上游都会托管到本库并定时更新)
+$externalOnly = @('ASN.China')
 # 保持独立的规则集 (不并入合集, 原样保留): DouYin 必须在 TikTok 前且带 extended-matching; ChinaMax_Domain 是大型 DOMAIN-SET
 $keepSoloNames = @('DouYin', 'ChinaMax_Domain')
 
@@ -154,10 +154,10 @@ foreach ($e in $entries) {
     $byName[$e.Name] = $e
 }
 
-# ---------------------------------------------------------------- 4. group by [Proxy Group]
+# ---------------------------------------------------------------- 4. group by [Proxy Group] + 自动发现 custom/ 中新建的纯手工独立规则集
 $groups = @{}
 foreach ($e in $entries) {
-    $external = ($mergeOwners -notcontains $e.Owner)
+    $external = ($externalOnly -contains $e.Name)
     $keepSolo = $external -or ($keepSoloNames -contains $e.Name)
     $gName = if ($keepSolo) { $e.Name } elseif ($policyName.ContainsKey($e.Canon)) { $policyName[$e.Canon] } else { $e.Name }
     if (-not $groups.ContainsKey($gName)) {
@@ -176,6 +176,32 @@ foreach ($e in $entries) {
     [void]$groups[$gName].Members.Add($e)
 }
 
+# 扫描 custom/*.list: 如果出现尚未在 sources.txt 中定义的新文件名且含有效规则, 自动作为独立规则集生成目录
+if (Test-Path $customDir) {
+    foreach ($cf in (Get-ChildItem $customDir -Filter *.list)) {
+        $cName = $cf.BaseName
+        if ($groups.ContainsKey($cName)) { continue }
+        $rawLines = [IO.File]::ReadAllLines($cf.FullName, $utf8)
+        $hasRule = @($rawLines | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith('#') -and -not $_.Trim().StartsWith('//') }).Count -gt 0
+        if (-not $hasRule) { continue }
+        $cPolicy = $cName
+        foreach ($rl in $rawLines) {
+            if ($rl -match '^#\s*POLICY:\s*(.+)$') { $cPolicy = $Matches[1].Trim(); break }
+        }
+        $groups[$cName] = [pscustomobject]@{
+            Name     = $cName
+            Policy   = $cPolicy
+            External = $false
+            KeepSolo = $true
+            Type     = 'RULE-SET'
+            Members  = New-Object System.Collections.ArrayList
+            Opts     = ''
+            Out      = $null
+            InCount  = 0; DupCount = 0; RefAddCount = 0; CustomCount = 0; SubCount = 0
+        }
+    }
+}
+
 # 先为需要补充的来源列表计算「原始 + 参考库」全集 (用于大厂剔除子服务时也覆盖参考库新增的子服务规则)
 function Get-SourceWithRefs($srcEntry, [bool]$allowRef) {
     $all = New-Object System.Collections.Generic.List[object]
@@ -192,10 +218,19 @@ function Get-SourceWithRefs($srcEntry, [bool]$allowRef) {
     return , $all
 }
 
-# 排序
+# 排序 (已知顺序在前; 新增独立规则集排在 ChinaMax_Domain / ASN.China 之前)
 $ordered = New-Object System.Collections.ArrayList
-foreach ($n in $groupOrder) { if ($groups.ContainsKey($n)) { [void]$ordered.Add($groups[$n]) } }
-foreach ($n in $groups.Keys) { if ($groupOrder -notcontains $n) { [void]$ordered.Add($groups[$n]) } }
+$tailAnchor = @('ChinaMax_Domain', 'ASN.China')
+foreach ($n in $groupOrder) {
+    if ($tailAnchor -contains $n) { continue }
+    if ($groups.ContainsKey($n)) { [void]$ordered.Add($groups[$n]) }
+}
+foreach ($n in ($groups.Keys | Sort-Object)) {
+    if ($groupOrder -notcontains $n) { [void]$ordered.Add($groups[$n]) }
+}
+foreach ($n in $tailAnchor) {
+    if ($groups.ContainsKey($n)) { [void]$ordered.Add($groups[$n]) }
+}
 
 # ---------------------------------------------------------------- 5. merge (组内去重 + 参考库补充 + 大厂剔除子服务; 不补充的独立集原样保留)
 $subDetails = @{}
