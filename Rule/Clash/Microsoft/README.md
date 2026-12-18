@@ -3,8 +3,8 @@
 - **策略组**：`微软服务`
 - **Behavior**：`classical`
 - **规则总数**：1048 条
-- **更新时间**：2026-12-18 13:36:51 UTC
-- **Raw 链接**：https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml
+- **更新时间**：2026-12-18 13:44:06 UTC
+- **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml
 
 ## Clash / Mihomo 配置
 
@@ -13,7 +13,7 @@ rule-providers:
   Microsoft:
     type: http
     behavior: classical
-    url: "https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml"
+    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml"
     path: ./ruleset/Microsoft.yaml
     interval: 86400
 

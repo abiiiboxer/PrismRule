@@ -3,8 +3,8 @@
 - **策略组**：`数字游戏`
 - **Behavior**：`classical`
 - **规则总数**：1526 条
-- **更新时间**：2026-12-18 13:36:51 UTC
-- **Raw 链接**：https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Clash/Game/Game.yaml
+- **更新时间**：2026-12-18 13:44:06 UTC
+- **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Game/Game.yaml
 
 ## Clash / Mihomo 配置
 
@@ -13,7 +13,7 @@ rule-providers:
   Game:
     type: http
     behavior: classical
-    url: "https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Clash/Game/Game.yaml"
+    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Game/Game.yaml"
     path: ./ruleset/Game.yaml
     interval: 86400
 

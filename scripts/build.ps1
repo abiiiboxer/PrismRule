@@ -8,7 +8,7 @@
 #>
 param(
     [switch]$NoDownload,
-    [string]$RepoRaw = 'https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main'
+    [string]$RepoRaw = 'https://raw.githubusercontent.com/conbbyn/PrismRule/main'
 )
 $ErrorActionPreference = 'Stop'
 $root    = Split-Path $PSScriptRoot -Parent

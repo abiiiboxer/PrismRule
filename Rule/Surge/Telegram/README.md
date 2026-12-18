@@ -2,13 +2,13 @@
 
 - **策略组**：`电报信息`
 - **规则总数**：78 条
-- **更新时间**：2026-12-18 13:36:51 UTC
-- **Raw 链接**：https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Surge/Telegram/Telegram.list
+- **更新时间**：2026-12-18 13:44:06 UTC
+- **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Telegram/Telegram.list
 
 ## Surge 配置
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Surge/Telegram/Telegram.list,电报信息,"update-interval=86400"
+RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Telegram/Telegram.list,电报信息,"update-interval=86400"
 ```
 
 ## 规则统计

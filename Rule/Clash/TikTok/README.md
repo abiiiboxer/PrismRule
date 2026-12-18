@@ -3,8 +3,8 @@
 - **策略组**：`国外抖音`
 - **Behavior**：`classical`
 - **规则总数**：75 条
-- **更新时间**：2026-12-18 13:36:51 UTC
-- **Raw 链接**：https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml
+- **更新时间**：2026-12-18 13:44:06 UTC
+- **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml
 
 ## Clash / Mihomo 配置
 
@@ -13,7 +13,7 @@ rule-providers:
   TikTok:
     type: http
     behavior: classical
-    url: "https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml"
+    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml"
     path: ./ruleset/TikTok.yaml
     interval: 86400
 
