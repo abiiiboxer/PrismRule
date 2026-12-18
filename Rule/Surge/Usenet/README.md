@@ -2,7 +2,7 @@
 
 - **策略组**：`Usenet`
 - **规则总数**：11 条
-- **更新时间**：2026-12-18 13:44:06 UTC
+- **更新时间**：2026-12-18 13:49:18 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Usenet/Usenet.list
 
 ## Surge 配置

@@ -1,7 +1,7 @@
 # NAME: Music
 # POLICY: 无损音乐
 # BEHAVIOR: classical
-# UPDATED: 2026-12-18 13:44:06 UTC
+# UPDATED: 2026-12-18 13:49:18 UTC
 # DOMAIN: 13
 # DOMAIN-KEYWORD: 4
 # DOMAIN-SUFFIX: 76
@@ -9,102 +9,102 @@
 # PROCESS-NAME: 2
 # TOTAL: 99
 payload:
-  - DOMAIN,aod.itunes.apple.com
+  - DOMAIN,audio4-ak-spotify-com.akamaized.net
   - DOMAIN,aod-ssl.itunes.apple.com
-  - DOMAIN,streamingaudio.itunes.apple.com
+  - DOMAIN,aod.itunes.apple.com
   - DOMAIN,audio-ssl.itunes.apple.com
-  - DOMAIN,mvod.itunes.apple.com
-  - DOMAIN,amp-api-edge.media.apple.com
   - DOMAIN,audio.itunes.apple.com
-  - DOMAIN,heads-ak-spotify-com.akamaized.net
-  - DOMAIN,spotify.com.edgesuite.net
+  - DOMAIN,mvod.itunes.apple.com
+  - DOMAIN,streamingaudio.itunes.apple.com
+  - DOMAIN,amp-api-edge.media.apple.com
   - DOMAIN,spotify.map.fastly.net
   - DOMAIN,cdn-spotify-experiments.conductrics.com
+  - DOMAIN,heads-ak-spotify-com.akamaized.net
+  - DOMAIN,spotify.com.edgesuite.net
   - DOMAIN,spotify.map.fastlylb.net
-  - DOMAIN,audio4-ak-spotify-com.akamaized.net
   - DOMAIN-SUFFIX,qobuz.net
-  - DOMAIN-SUFFIX,qobuz.ro
-  - DOMAIN-SUFFIX,qobuz.org
   - DOMAIN-SUFFIX,qobuz.lu
-  - DOMAIN-SUFFIX,qobuz.pl
   - DOMAIN-SUFFIX,qobuz.lt
-  - DOMAIN-SUFFIX,qobuz.com
-  - DOMAIN-SUFFIX,qobuz.de
-  - DOMAIN-SUFFIX,qobuz.eu
-  - DOMAIN-SUFFIX,qobuz.ca
-  - DOMAIN-SUFFIX,qobuz.ch
-  - DOMAIN-SUFFIX,qobuz.co.uk
-  - DOMAIN-SUFFIX,qobuz.hk
-  - DOMAIN-SUFFIX,qobuz.info
   - DOMAIN-SUFFIX,qobuz.it
-  - DOMAIN-SUFFIX,qobuz.fi
-  - DOMAIN-SUFFIX,qobuz.fr
+  - DOMAIN-SUFFIX,qobuz.info
+  - DOMAIN-SUFFIX,qobuz.com
+  - DOMAIN-SUFFIX,qobuz.ch
+  - DOMAIN-SUFFIX,qobuz.hk
+  - DOMAIN-SUFFIX,qobuz.org
   - DOMAIN-SUFFIX,qobuz.gr
-  - DOMAIN-SUFFIX,applemusic.co
-  - DOMAIN-SUFFIX,applemusic.com.au
-  - DOMAIN-SUFFIX,applemusic.hamburg
-  - DOMAIN-SUFFIX,spotify.link
-  - DOMAIN-SUFFIX,spotifyforvendors.com
-  - DOMAIN-SUFFIX,applemusic.berlin
-  - DOMAIN-SUFFIX,musickit.net
-  - DOMAIN-SUFFIX,wwwapplemusic.com
-  - DOMAIN-SUFFIX,soundcloud.cloud
-  - DOMAIN-SUFFIX,applemusic.wang
-  - DOMAIN-SUFFIX,applemusicconnect.com
-  - DOMAIN-SUFFIX,applemusicfestival.com
-  - DOMAIN-SUFFIX,quobuz.com
-  - DOMAIN-SUFFIX,quobuz.fr
-  - DOMAIN-SUFFIX,static-qobuz.com
-  - DOMAIN-SUFFIX,qobuz.se
-  - DOMAIN-SUFFIX,qobuz.tv
+  - DOMAIN-SUFFIX,qobuz.fr
+  - DOMAIN-SUFFIX,qobuz.fi
+  - DOMAIN-SUFFIX,qobuz.eu
+  - DOMAIN-SUFFIX,qobuz.de
+  - DOMAIN-SUFFIX,qobuz.co.uk
+  - DOMAIN-SUFFIX,qobuz.pl
   - DOMAIN-SUFFIX,qobuz.us
-  - DOMAIN-SUFFIX,soundcloud.com
-  - DOMAIN-SUFFIX,lifeatspotify.com
+  - DOMAIN-SUFFIX,qobuz.se
+  - DOMAIN-SUFFIX,musickit.net
+  - DOMAIN-SUFFIX,applemusicfestival.com
+  - DOMAIN-SUFFIX,applemusicconnect.com
+  - DOMAIN-SUFFIX,applemusic.wang
+  - DOMAIN-SUFFIX,applemusic.hamburg
+  - DOMAIN-SUFFIX,applemusic.com.au
+  - DOMAIN-SUFFIX,applemusic.co
+  - DOMAIN-SUFFIX,applemusic.berlin
+  - DOMAIN-SUFFIX,spotifyforvendors.com
+  - DOMAIN-SUFFIX,spotify.link
   - DOMAIN-SUFFIX,spotify.com.edgesuite.net
-  - DOMAIN-SUFFIX,p-cdn.us
-  - DOMAIN-SUFFIX,pandora.com
+  - DOMAIN-SUFFIX,lifeatspotify.com
+  - DOMAIN-SUFFIX,soundcloud.com
   - DOMAIN-SUFFIX,sndcdn.com
-  - DOMAIN-SUFFIX,spotifycodes.com
-  - DOMAIN-SUFFIX,spotifyforbrands.com
-  - DOMAIN-SUFFIX,spotifycharts.com
-  - DOMAIN-SUFFIX,spotifycdn.com
-  - DOMAIN-SUFFIX,spotifycdn.net
-  - DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net
-  - DOMAIN-SUFFIX,tospotify.com
-  - DOMAIN-SUFFIX,spotilocal.com
-  - DOMAIN-SUFFIX,spotifyjobs.com
-  - DOMAIN-SUFFIX,spotifynewsroom.jp
-  - DOMAIN-SUFFIX,scdn.co
-  - DOMAIN-SUFFIX,spoti.fi
-  - DOMAIN-SUFFIX,pscdn.co
-  - DOMAIN-SUFFIX,byspotify.com
-  - DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net
-  - DOMAIN-SUFFIX,spotify.com
-  - DOMAIN-SUFFIX,spotify.design
-  - DOMAIN-SUFFIX,spotify.app.link
-  - DOMAIN-SUFFIX,spotify-com.akamaized.net
-  - DOMAIN-SUFFIX,spotify-everywhere.com
-  - DOMAIN-SUFFIX,qobuz.be
-  - DOMAIN-SUFFIX,blobstore.apple.com
-  - DOMAIN-SUFFIX,wimpmusic.com
-  - DOMAIN-SUFFIX,qobuz.at
-  - DOMAIN-SUFFIX,music.apple.com
-  - DOMAIN-SUFFIX,cobuzz.fr
-  - DOMAIN-SUFFIX,kobuz.fr
-  - DOMAIN-SUFFIX,cobeuz.fr
-  - DOMAIN-SUFFIX,cobuz.fr
-  - DOMAIN-SUFFIX,tidalhifi.com
-  - DOMAIN-SUFFIX,tidal.com
-  - DOMAIN-SUFFIX,tidal-cms.s3.amazonaws.com
-  - DOMAIN-SUFFIX,applemusic.com
+  - DOMAIN-SUFFIX,pandora.com
+  - DOMAIN-SUFFIX,p-cdn.us
+  - DOMAIN-SUFFIX,static-qobuz.com
+  - DOMAIN-SUFFIX,quobuz.fr
+  - DOMAIN-SUFFIX,quobuz.com
+  - DOMAIN-SUFFIX,qobuz.ca
+  - DOMAIN-SUFFIX,qobuz.tv
+  - DOMAIN-SUFFIX,qobuz.ro
   - DOMAIN-SUFFIX,qobuz.biz
+  - DOMAIN-SUFFIX,qobuz.at
+  - DOMAIN-SUFFIX,wwwapplemusic.com
+  - DOMAIN-SUFFIX,qobuz.be
+  - DOMAIN-SUFFIX,spotifyjobs.com
+  - DOMAIN-SUFFIX,spotifyforbrands.com
+  - DOMAIN-SUFFIX,spotifycodes.com
+  - DOMAIN-SUFFIX,spotifycharts.com
+  - DOMAIN-SUFFIX,spotifycdn.net
+  - DOMAIN-SUFFIX,spotifycdn.com
+  - DOMAIN-SUFFIX,spotify.design
+  - DOMAIN-SUFFIX,spotifynewsroom.jp
+  - DOMAIN-SUFFIX,spotify.com
+  - DOMAIN-SUFFIX,spotify-everywhere.com
+  - DOMAIN-SUFFIX,spotify-com.akamaized.net
+  - DOMAIN-SUFFIX,spoti.fi
+  - DOMAIN-SUFFIX,scdn.co
+  - DOMAIN-SUFFIX,pscdn.co
+  - DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net
+  - DOMAIN-SUFFIX,byspotify.com
+  - DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net
+  - DOMAIN-SUFFIX,spotify.app.link
+  - DOMAIN-SUFFIX,spotilocal.com
+  - DOMAIN-SUFFIX,soundcloud.cloud
+  - DOMAIN-SUFFIX,blobstore.apple.com
+  - DOMAIN-SUFFIX,kobuz.fr
+  - DOMAIN-SUFFIX,cobuzz.fr
+  - DOMAIN-SUFFIX,cobuz.fr
+  - DOMAIN-SUFFIX,cobeuz.fr
+  - DOMAIN-SUFFIX,tidal-cms.s3.amazonaws.com
+  - DOMAIN-SUFFIX,tidal.com
+  - DOMAIN-SUFFIX,applemusic.com
+  - DOMAIN-SUFFIX,tidalhifi.com
+  - DOMAIN-SUFFIX,wimpmusic.com
+  - DOMAIN-SUFFIX,music.apple.com
+  - DOMAIN-SUFFIX,tospotify.com
+  - DOMAIN-KEYWORD,spotify.com
   - DOMAIN-KEYWORD,-spotify-com
   - DOMAIN-KEYWORD,spotify
   - DOMAIN-KEYWORD,-spotify-
-  - DOMAIN-KEYWORD,spotify.com
   - PROCESS-NAME,Music
   - PROCESS-NAME,com.spotify.music
-  - IP-CIDR,52.211.1.180/32,no-resolve
-  - IP-CIDR,104.154.127.126/32,no-resolve
   - IP-CIDR,99.81.97.56/32,no-resolve
   - IP-CIDR,35.186.224.47/32,no-resolve
+  - IP-CIDR,104.154.127.126/32,no-resolve
+  - IP-CIDR,52.211.1.180/32,no-resolve
