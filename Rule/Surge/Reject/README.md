@@ -2,7 +2,7 @@
 
 - **策略组**：`REJECT-NO-DROP`
 - **规则总数**：49 条
-- **更新时间**：2026-12-18 13:57:17 UTC
+- **更新时间**：2026-12-18 13:59:49 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Reject/Reject.list
 
 ## Surge 配置

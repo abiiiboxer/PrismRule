@@ -3,7 +3,7 @@
 - **策略组**：`电报信息`
 - **Behavior**：`classical`
 - **规则总数**：77 条
-- **更新时间**：2026-12-18 13:57:17 UTC
+- **更新时间**：2026-12-18 13:59:49 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml
 
 ## Clash / Mihomo 配置

@@ -1,8 +1,8 @@
 # Usenet
 
 - **策略组**：`Usenet`
-- **规则总数**：11 条
-- **更新时间**：2026-12-18 13:57:17 UTC
+- **规则总数**：10 条
+- **更新时间**：2026-12-18 13:59:49 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Usenet/Usenet.list
 
 ## Surge 配置
@@ -16,8 +16,8 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Use
 | 类型 | 数量 |
 |---|---:|
 | DOMAIN-KEYWORD | 2 |
-| DOMAIN-SUFFIX | 9 |
-| **TOTAL** | **11** |
+| DOMAIN-SUFFIX | 8 |
+| **TOTAL** | **10** |
 
 ## 来源列表
 
