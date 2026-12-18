@@ -1,0 +1,9 @@
+# Local caches, reference clones, backups, and temporary scratch files
+source/
+ref/
+backup/
+rule.txt
+\[Proxy Group\].txt
+DIFF_REPORT.md
+scripts/download.ps1
+scripts/compare_refs.ps1

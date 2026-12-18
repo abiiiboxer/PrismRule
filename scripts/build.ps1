@@ -1,0 +1,379 @@
+﻿<#
+  Surge RULE-SET merger
+  - 按 [Proxy Group] 合并同类规则集; 未合并的独立规则集原样保留
+  - 每个合并文件内部只做完全去重 (不做关键字/后缀覆盖删减)
+  - 从 Google / Microsoft / Apple 三个大厂合集里剔除已拆分的子服务规则 (YouTube/Gemini/Copilot/GitHub/Xbox/AppleMusic/AppleTV)
+  - 生成 rule/Surge/*.list、surge_rule.conf 与 REPORT.md
+  用法: powershell -ExecutionPolicy Bypass -File scripts/build.ps1 [-NoDownload] [-RepoRaw https://raw.githubusercontent.com/<user>/<repo>/main]
+#>
+param(
+    [switch]$NoDownload,
+    [string]$RepoRaw = 'https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main'
+)
+$ErrorActionPreference = 'Stop'
+$root    = Split-Path $PSScriptRoot -Parent
+$srcFile = Join-Path $root 'sources.txt'
+$cache   = Join-Path $root 'source'
+$outDir  = Join-Path $root 'rule/Surge'
+$utf8    = New-Object System.Text.UTF8Encoding($false)
+New-Item -ItemType Directory -Force $cache, $outDir | Out-Null
+
+# 策略组 -> 输出文件名
+$policyName = @{
+    'REJECT-NO-DROP' = 'Reject'
+    '国外抖音'       = 'TikTok'
+    '油管视频'       = 'YouTube'
+    '人工智能'       = 'AI'
+    '节点选择'       = 'Proxy'
+    '环球影视'       = 'GlobalMedia'
+    '无损音乐'       = 'Music'
+    '电报信息'       = 'Telegram'
+    '苹果服务'       = 'Apple'
+    '数字游戏'       = 'Game'
+    '测速软件'       = 'Speedtest'
+    '金融交易'       = 'Finance'
+    '微软服务'       = 'Microsoft'
+    '谷歌服务'       = 'Google'
+    '全球拦截'       = 'Block'
+    'Usenet'         = 'Usenet'
+    'PT下载'         = 'PrivateTracker'
+    '全球直连'       = 'Direct'
+}
+# DIRECT 与 全球直连 合并为同一个出口
+$policyAlias = @{ 'DIRECT' = '全球直连' }
+# 只合并这两个仓库的规则; 其他外部仓库 (如 VirgilClyne) 保持原链接
+$mergeOwners = @('conbbyn', 'laobanbiefangcu')
+# 保持独立的规则集 (不并入合集, 原样保留): DouYin 必须在 TikTok 前且带 extended-matching; ChinaMax_Domain 是大型 DOMAIN-SET
+$keepSoloNames = @('DouYin', 'ChinaMax_Domain')
+
+# 不从参考库 (MultiClientProxyCore / SynlenceRule) 补充的规则集
+$noSupplement = @('Speedtest', 'Proxy', 'Block', 'Reject', 'Usenet', 'ChinaMax_Domain', 'ASN.China')
+
+# 从大厂合集中剔除已拆分的子服务规则 (父组名 -> 子来源文件名列表)
+$subtractFrom = @{
+    'Google'    = @('YouTube', 'YouTubeMusic', 'Gemini')
+    'Microsoft' = @('Copilot', 'GitHub', 'Xbox')
+    'Apple'     = @('AppleMusic', 'AppleTV')
+}
+
+# 输出 [Rule] 的顺序 (具体分流在前, 通用大厂与直连在后)
+$groupOrder = @(
+    'Reject', 'DouYin', 'TikTok', 'YouTube', 'AI', 'Proxy',
+    'GlobalMedia', 'Music', 'Telegram', 'Apple', 'Game',
+    'Speedtest', 'Finance', 'Microsoft', 'Google',
+    'Block', 'Usenet', 'PrivateTracker', 'Direct',
+    'ChinaMax_Domain', 'ASN.China'
+)
+
+# ---------------------------------------------------------------- 1. parse sources.txt
+$lines   = [IO.File]::ReadAllLines($srcFile, $utf8)
+$entries = New-Object System.Collections.ArrayList
+$tailComments = @()
+$tailRules    = @()
+$re = '^(?<c>#\s*)?(?<type>RULE-SET|DOMAIN-SET),(?<url>[^,]+),(?<policy>[^,]+)(?<opts>.*)$'
+for ($i = 0; $i -lt $lines.Count; $i++) {
+    $l = $lines[$i].Trim()
+    if (-not $l) { continue }
+    $m = [regex]::Match($l, $re)
+    if ($m.Success -and -not $m.Groups['c'].Success) {
+        $opts = @($m.Groups['opts'].Value.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ -and $_ -notmatch 'update-interval' })
+        $url  = $m.Groups['url'].Value
+        $seg  = ([Uri]$url).AbsolutePath.Trim('/').Split('/')
+        $file = [Uri]::UnescapeDataString($seg[-1])
+        $name = [IO.Path]::GetFileNameWithoutExtension($file)
+        $pol  = $m.Groups['policy'].Value
+        $canon = if ($policyAlias.ContainsKey($pol)) { $policyAlias[$pol] } else { $pol }
+        $e = [pscustomobject]@{
+            Line = $i + 1; Type = $m.Groups['type'].Value; Url = $url
+            Policy = $pol; Canon = $canon; Opts = ($opts -join ',')
+            Owner = $seg[0]; File = $file; Name = $name
+            Cache = Join-Path $cache ('{0:D3}_{1}_{2}' -f ($i + 1), $seg[0], $file)
+            Rules = $null
+        }
+        [void]$entries.Add($e)
+    } elseif ($l.StartsWith('#')) {
+        $tailComments += $l
+    } else {
+        $tailRules += $l
+    }
+}
+
+# ---------------------------------------------------------------- 2. download
+if (-not $NoDownload) {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    foreach ($e in $entries) {
+        for ($try = 1; $try -le 3; $try++) {
+            try { Invoke-WebRequest -Uri $e.Url -OutFile $e.Cache -UseBasicParsing -TimeoutSec 60; break }
+            catch { if ($try -eq 3) { throw "下载失败: $($e.Url) $_" }; Start-Sleep 3 }
+        }
+    }
+}
+
+# ---------------------------------------------------------------- 3. load rules
+function Get-Rules($e) {
+    $raw = [IO.File]::ReadAllLines($e.Cache, $utf8)
+    $list = New-Object System.Collections.Generic.List[object]
+    foreach ($r in $raw) {
+        $t = $r.Trim()
+        if (-not $t -or $t.StartsWith('#') -or $t.StartsWith('//')) { continue }
+        $body = ($t -replace '\s*//.*$', '').Trim()
+        if (-not $body) { continue }
+        if ($e.Type -eq 'DOMAIN-SET') {
+            if ($body.StartsWith('.')) { $type = 'DOMAIN-SUFFIX'; $val = $body.Substring(1) } else { $type = 'DOMAIN'; $val = $body }
+            $text = "$type,$val"
+        } else {
+            $p = $body.Split(',')
+            $type = $p[0].Trim().ToUpper()
+            $val  = if ($p.Count -gt 1) { $p[1].Trim() } else { '' }
+            $text = $t
+            if ($type -in 'AND', 'OR', 'NOT') { $val = $body }
+        }
+        if ($type -in 'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD') { $val = $val.ToLower() }
+        $list.Add([pscustomobject]@{ Type = $type; Val = $val; Text = $text; Key = "$type,$val" })
+    }
+    return , $list
+}
+# 索引本地参考库 (MultiClientProxyCore / SynlenceRule)
+$refMaps = @()
+foreach ($rd in @((Join-Path $root 'ref\MultiClientProxyCore\rules\Surge'), (Join-Path $root 'ref\SynlenceRule\Rules\Surge'))) {
+    if (Test-Path $rd) {
+        $m = @{}
+        Get-ChildItem $rd -Recurse -Filter *.list | ForEach-Object {
+            $k = $_.BaseName.ToLower()
+            if (-not $m.ContainsKey($k)) { $m[$k] = $_.FullName }
+        }
+        $refMaps += $m
+    }
+}
+
+$byName = @{}
+foreach ($e in $entries) {
+    $e.Rules = Get-Rules $e
+    $byName[$e.Name] = $e
+}
+
+# ---------------------------------------------------------------- 4. group by [Proxy Group]
+$groups = @{}
+foreach ($e in $entries) {
+    $external = ($mergeOwners -notcontains $e.Owner)
+    $keepSolo = $external -or ($keepSoloNames -contains $e.Name)
+    $gName = if ($keepSolo) { $e.Name } elseif ($policyName.ContainsKey($e.Canon)) { $policyName[$e.Canon] } else { $e.Name }
+    if (-not $groups.ContainsKey($gName)) {
+        $groups[$gName] = [pscustomobject]@{
+            Name     = $gName
+            Policy   = if ($keepSolo) { $e.Policy } else { $e.Canon }
+            External = $external
+            KeepSolo = $keepSolo
+            Type     = if ($keepSolo) { $e.Type } else { 'RULE-SET' }
+            Members  = New-Object System.Collections.ArrayList
+            Opts     = ''
+            Out      = $null
+            InCount  = 0; DupCount = 0; RefAddCount = 0; SubCount = 0
+        }
+    }
+    [void]$groups[$gName].Members.Add($e)
+}
+
+# 先为需要补充的来源列表计算「原始 + 参考库」全集 (用于大厂剔除子服务时也覆盖参考库新增的子服务规则)
+function Get-SourceWithRefs($srcEntry, [bool]$allowRef) {
+    $all = New-Object System.Collections.Generic.List[object]
+    foreach ($r in $srcEntry.Rules) { $all.Add($r) }
+    if ($allowRef -and $refMaps.Count) {
+        $sk = $srcEntry.Name.ToLower()
+        foreach ($rm in $refMaps) {
+            if ($rm.ContainsKey($sk)) {
+                $fake = [pscustomobject]@{ Cache = $rm[$sk]; Type = $srcEntry.Type }
+                foreach ($r in (Get-Rules $fake)) { $all.Add($r) }
+            }
+        }
+    }
+    return , $all
+}
+
+# 排序
+$ordered = New-Object System.Collections.ArrayList
+foreach ($n in $groupOrder) { if ($groups.ContainsKey($n)) { [void]$ordered.Add($groups[$n]) } }
+foreach ($n in $groups.Keys) { if ($groupOrder -notcontains $n) { [void]$ordered.Add($groups[$n]) } }
+
+# ---------------------------------------------------------------- 5. merge (组内去重 + 参考库补充 + 大厂剔除子服务; 不补充的独立集原样保留)
+$subDetails = @{}
+foreach ($g in $ordered) {
+    $o = @($g.Members | ForEach-Object { if ($_.Opts) { $_.Opts.Split(',') } } | Where-Object { $_ } | Select-Object -Unique)
+    $g.Opts = ($o -join ',')
+    $allowRef = ($noSupplement -notcontains $g.Name) -and (-not $g.External)
+
+    # 未合并且不从参考库补充的独立规则集: 原样保留, 不删任何规则
+    if ($g.Members.Count -eq 1 -and -not $allowRef) {
+        $e = $g.Members[0]
+        $g.InCount = $e.Rules.Count
+        $g.Out = $e.Rules
+        continue
+    }
+
+    # 准备大厂要剔除的子服务规则集合 (含参考库中子服务的新增规则)
+    $subKeys = New-Object 'System.Collections.Generic.HashSet[string]'
+    $subDoms = New-Object 'System.Collections.Generic.HashSet[string]'
+    if ($subtractFrom.ContainsKey($g.Name)) {
+        foreach ($childName in $subtractFrom[$g.Name]) {
+            if (-not $byName.ContainsKey($childName)) { continue }
+            $childRules = Get-SourceWithRefs $byName[$childName] $true
+            foreach ($r in $childRules) {
+                [void]$subKeys.Add($r.Key)
+                if ($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') { [void]$subDoms.Add($r.Val) }
+            }
+        }
+    }
+
+    $local   = New-Object 'System.Collections.Generic.HashSet[string]'
+    $out     = New-Object System.Collections.Generic.List[object]
+    $removed = New-Object System.Collections.Generic.List[string]
+    # 先加载原始来源规则
+    foreach ($e in $g.Members) {
+        foreach ($r in $e.Rules) {
+            $g.InCount++
+            if (-not $local.Add($r.Key)) { $g.DupCount++; continue }
+            $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
+            if ($hitSub) { $g.SubCount++; $removed.Add($r.Text); continue }
+            $out.Add($r)
+        }
+    }
+    # 再补充参考库 (MCP + SynlenceRule) 中的新增规则
+    if ($allowRef -and $refMaps.Count) {
+        foreach ($e in $g.Members) {
+            $sk = $e.Name.ToLower()
+            foreach ($rm in $refMaps) {
+                if (-not $rm.ContainsKey($sk)) { continue }
+                $fake = [pscustomobject]@{ Cache = $rm[$sk]; Type = $e.Type }
+                foreach ($r in (Get-Rules $fake)) {
+                    if (-not $local.Add($r.Key)) { continue }
+                    $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
+                    if ($hitSub) { $g.SubCount++; $removed.Add($r.Text); continue }
+                    $g.RefAddCount++
+                    $out.Add($r)
+                }
+            }
+        }
+    }
+    $g.Out = $out
+    if ($removed.Count) { $subDetails[$g.Name] = $removed }
+}
+
+# ---------------------------------------------------------------- 6. write rule/Surge/<Name>/<Name>.list + README.md
+Get-ChildItem $outDir -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+$stamp = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss') + ' UTC'
+$repoBlob = ($RepoRaw -replace '^https://raw\.githubusercontent\.com/([^/]+/[^/]+)/(.+)$', 'https://github.com/$1/tree/$2')
+foreach ($g in $ordered) {
+    if ($g.External) { continue }   # 外部仓库保持原链接, 不复制到本库
+    $isDS = ($g.Type -eq 'DOMAIN-SET')
+    $gDir = Join-Path $outDir $g.Name
+    New-Item -ItemType Directory -Force $gDir | Out-Null
+
+    # 统计各类型规则条数
+    $typeCounts = [ordered]@{}
+    foreach ($r in $g.Out) {
+        if ($typeCounts.Contains($r.Type)) { $typeCounts[$r.Type]++ } else { $typeCounts[$r.Type] = 1 }
+    }
+
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.AppendLine("# NAME: $($g.Name)")
+    [void]$sb.AppendLine("# POLICY: $($g.Policy)")
+    [void]$sb.AppendLine("# UPDATED: $stamp")
+    foreach ($tk in ($typeCounts.Keys | Sort-Object)) { [void]$sb.AppendLine("# ${tk}: $($typeCounts[$tk])") }
+    [void]$sb.AppendLine("# TOTAL: $($g.Out.Count)")
+    foreach ($e in $g.Members) { [void]$sb.AppendLine("# SOURCE: $($e.Url)") }
+    if ($isDS) {
+        foreach ($r in $g.Out) { if ($r.Type -eq 'DOMAIN-SUFFIX') { [void]$sb.AppendLine('.' + $r.Val) } else { [void]$sb.AppendLine($r.Val) } }
+    } else {
+        $typeOrd = @{ 'DOMAIN' = 0; 'DOMAIN-SUFFIX' = 1; 'DOMAIN-KEYWORD' = 2; 'DOMAIN-WILDCARD' = 3 }
+        $sorted = $g.Out | Sort-Object @{ e = { if ($typeOrd.ContainsKey($_.Type)) { $typeOrd[$_.Type] } elseif ($_.Type -match '^IP') { 9 } else { 5 } } }, @{ e = { $_.Type } }
+        foreach ($r in $sorted) { [void]$sb.AppendLine($r.Text) }
+    }
+    [IO.File]::WriteAllText((Join-Path $gDir "$($g.Name).list"), $sb.ToString().Replace("`r`n", "`n"), $utf8)
+
+    # 每个规则集目录的 README.md
+    $rawUrl = "$RepoRaw/rule/Surge/$($g.Name)/$($g.Name).list"
+    $opt    = if ($g.Opts) { ",$($g.Opts)" } else { '' }
+    $rm = New-Object System.Text.StringBuilder
+    [void]$rm.AppendLine("# $($g.Name)`n")
+    [void]$rm.AppendLine("- **策略组**：``$($g.Policy)``")
+    [void]$rm.AppendLine("- **规则总数**：$($g.Out.Count) 条")
+    [void]$rm.AppendLine("- **更新时间**：$stamp")
+    [void]$rm.AppendLine("- **Raw 链接**：$rawUrl`n")
+    [void]$rm.AppendLine("## Surge 配置`n")
+    [void]$rm.AppendLine('```ini')
+    [void]$rm.AppendLine("$($g.Type),$rawUrl,$($g.Policy)$opt,`"update-interval=86400`"")
+    [void]$rm.AppendLine('```')
+    [void]$rm.AppendLine('')
+    [void]$rm.AppendLine("## 规则统计`n")
+    [void]$rm.AppendLine('| 类型 | 数量 |')
+    [void]$rm.AppendLine('|---|---:|')
+    foreach ($tk in ($typeCounts.Keys | Sort-Object)) { [void]$rm.AppendLine("| $tk | $($typeCounts[$tk]) |") }
+    [void]$rm.AppendLine("| **TOTAL** | **$($g.Out.Count)** |`n")
+    [void]$rm.AppendLine("## 来源列表`n")
+    foreach ($e in $g.Members) { [void]$rm.AppendLine("- [$($e.Name)]($($e.Url))") }
+    if ($g.RefAddCount -gt 0) {
+        [void]$rm.AppendLine("`n> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **$($g.RefAddCount)** 条规则。")
+    }
+    if ($g.SubCount -gt 0 -and $subtractFrom.ContainsKey($g.Name)) {
+        [void]$rm.AppendLine("`n> 已剔除拆分至其他策略组的子服务规则（$($subtractFrom[$g.Name] -join ' / ')）共 **$($g.SubCount)** 条。")
+    }
+    [IO.File]::WriteAllText((Join-Path $gDir 'README.md'), $rm.ToString().Replace("`r`n", "`n"), $utf8)
+}
+
+# ---------------------------------------------------------------- 7. write surge_rule.conf
+$cfg = New-Object System.Text.StringBuilder
+[void]$cfg.AppendLine('[Rule]')
+foreach ($g in $ordered) {
+    $url = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/rule/Surge/$($g.Name)/$($g.Name).list" }
+    $opt = if ($g.Opts) { ",$($g.Opts)" } else { '' }
+    [void]$cfg.AppendLine("$($g.Type),$url,$($g.Policy)$opt,`"update-interval=86400`"")
+}
+foreach ($c in $tailComments) { [void]$cfg.AppendLine($c) }
+foreach ($t in $tailRules)    { [void]$cfg.AppendLine($t) }
+[IO.File]::WriteAllText((Join-Path $root 'surge_rule.conf'), $cfg.ToString().Replace("`r`n", "`n"), $utf8)
+
+# ---------------------------------------------------------------- 7.5 write root README.md
+$rootRm = New-Object System.Text.StringBuilder
+[void]$rootRm.AppendLine("# PrismRule`n")
+[void]$rootRm.AppendLine("自用精简合并分流规则库（当前提供 **Surge** 规则集，后续可扩展 Clash / Mihomo 等多端规则）。`n")
+[void]$rootRm.AppendLine("- 原 154 个零散规则集按策略组合并精简为 **$($ordered.Count)** 个（本库托管 $(@($ordered | Where-Object { -not $_.External }).Count) 个 + 外部直链 $(@($ordered | Where-Object External).Count) 个）。")
+[void]$rootRm.AppendLine("- 三大厂规则（`Apple` / `Microsoft` / `Google`）已自动剔除已拆分的子服务规则（`AppleMusic`、`AppleTV`、`YouTube`、`Gemini`、`Copilot`、`GitHub`、`Xbox`）。")
+[void]$rootRm.AppendLine("- 完整 `[Rule]` 配置见 [surge_rule.conf](./surge_rule.conf)，详细合并与剔除明细见 [REPORT.md](./REPORT.md)。`n")
+[void]$rootRm.AppendLine("## Surge 规则集目录`n")
+[void]$rootRm.AppendLine('| 规则集 | 策略组 | 类型 | 规则数 | 目录 | Raw 链接 |')
+[void]$rootRm.AppendLine('|---|---|---|---:|---|---|')
+foreach ($g in $ordered) {
+    if ($g.External) {
+        [void]$rootRm.AppendLine("| $($g.Name) | $($g.Policy) | $($g.Type) | $($g.Out.Count) | 外部直链 | [link]($($g.Members[0].Url)) |")
+    } else {
+        $dirLink = "./rule/Surge/$($g.Name)"
+        $rawUrl  = "$RepoRaw/rule/Surge/$($g.Name)/$($g.Name).list"
+        [void]$rootRm.AppendLine("| $($g.Name) | $($g.Policy) | $($g.Type) | $($g.Out.Count) | [查看]($dirLink) | [raw]($rawUrl) |")
+    }
+}
+[IO.File]::WriteAllText((Join-Path $root 'README.md'), $rootRm.ToString().Replace("`r`n", "`n"), $utf8)
+
+# ---------------------------------------------------------------- 8. write REPORT.md
+$rp = New-Object System.Text.StringBuilder
+[void]$rp.AppendLine("# 合并报告`n`n生成时间: $stamp`n")
+[void]$rp.AppendLine("原规则集: $($entries.Count) 个 → 合并后: $($ordered.Count) 个（本库托管 $(@($ordered | Where-Object { -not $_.External }).Count) 个 + 外部直链 $(@($ordered | Where-Object External).Count) 个）`n")
+[void]$rp.AppendLine('| 文件 | 策略 | 来源数 | 原规则 | 组内去重 | 参考库补充 | 剔除子服务 | 输出 |')
+[void]$rp.AppendLine('|---|---|---|---|---|---|---|---|')
+foreach ($g in $ordered) {
+    $tag = if ($g.External) { ' (外部直链)' } elseif ($g.Members.Count -eq 1 -and $g.RefAddCount -eq 0) { ' (未合并)' } else { '' }
+    [void]$rp.AppendLine("| $($g.Name)$tag | $($g.Policy) | $($g.Members.Count) | $($g.InCount) | $($g.DupCount) | +$($g.RefAddCount) | -$($g.SubCount) | **$($g.Out.Count)** |")
+}
+[void]$rp.AppendLine("`n## 合并组成`n")
+foreach ($g in ($ordered | Where-Object { $_.Members.Count -gt 1 })) {
+    [void]$rp.AppendLine("- **$($g.Name)** ($($g.Policy)): " + (($g.Members | ForEach-Object Name) -join ', '))
+}
+[void]$rp.AppendLine("`n## 从大厂合集中剔除的子服务规则`n")
+foreach ($k in $subtractFrom.Keys) {
+    $cnt = if ($subDetails.ContainsKey($k)) { $subDetails[$k].Count } else { 0 }
+    [void]$rp.AppendLine("### $k (剔除 $($subtractFrom[$k] -join ', ') 共 $cnt 条)`n")
+    if ($cnt) { foreach ($line in $subDetails[$k]) { [void]$rp.AppendLine("- ``$line``") }; [void]$rp.AppendLine('') }
+    else { [void]$rp.AppendLine("无重叠。`n") }
+}
+[IO.File]::WriteAllText((Join-Path $root 'REPORT.md'), $rp.ToString().Replace("`r`n", "`n"), $utf8)
+
+Write-Output ("OK: entries={0} -> groups={1} (hosted={2})" -f $entries.Count, $ordered.Count, (@($ordered | Where-Object { -not $_.External }).Count))

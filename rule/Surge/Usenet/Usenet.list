@@ -1,0 +1,18 @@
+# NAME: Usenet
+# POLICY: Usenet
+# UPDATED: 2026-12-18 13:25:50 UTC
+# DOMAIN-KEYWORD: 2
+# DOMAIN-SUFFIX: 9
+# TOTAL: 11
+# SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/Usenet/Usenet.list
+DOMAIN-SUFFIX,highwinds-media.com
+DOMAIN-SUFFIX,tweaknews.eu
+DOMAIN-SUFFIX,ccp.ovh
+DOMAIN-SUFFIX,easynews.com
+DOMAIN-SUFFIX,tweaknews.eu
+DOMAIN-SUFFIX,newsgroup.ninja
+DOMAIN-SUFFIX,newsdemon.com
+DOMAIN-SUFFIX,newshosting.com
+DOMAIN-SUFFIX,news.newsgroup.ninja
+DOMAIN-KEYWORD,newshosting
+DOMAIN-KEYWORD,ninja
