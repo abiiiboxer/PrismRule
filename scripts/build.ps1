@@ -14,9 +14,10 @@ $ErrorActionPreference = 'Stop'
 $root    = Split-Path $PSScriptRoot -Parent
 $srcFile = Join-Path $root 'sources.txt'
 $cache   = Join-Path $root 'source'
-$outDir  = Join-Path $root 'Rule/Surge'
-$utf8    = New-Object System.Text.UTF8Encoding($false)
-New-Item -ItemType Directory -Force $cache, $outDir | Out-Null
+$outDir      = Join-Path $root 'Rule/Surge'
+$clashOutDir = Join-Path $root 'Rule/Clash'
+$utf8        = New-Object System.Text.UTF8Encoding($false)
+New-Item -ItemType Directory -Force $cache, $outDir, $clashOutDir | Out-Null
 
 # 策略组 -> 输出文件名
 $policyName = @{
@@ -320,6 +321,139 @@ foreach ($g in $ordered) {
     [IO.File]::WriteAllText((Join-Path $gDir 'README.md'), $rm.ToString().Replace("`r`n", "`n"), $utf8)
 }
 
+# ---------------------------------------------------------------- 6.5 write Rule/Clash/<Name>/<Name>.yaml + README.md & clash_rule.yaml
+Get-ChildItem $clashOutDir -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+$clashSupported = @('DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD', 'IP-CIDR', 'IP-CIDR6', 'IP-ASN', 'PROCESS-NAME', 'DST-PORT')
+$clashStats = @{}
+
+function Format-YamlItem([string]$s) {
+    # 含特殊字符(: * # ? [ ] { } , & ! | > ' " % @ `)的条目用单引号包裹, 防止 YAML 解析出错
+    if ($s -match '[:*#?\[\]{}&!|>''"%@`]|^\s|\s$') {
+        return "  - '" + $s.Replace("'", "''") + "'"
+    }
+    return "  - $s"
+}
+
+foreach ($g in $ordered) {
+    if ($g.External) { continue }
+    $isDS = ($g.Type -eq 'DOMAIN-SET')
+    $cDir = Join-Path $clashOutDir $g.Name
+    New-Item -ItemType Directory -Force $cDir | Out-Null
+
+    $cRules = New-Object System.Collections.Generic.List[object]
+    $skipped = 0
+    $cTypeCounts = [ordered]@{}
+
+    if ($isDS) {
+        foreach ($r in $g.Out) {
+            $val = if ($r.Type -eq 'DOMAIN-SUFFIX') { "+.$($r.Val)" } else { $r.Val }
+            $cRules.Add([pscustomobject]@{ Type = $r.Type; Text = $val })
+            if ($cTypeCounts.Contains($r.Type)) { $cTypeCounts[$r.Type]++ } else { $cTypeCounts[$r.Type] = 1 }
+        }
+    } else {
+        $typeOrd = @{ 'DOMAIN' = 0; 'DOMAIN-SUFFIX' = 1; 'DOMAIN-KEYWORD' = 2; 'DOMAIN-WILDCARD' = 3 }
+        $sorted = $g.Out | Sort-Object @{ e = { if ($typeOrd.ContainsKey($_.Type)) { $typeOrd[$_.Type] } elseif ($_.Type -match '^IP') { 9 } else { 5 } } }, @{ e = { $_.Type } }
+        foreach ($r in $sorted) {
+            $ct = $r.Type
+            $line = ($r.Text -replace '\s*//.*$', '').Trim()
+            if ($ct -eq 'DEST-PORT') {
+                $ct = 'DST-PORT'
+                $line = $line -replace '^DEST-PORT,', 'DST-PORT,'
+            }
+            if ($clashSupported -notcontains $ct) {
+                $skipped++
+                continue
+            }
+            $cRules.Add([pscustomobject]@{ Type = $ct; Text = $line })
+            if ($cTypeCounts.Contains($ct)) { $cTypeCounts[$ct]++ } else { $cTypeCounts[$ct] = 1 }
+        }
+    }
+
+    $behavior = if ($isDS) { 'domain' } else { 'classical' }
+    $clashStats[$g.Name] = [pscustomobject]@{ Count = $cRules.Count; Skipped = $skipped; Behavior = $behavior }
+
+    # 写入 <Name>.yaml
+    $ysb = New-Object System.Text.StringBuilder
+    [void]$ysb.AppendLine("# NAME: $($g.Name)")
+    [void]$ysb.AppendLine("# POLICY: $($g.Policy)")
+    [void]$ysb.AppendLine("# BEHAVIOR: $behavior")
+    [void]$ysb.AppendLine("# UPDATED: $stamp")
+    foreach ($tk in ($cTypeCounts.Keys | Sort-Object)) { [void]$ysb.AppendLine("# ${tk}: $($cTypeCounts[$tk])") }
+    [void]$ysb.AppendLine("# TOTAL: $($cRules.Count)")
+    [void]$ysb.AppendLine("payload:")
+    foreach ($cr in $cRules) {
+        [void]$ysb.AppendLine((Format-YamlItem $cr.Text))
+    }
+    [IO.File]::WriteAllText((Join-Path $cDir "$($g.Name).yaml"), $ysb.ToString().Replace("`r`n", "`n"), $utf8)
+
+    # 写入 Clash 目录 README.md
+    $cRawUrl = "$RepoRaw/Rule/Clash/$($g.Name)/$($g.Name).yaml"
+    $crm = New-Object System.Text.StringBuilder
+    [void]$crm.AppendLine("# $($g.Name) (Clash / Mihomo)`n")
+    [void]$crm.AppendLine("- **策略组**：``$($g.Policy)``")
+    [void]$crm.AppendLine("- **Behavior**：``$behavior``")
+    [void]$crm.AppendLine("- **规则总数**：$($cRules.Count) 条")
+    [void]$crm.AppendLine("- **更新时间**：$stamp")
+    [void]$crm.AppendLine("- **Raw 链接**：$cRawUrl`n")
+    [void]$crm.AppendLine("## Clash / Mihomo 配置`n")
+    [void]$crm.AppendLine('```yaml')
+    [void]$crm.AppendLine("rule-providers:")
+    [void]$crm.AppendLine("  $($g.Name):")
+    [void]$crm.AppendLine("    type: http")
+    [void]$crm.AppendLine("    behavior: $behavior")
+    [void]$crm.AppendLine("    url: `"$cRawUrl`"")
+    [void]$crm.AppendLine("    path: ./ruleset/$($g.Name).yaml")
+    [void]$crm.AppendLine("    interval: 86400")
+    [void]$crm.AppendLine("")
+    [void]$crm.AppendLine("rules:")
+    [void]$crm.AppendLine("  - RULE-SET,$($g.Name),$($g.Policy)")
+    [void]$crm.AppendLine('```')
+    [void]$crm.AppendLine('')
+    [void]$crm.AppendLine("## 规则统计`n")
+    [void]$crm.AppendLine('| 类型 | 数量 |')
+    [void]$crm.AppendLine('|---|---:|')
+    foreach ($tk in ($cTypeCounts.Keys | Sort-Object)) { [void]$crm.AppendLine("| $tk | $($cTypeCounts[$tk]) |") }
+    [void]$crm.AppendLine("| **TOTAL** | **$($cRules.Count)** |`n")
+    if ($skipped -gt 0) {
+        [void]$crm.AppendLine("> 已自动过滤 Clash/Mihomo rule-provider 不支持的 Surge 专属规则（`USER-AGENT` / `URL-REGEX` / 复合 `OR`）共 **$skipped** 条。`n")
+    }
+    [IO.File]::WriteAllText((Join-Path $cDir 'README.md'), $crm.ToString().Replace("`r`n", "`n"), $utf8)
+}
+
+# 写入根目录 clash_rule.yaml
+$ccfg = New-Object System.Text.StringBuilder
+[void]$ccfg.AppendLine("rule-providers:")
+foreach ($g in $ordered) {
+    if ($g.External) {
+        # ASN.China 转换为 Mihomo 兼容的 yaml 链接或保留原列表
+        [void]$ccfg.AppendLine("  $($g.Name):")
+        [void]$ccfg.AppendLine("    type: http")
+        [void]$ccfg.AppendLine("    behavior: classical")
+        [void]$ccfg.AppendLine("    format: text")
+        [void]$ccfg.AppendLine("    url: `"$($g.Members[0].Url)`"")
+        [void]$ccfg.AppendLine("    path: ./ruleset/$($g.Name).list")
+        [void]$ccfg.AppendLine("    interval: 86400")
+    } else {
+        $st = $clashStats[$g.Name]
+        $cRawUrl = "$RepoRaw/Rule/Clash/$($g.Name)/$($g.Name).yaml"
+        [void]$ccfg.AppendLine("  $($g.Name):")
+        [void]$ccfg.AppendLine("    type: http")
+        [void]$ccfg.AppendLine("    behavior: $($st.Behavior)")
+        [void]$ccfg.AppendLine("    url: `"$cRawUrl`"")
+        [void]$ccfg.AppendLine("    path: ./ruleset/$($g.Name).yaml")
+        [void]$ccfg.AppendLine("    interval: 86400")
+    }
+}
+[void]$ccfg.AppendLine("")
+[void]$ccfg.AppendLine("rules:")
+foreach ($g in $ordered) {
+    $cPol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT' } else { $g.Policy }
+    [void]$ccfg.AppendLine("  - RULE-SET,$($g.Name),$cPol")
+}
+[void]$ccfg.AppendLine("  - GEOIP,CN,DIRECT")
+[void]$ccfg.AppendLine("  - MATCH,漏网之鱼")
+[IO.File]::WriteAllText((Join-Path $root 'clash_rule.yaml'), $ccfg.ToString().Replace("`r`n", "`n"), $utf8)
+
 # ---------------------------------------------------------------- 7. write surge_rule.conf
 $cfg = New-Object System.Text.StringBuilder
 [void]$cfg.AppendLine('[Rule]')
@@ -335,20 +469,23 @@ foreach ($t in $tailRules)    { [void]$cfg.AppendLine($t) }
 # ---------------------------------------------------------------- 7.5 write root README.md
 $rootRm = New-Object System.Text.StringBuilder
 [void]$rootRm.AppendLine("# PrismRule`n")
-[void]$rootRm.AppendLine("自用精简合并分流规则库（当前提供 **Surge** 规则集，后续可扩展 Clash / Mihomo 等多端规则）。`n")
+[void]$rootRm.AppendLine("自用精简合并分流规则库，同时提供 **Surge** 与 **Clash / Mihomo** 规则集。`n")
 [void]$rootRm.AppendLine("- 原 154 个零散规则集按策略组合并精简为 **$($ordered.Count)** 个（本库托管 $(@($ordered | Where-Object { -not $_.External }).Count) 个 + 外部直链 $(@($ordered | Where-Object External).Count) 个）。")
 [void]$rootRm.AppendLine("- 三大厂规则（`Apple` / `Microsoft` / `Google`）已自动剔除已拆分的子服务规则（`AppleMusic`、`AppleTV`、`YouTube`、`Gemini`、`Copilot`、`GitHub`、`Xbox`）。")
-[void]$rootRm.AppendLine("- 完整 `[Rule]` 配置见 [surge_rule.conf](./surge_rule.conf)，详细合并与剔除明细见 [REPORT.md](./REPORT.md)。`n")
-[void]$rootRm.AppendLine("## Surge 规则集目录`n")
-[void]$rootRm.AppendLine('| 规则集 | 策略组 | 类型 | 规则数 | 目录 | Raw 链接 |')
-[void]$rootRm.AppendLine('|---|---|---|---:|---|---|')
+[void]$rootRm.AppendLine("- 完整配置：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，合并明细见 [REPORT.md](./REPORT.md)。`n")
+[void]$rootRm.AppendLine("## 规则集目录`n")
+[void]$rootRm.AppendLine('| 规则集 | 策略组 | Surge | Clash / Mihomo |')
+[void]$rootRm.AppendLine('|---|---|---|---|')
 foreach ($g in $ordered) {
     if ($g.External) {
-        [void]$rootRm.AppendLine("| $($g.Name) | $($g.Policy) | $($g.Type) | $($g.Out.Count) | 外部直链 | [link]($($g.Members[0].Url)) |")
+        [void]$rootRm.AppendLine("| $($g.Name) | $($g.Policy) | [外部直链]($($g.Members[0].Url)) ($($g.Out.Count)) | [外部直链]($($g.Members[0].Url)) |")
     } else {
-        $dirLink = "./Rule/Surge/$($g.Name)"
-        $rawUrl  = "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list"
-        [void]$rootRm.AppendLine("| $($g.Name) | $($g.Policy) | $($g.Type) | $($g.Out.Count) | [查看]($dirLink) | [raw]($rawUrl) |")
+        $sDir = "./Rule/Surge/$($g.Name)"
+        $sRaw = "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list"
+        $cDir = "./Rule/Clash/$($g.Name)"
+        $cRaw = "$RepoRaw/Rule/Clash/$($g.Name)/$($g.Name).yaml"
+        $st   = $clashStats[$g.Name]
+        [void]$rootRm.AppendLine("| $($g.Name) | $($g.Policy) | [目录]($sDir) · [raw]($sRaw) ($($g.Out.Count)) | [目录]($cDir) · [raw]($cRaw) ($($st.Count), $($st.Behavior)) |")
     }
 }
 [IO.File]::WriteAllText((Join-Path $root 'README.md'), $rootRm.ToString().Replace("`r`n", "`n"), $utf8)

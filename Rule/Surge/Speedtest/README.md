@@ -2,7 +2,7 @@
 
 - **策略组**：`测速软件`
 - **规则总数**：9 条
-- **更新时间**：2026-12-18 13:34:12 UTC
+- **更新时间**：2026-12-18 13:36:51 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/laobanbiefangcu/PrismRule/main/Rule/Surge/Speedtest/Speedtest.list
 
 ## Surge 配置

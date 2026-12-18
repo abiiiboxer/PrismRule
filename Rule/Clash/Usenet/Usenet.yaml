@@ -1,0 +1,19 @@
+# NAME: Usenet
+# POLICY: Usenet
+# BEHAVIOR: classical
+# UPDATED: 2026-12-18 13:36:51 UTC
+# DOMAIN-KEYWORD: 2
+# DOMAIN-SUFFIX: 9
+# TOTAL: 11
+payload:
+  - DOMAIN-SUFFIX,highwinds-media.com
+  - DOMAIN-SUFFIX,tweaknews.eu
+  - DOMAIN-SUFFIX,ccp.ovh
+  - DOMAIN-SUFFIX,easynews.com
+  - DOMAIN-SUFFIX,tweaknews.eu
+  - DOMAIN-SUFFIX,newsgroup.ninja
+  - DOMAIN-SUFFIX,newsdemon.com
+  - DOMAIN-SUFFIX,newshosting.com
+  - DOMAIN-SUFFIX,news.newsgroup.ninja
+  - DOMAIN-KEYWORD,newshosting
+  - DOMAIN-KEYWORD,ninja
