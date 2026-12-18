@@ -286,7 +286,7 @@ foreach ($g in $ordered) {
         foreach ($r in $g.Out) { if ($r.Type -eq 'DOMAIN-SUFFIX') { [void]$sb.AppendLine('.' + $r.Val) } else { [void]$sb.AppendLine($r.Val) } }
     } else {
         $typeOrd = @{ 'DOMAIN' = 0; 'DOMAIN-SUFFIX' = 1; 'DOMAIN-KEYWORD' = 2; 'DOMAIN-WILDCARD' = 3 }
-        $sorted = $g.Out | Sort-Object @{ e = { if ($typeOrd.ContainsKey($_.Type)) { $typeOrd[$_.Type] } elseif ($_.Type -match '^IP') { 9 } else { 5 } } }, @{ e = { $_.Type } }
+        $sorted = $g.Out | Sort-Object @{ e = { if ($typeOrd.ContainsKey($_.Type)) { $typeOrd[$_.Type] } elseif ($_.Type -match '^IP') { 9 } else { 5 } } }, @{ e = { $_.Type } }, @{ e = { $_.Text } }
         foreach ($r in $sorted) { [void]$sb.AppendLine($r.Text) }
     }
     [IO.File]::WriteAllText((Join-Path $gDir "$($g.Name).list"), $sb.ToString().Replace("`r`n", "`n"), $utf8)
@@ -352,7 +352,7 @@ foreach ($g in $ordered) {
         }
     } else {
         $typeOrd = @{ 'DOMAIN' = 0; 'DOMAIN-SUFFIX' = 1; 'DOMAIN-KEYWORD' = 2; 'DOMAIN-WILDCARD' = 3 }
-        $sorted = $g.Out | Sort-Object @{ e = { if ($typeOrd.ContainsKey($_.Type)) { $typeOrd[$_.Type] } elseif ($_.Type -match '^IP') { 9 } else { 5 } } }, @{ e = { $_.Type } }
+        $sorted = $g.Out | Sort-Object @{ e = { if ($typeOrd.ContainsKey($_.Type)) { $typeOrd[$_.Type] } elseif ($_.Type -match '^IP') { 9 } else { 5 } } }, @{ e = { $_.Type } }, @{ e = { $_.Text } }
         foreach ($r in $sorted) {
             $ct = $r.Type
             $line = ($r.Text -replace '\s*//.*$', '').Trim()
