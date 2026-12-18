@@ -2,7 +2,7 @@
 
 - **策略组**：`谷歌服务`
 - **规则总数**：861 条
-- **更新时间**：2026-12-18 13:49:18 UTC
+- **更新时间**：2026-12-18 13:57:17 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list
 
 ## Surge 配置

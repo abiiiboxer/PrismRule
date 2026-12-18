@@ -1,6 +1,6 @@
 # 合并报告
 
-生成时间: 2026-12-18 13:49:18 UTC
+生成时间: 2026-12-18 13:57:17 UTC
 
 原规则集: 154 个 → 合并后: 21 个（本库托管 20 个 + 外部直链 1 个）
 
@@ -228,6 +228,38 @@
 - `DOMAIN-SUFFIX,youtube.vn`
 - `DOMAIN-SUFFIX,youtubego.com.br`
 
+### Apple (剔除 AppleMusic, AppleTV 共 29 条)
+
+- `USER-AGENT,Music*`
+- `USER-AGENT,AppleTV*`
+- `USER-AGENT,com.apple.tv*`
+- `PROCESS-NAME,Music`
+- `PROCESS-NAME,TV`
+- `DOMAIN-SUFFIX,applemusic.berlin`
+- `DOMAIN-SUFFIX,applemusic.co`
+- `DOMAIN-SUFFIX,applemusic.com.au`
+- `DOMAIN-SUFFIX,applemusic.hamburg`
+- `DOMAIN-SUFFIX,applemusic.wang`
+- `DOMAIN-SUFFIX,applemusicconnect.com`
+- `DOMAIN-SUFFIX,applemusicfestival.com`
+- `DOMAIN-SUFFIX,musickit.net`
+- `DOMAIN-SUFFIX,wwwapplemusic.com`
+- `DOMAIN-SUFFIX,applemusic.com`
+- `DOMAIN-SUFFIX,aod.itunes.apple.com`
+- `DOMAIN-SUFFIX,audio-ssl.itunes.apple.com`
+- `DOMAIN-SUFFIX,audio.itunes.apple.com`
+- `DOMAIN-SUFFIX,blobstore.apple.com`
+- `DOMAIN-SUFFIX,hls-amt.itunes.apple.com`
+- `DOMAIN-SUFFIX,hls.itunes.apple.com`
+- `DOMAIN-SUFFIX,mvod.itunes.apple.com`
+- `DOMAIN-SUFFIX,play-edge.itunes.apple.com`
+- `DOMAIN-SUFFIX,streamingaudio.itunes.apple.com`
+- `DOMAIN-SUFFIX,tv.apple.com`
+- `DOMAIN,np-edge.itunes.apple.com`
+- `DOMAIN,play-edge.itunes.apple.com`
+- `DOMAIN,tv.applemusic.com`
+- `DOMAIN,uts-api.itunes.apple.com`
+
 ### Microsoft (剔除 Copilot, GitHub, Xbox 共 83 条)
 
 - `DOMAIN-SUFFIX,beth.games`
@@ -313,36 +345,4 @@
 - `DOMAIN-SUFFIX,xbox`
 - `DOMAIN,location.microsoft.com`
 - `DOMAIN-SUFFIX,copilot.microsoft.com`
-
-### Apple (剔除 AppleMusic, AppleTV 共 29 条)
-
-- `USER-AGENT,Music*`
-- `USER-AGENT,AppleTV*`
-- `USER-AGENT,com.apple.tv*`
-- `PROCESS-NAME,Music`
-- `PROCESS-NAME,TV`
-- `DOMAIN-SUFFIX,applemusic.berlin`
-- `DOMAIN-SUFFIX,applemusic.co`
-- `DOMAIN-SUFFIX,applemusic.com.au`
-- `DOMAIN-SUFFIX,applemusic.hamburg`
-- `DOMAIN-SUFFIX,applemusic.wang`
-- `DOMAIN-SUFFIX,applemusicconnect.com`
-- `DOMAIN-SUFFIX,applemusicfestival.com`
-- `DOMAIN-SUFFIX,musickit.net`
-- `DOMAIN-SUFFIX,wwwapplemusic.com`
-- `DOMAIN-SUFFIX,applemusic.com`
-- `DOMAIN-SUFFIX,aod.itunes.apple.com`
-- `DOMAIN-SUFFIX,audio-ssl.itunes.apple.com`
-- `DOMAIN-SUFFIX,audio.itunes.apple.com`
-- `DOMAIN-SUFFIX,blobstore.apple.com`
-- `DOMAIN-SUFFIX,hls-amt.itunes.apple.com`
-- `DOMAIN-SUFFIX,hls.itunes.apple.com`
-- `DOMAIN-SUFFIX,mvod.itunes.apple.com`
-- `DOMAIN-SUFFIX,play-edge.itunes.apple.com`
-- `DOMAIN-SUFFIX,streamingaudio.itunes.apple.com`
-- `DOMAIN-SUFFIX,tv.apple.com`
-- `DOMAIN,np-edge.itunes.apple.com`
-- `DOMAIN,play-edge.itunes.apple.com`
-- `DOMAIN,tv.applemusic.com`
-- `DOMAIN,uts-api.itunes.apple.com`
 
