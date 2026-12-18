@@ -101,7 +101,7 @@ for ($i = 0; $i -lt $lines.Count; $i++) {
 
 # ---------------------------------------------------------------- 2. download
 if (-not $NoDownload) {
-    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
     foreach ($e in $entries) {
         for ($try = 1; $try -le 3; $try++) {
             try { Invoke-WebRequest -Uri $e.Url -OutFile $e.Cache -UseBasicParsing -TimeoutSec 60; break }
@@ -136,7 +136,7 @@ function Get-Rules($e) {
 }
 # 索引本地参考库 (MultiClientProxyCore / SynlenceRule)
 $refMaps = @()
-foreach ($rd in @((Join-Path $root 'ref\MultiClientProxyCore\rules\Surge'), (Join-Path $root 'ref\SynlenceRule\Rules\Surge'))) {
+foreach ($rd in @((Join-Path $root 'ref/MultiClientProxyCore/rules/Surge'), (Join-Path $root 'ref/SynlenceRule/Rules/Surge'))) {
     if (Test-Path $rd) {
         $m = @{}
         Get-ChildItem $rd -Recurse -Filter *.list | ForEach-Object {

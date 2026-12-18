@@ -1,0 +1,45 @@
+name: Update Rules
+
+on:
+  schedule:
+    # 每天北京时间 04:00 (UTC 20:00) 自动更新
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PrismRule
+        uses: actions/checkout@v4
+
+      - name: Clone reference repositories
+        run: |
+          mkdir -p ref
+          git clone --depth 1 https://github.com/Valiumlove/MultiClientProxyCore.git ref/MultiClientProxyCore
+          git clone --depth 1 https://github.com/SynlenceLab/SynlenceRule.git ref/SynlenceRule
+
+      - name: Build Surge & Clash rulesets
+        shell: pwsh
+        run: ./scripts/build.ps1
+
+      - name: Verify rulesets & routing assertions
+        shell: pwsh
+        run: ./scripts/verify.ps1
+
+      - name: Commit & push if rules changed
+        run: |
+          # 忽略纯时间戳变动, 仅在规则内容确实变化时才提交
+          CHANGED=$(git diff -I '^# UPDATED:' -I '^生成时间:' -I '^- \*\*更新时间\*\*：' -- Rule/ surge_rule.conf clash_rule.yaml)
+          if [ -z "$CHANGED" ]; then
+            echo "No rule content changes detected. Skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Rule/ surge_rule.conf clash_rule.yaml README.md REPORT.md
+          git commit -m "chore: auto-update rules ($(date -u +'%Y-%m-%d'))"
+          git push origin main
