@@ -63,7 +63,7 @@ $groupOrder = @(
     'Reject', 'DouYin', 'Block', 'AI', 'Proxy',
     'GlobalMedia', 'Music', 'Telegram', 'YouTube', 'Google',
     'TikTok', 'Finance', 'Apple', 'Microsoft', 'Speedtest',
-    'Game', 'China', 'Usenet', 'PrivateTracker', 'Direct',
+    'Game', 'Usenet', 'PrivateTracker', 'Direct', 'China',
     'ChinaMax_Domain', 'ASN.China'
 )
 

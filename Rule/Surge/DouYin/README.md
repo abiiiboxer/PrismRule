@@ -2,7 +2,7 @@
 
 - **策略组**：`DIRECT`
 - **规则总数**：111 条
-- **更新时间**：2026-12-19 01:23:38 UTC
+- **更新时间**：2026-12-19 01:34:28 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/DouYin/DouYin.list
 
 ## Surge 配置
