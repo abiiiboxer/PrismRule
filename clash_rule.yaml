@@ -1,3 +1,24 @@
+proxy-groups:
+  - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }
+  - { name: 自动选择, type: url-test, include-all: true, url: 'http://www.gstatic.com/generate_204', interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }
+  - { name: 人工智能, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png }
+  - { name: 电报信息, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png }
+  - { name: 无损音乐, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png }
+  - { name: 油管视频, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png }
+  - { name: 环球影视, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png }
+  - { name: 国外抖音, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png }
+  - { name: 谷歌服务, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png }
+  - { name: 苹果服务, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png }
+  - { name: 微软服务, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png }
+  - { name: 金融交易, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png }
+  - { name: 测速软件, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png }
+  - { name: 数字游戏, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png }
+  - { name: Usenet, type: select, proxies: [节点选择, 全球直连], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }
+  - { name: PT下载, type: select, proxies: [节点选择, 全球直连], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }
+  - { name: 全球直连, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png }
+  - { name: 全球拦截, type: select, proxies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }
+  - { name: 漏网之鱼, type: select, proxies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png }
+
 rule-providers:
   AI: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/AI/AI.yaml', path: ./Rules/AI.yaml }
   Apple: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Apple/Apple.yaml', path: ./Rules/Apple.yaml }

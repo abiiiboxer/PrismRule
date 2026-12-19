@@ -478,8 +478,29 @@ foreach ($g in $ordered) {
     [IO.File]::WriteAllText((Join-Path $cDir 'README.md'), $crm.ToString().Replace("`r`n", "`n"), $utf8)
 }
 
-# 写入根目录 clash_rule.yaml (按 clash.yaml 模版: rule-providers 按字母单行排列, rules 按模版顺序)
+# 写入根目录 clash_rule.yaml (含通用 proxy-groups, rule-providers 按字母单行排列, rules 按模版顺序)
 $ccfg = New-Object System.Text.StringBuilder
+[void]$ccfg.AppendLine("proxy-groups:")
+[void]$ccfg.AppendLine("  - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }")
+[void]$ccfg.AppendLine("  - { name: 自动选择, type: url-test, include-all: true, url: 'http://www.gstatic.com/generate_204', interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }")
+[void]$ccfg.AppendLine("  - { name: 人工智能, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png }")
+[void]$ccfg.AppendLine("  - { name: 电报信息, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png }")
+[void]$ccfg.AppendLine("  - { name: 无损音乐, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png }")
+[void]$ccfg.AppendLine("  - { name: 油管视频, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png }")
+[void]$ccfg.AppendLine("  - { name: 环球影视, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png }")
+[void]$ccfg.AppendLine("  - { name: 国外抖音, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png }")
+[void]$ccfg.AppendLine("  - { name: 谷歌服务, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png }")
+[void]$ccfg.AppendLine("  - { name: 苹果服务, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png }")
+[void]$ccfg.AppendLine("  - { name: 微软服务, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png }")
+[void]$ccfg.AppendLine("  - { name: 金融交易, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png }")
+[void]$ccfg.AppendLine("  - { name: 测速软件, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png }")
+[void]$ccfg.AppendLine("  - { name: 数字游戏, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png }")
+[void]$ccfg.AppendLine("  - { name: Usenet, type: select, proxies: [节点选择, 全球直连], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }")
+[void]$ccfg.AppendLine("  - { name: PT下载, type: select, proxies: [节点选择, 全球直连], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }")
+[void]$ccfg.AppendLine("  - { name: 全球直连, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png }")
+[void]$ccfg.AppendLine("  - { name: 全球拦截, type: select, proxies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }")
+[void]$ccfg.AppendLine("  - { name: 漏网之鱼, type: select, proxies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png }")
+[void]$ccfg.AppendLine("")
 [void]$ccfg.AppendLine("rule-providers:")
 foreach ($g in ($ordered | Sort-Object Name)) {
     if ($g.External) {
@@ -506,6 +527,27 @@ foreach ($g in $ordered) {
 
 # ---------------------------------------------------------------- 7. write surge_rule.conf
 $cfg = New-Object System.Text.StringBuilder
+[void]$cfg.AppendLine('[Proxy Group]')
+[void]$cfg.AppendLine('节点选择 = select, 自动选择, DIRECT, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png')
+[void]$cfg.AppendLine('自动选择 = url-test, include-all-proxies=1, url=http://www.gstatic.com/generate_204, interval=300, tolerance=50, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png')
+[void]$cfg.AppendLine('人工智能 = select, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png')
+[void]$cfg.AppendLine('电报信息 = select, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png')
+[void]$cfg.AppendLine('无损音乐 = select, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png')
+[void]$cfg.AppendLine('油管视频 = select, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png')
+[void]$cfg.AppendLine('环球影视 = select, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png')
+[void]$cfg.AppendLine('国外抖音 = select, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png')
+[void]$cfg.AppendLine('谷歌服务 = select, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png')
+[void]$cfg.AppendLine('苹果服务 = select, 全球直连, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png')
+[void]$cfg.AppendLine('微软服务 = select, 全球直连, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png')
+[void]$cfg.AppendLine('金融交易 = select, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png')
+[void]$cfg.AppendLine('测速软件 = select, 全球直连, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png')
+[void]$cfg.AppendLine('数字游戏 = select, 全球直连, 节点选择, 自动选择, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png')
+[void]$cfg.AppendLine('Usenet = select, 节点选择, 全球直连, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png')
+[void]$cfg.AppendLine('PT下载 = select, 节点选择, 全球直连, include-all-proxies=1, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png')
+[void]$cfg.AppendLine('全球直连 = select, DIRECT, REJECT, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png')
+[void]$cfg.AppendLine('全球拦截 = select, REJECT, DIRECT, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png')
+[void]$cfg.AppendLine('漏网之鱼 = select, 节点选择, 全球直连, 自动选择, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png')
+[void]$cfg.AppendLine('')
 [void]$cfg.AppendLine('[Rule]')
 foreach ($g in $ordered) {
     $url = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
