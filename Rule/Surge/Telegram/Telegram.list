@@ -1,6 +1,6 @@
 # NAME: Telegram
 # POLICY: 电报信息
-# UPDATED: 2026-12-19 00:40:51 UTC
+# UPDATED: 2026-12-19 00:47:58 UTC
 # DOMAIN: 3
 # DOMAIN-KEYWORD: 2
 # DOMAIN-SUFFIX: 27
@@ -28,11 +28,11 @@ DOMAIN-SUFFIX,t.me
 DOMAIN-SUFFIX,tdesktop.com
 DOMAIN-SUFFIX,telega.one
 DOMAIN-SUFFIX,telegra.ph
+DOMAIN-SUFFIX,telegram-cdn.org
 DOMAIN-SUFFIX,telegram.dog
 DOMAIN-SUFFIX,telegram.me
 DOMAIN-SUFFIX,telegram.org
 DOMAIN-SUFFIX,telegram.space
-DOMAIN-SUFFIX,telegram-cdn.org
 DOMAIN-SUFFIX,telegramdownload.com
 DOMAIN-SUFFIX,telesco.pe
 DOMAIN-SUFFIX,tg.dev
@@ -46,8 +46,8 @@ DOMAIN-KEYWORD,telegram
 OR,((IP-ASN,44907,no-resolve),(IP-ASN,59930,no-resolve),(IP-ASN,62014,no-resolve),(IP-ASN,62041,no-resolve),(IP-ASN,211157,no-resolve))
 PROCESS-NAME,nekox.messenger
 PROCESS-NAME,org.telegram.messenger
-PROCESS-NAME,Telegram.exe
 PROCESS-NAME,telegram-desktop
+PROCESS-NAME,Telegram.exe
 PROCESS-NAME,tw.nekomimi.nekogram
 PROCESS-NAME,xyz.nextalone.nagram
 IP-ASN,211157,no-resolve
