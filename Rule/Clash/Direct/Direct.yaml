@@ -1,12 +1,12 @@
 # NAME: Direct
 # POLICY: 全球直连
 # BEHAVIOR: classical
-# UPDATED: 2026-12-19 01:02:51 UTC
+# UPDATED: 2026-12-19 01:11:17 UTC
 # DOMAIN: 25
 # DOMAIN-KEYWORD: 10
-# DOMAIN-SUFFIX: 84
+# DOMAIN-SUFFIX: 82
 # IP-CIDR: 5
-# TOTAL: 124
+# TOTAL: 122
 payload:
   - DOMAIN,26p.d.d.d.266nets.com
   - DOMAIN,domain.u53e3.com
@@ -56,7 +56,6 @@ payload:
   - DOMAIN-SUFFIX,array2026.com
   - DOMAIN-SUFFIX,aws-agent.net
   - DOMAIN-SUFFIX,bambs.cc
-  - DOMAIN-SUFFIX,bibliotik.me
   - DOMAIN-SUFFIX,brokenstones.is
   - DOMAIN-SUFFIX,chiphell.com
   - DOMAIN-SUFFIX,cloud-nodes.com
@@ -93,7 +92,6 @@ payload:
   - DOMAIN-SUFFIX,localhost
   - DOMAIN-SUFFIX,lovehd.de
   - DOMAIN-SUFFIX,moei.ml
-  - DOMAIN-SUFFIX,myanonamouse.net
   - DOMAIN-SUFFIX,nokachishikimikika.xyz
   - DOMAIN-SUFFIX,onlyme.top
   - DOMAIN-SUFFIX,onon.top

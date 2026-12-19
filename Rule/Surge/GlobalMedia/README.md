@@ -2,7 +2,7 @@
 
 - **策略组**：`环球影视`
 - **规则总数**：2665 条
-- **更新时间**：2026-12-19 01:02:51 UTC
+- **更新时间**：2026-12-19 01:11:17 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/GlobalMedia/GlobalMedia.list
 
 ## Surge 配置

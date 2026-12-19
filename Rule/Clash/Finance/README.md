@@ -3,7 +3,7 @@
 - **策略组**：`金融交易`
 - **Behavior**：`classical`
 - **规则总数**：800 条
-- **更新时间**：2026-12-19 01:02:51 UTC
+- **更新时间**：2026-12-19 01:11:17 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Finance/Finance.yaml
 
 ## Clash / Mihomo 配置

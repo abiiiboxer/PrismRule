@@ -1,11 +1,11 @@
 # NAME: PrivateTracker
 # POLICY: PT下载
 # BEHAVIOR: classical
-# UPDATED: 2026-12-19 01:02:51 UTC
+# UPDATED: 2026-12-19 01:11:17 UTC
 # DOMAIN: 146
 # DOMAIN-KEYWORD: 3
-# DOMAIN-SUFFIX: 390
-# TOTAL: 539
+# DOMAIN-SUFFIX: 391
+# TOTAL: 540
 payload:
   - DOMAIN,1337.abcvg.info
   - DOMAIN,1c.premierzal.ru
@@ -381,6 +381,7 @@ payload:
   - DOMAIN-SUFFIX,mteam.fr
   - DOMAIN-SUFFIX,music-vid.com
   - DOMAIN-SUFFIX,mvgroup.org
+  - DOMAIN-SUFFIX,myanonamouse.net
   - DOMAIN-SUFFIX,mycarpathians.net
   - DOMAIN-SUFFIX,myspleen.org
   - DOMAIN-SUFFIX,nanyangpt
