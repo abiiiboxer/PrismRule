@@ -1,7 +1,7 @@
 # NAME: Proxy
 # POLICY: 节点选择
 # BEHAVIOR: classical
-# UPDATED: 2026-12-19 15:19:41 UTC
+# UPDATED: 2026-12-19 15:22:15 UTC
 # DOMAIN: 13
 # DOMAIN-KEYWORD: 13
 # DOMAIN-SUFFIX: 1063
@@ -38,9 +38,9 @@ payload:
   - DOMAIN-SUFFIX,acebooik.com
   - DOMAIN-SUFFIX,acebook.com
   - DOMAIN-SUFFIX,achat-followers-instagram.com
+  - DOMAIN-SUFFIX,acheter-followers-instagram.com
   - DOMAIN-SUFFIX,acheterdesfollowersinstagram.com
   - DOMAIN-SUFFIX,acheterfollowersinstagram.com
-  - DOMAIN-SUFFIX,acheter-followers-instagram.com
   - DOMAIN-SUFFIX,aclweb.org
   - DOMAIN-SUFFIX,acm.org
   - DOMAIN-SUFFIX,acs.org
@@ -79,6 +79,11 @@ payload:
   - DOMAIN-SUFFIX,atscaleconference.com
   - DOMAIN-SUFFIX,audioscrobbler.com
   - DOMAIN-SUFFIX,azureedge.net
+  - DOMAIN-SUFFIX,b-ok.africa
+  - DOMAIN-SUFFIX,b-ok.asia
+  - DOMAIN-SUFFIX,b-ok.cc
+  - DOMAIN-SUFFIX,b-ok.global
+  - DOMAIN-SUFFIX,b-ok.org
   - DOMAIN-SUFFIX,bbfc1.tk
   - DOMAIN-SUFFIX,bc9oa.tk
   - DOMAIN-SUFFIX,berkeley.edu
@@ -91,11 +96,6 @@ payload:
   - DOMAIN-SUFFIX,blackstonespoliceservice.com
   - DOMAIN-SUFFIX,blackwell-synergy.com
   - DOMAIN-SUFFIX,bmj.com
-  - DOMAIN-SUFFIX,b-ok.africa
-  - DOMAIN-SUFFIX,b-ok.asia
-  - DOMAIN-SUFFIX,b-ok.cc
-  - DOMAIN-SUFFIX,b-ok.global
-  - DOMAIN-SUFFIX,b-ok.org
   - DOMAIN-SUFFIX,book4you.org
   - DOMAIN-SUFFIX,bookfi.net
   - DOMAIN-SUFFIX,booksc.eu
@@ -158,6 +158,8 @@ payload:
   - DOMAIN-SUFFIX,dentalhypotheses.com
   - DOMAIN-SUFFIX,dependabot.com
   - DOMAIN-SUFFIX,dis.gd
+  - DOMAIN-SUFFIX,discord-activities.com
+  - DOMAIN-SUFFIX,discord-attachments-uploads-prd.storage.googleapis.com
   - DOMAIN-SUFFIX,discord.co
   - DOMAIN-SUFFIX,discord.com
   - DOMAIN-SUFFIX,discord.design
@@ -170,12 +172,10 @@ payload:
   - DOMAIN-SUFFIX,discord.store
   - DOMAIN-SUFFIX,discord.tools
   - DOMAIN-SUFFIX,discordactivities.com
-  - DOMAIN-SUFFIX,discord-activities.com
   - DOMAIN-SUFFIX,discordapp.com
   - DOMAIN-SUFFIX,discordapp.io
   - DOMAIN-SUFFIX,discordapp.net
   - DOMAIN-SUFFIX,discordapp.page.link
-  - DOMAIN-SUFFIX,discord-attachments-uploads-prd.storage.googleapis.com
   - DOMAIN-SUFFIX,discordcdn.com
   - DOMAIN-SUFFIX,discordmerch.com
   - DOMAIN-SUFFIX,discordpartygames.com
@@ -197,9 +197,9 @@ payload:
   - DOMAIN-SUFFIX,ebscohost.com
   - DOMAIN-SUFFIX,elifesciences.org
   - DOMAIN-SUFFIX,els-cdn.com
+  - DOMAIN-SUFFIX,elsevier-ae.com
   - DOMAIN-SUFFIX,elsevier.com
   - DOMAIN-SUFFIX,elsevier.io
-  - DOMAIN-SUFFIX,elsevier-ae.com
   - DOMAIN-SUFFIX,emerald.com
   - DOMAIN-SUFFIX,endnote.com
   - DOMAIN-SUFFIX,engineeringvillage.com
@@ -221,6 +221,7 @@ payload:
   - DOMAIN-SUFFIX,faccebookk.com
   - DOMAIN-SUFFIX,facdbook.com
   - DOMAIN-SUFFIX,facdebook.com
+  - DOMAIN-SUFFIX,face-book.com
   - DOMAIN-SUFFIX,faceabook.com
   - DOMAIN-SUFFIX,facebboc.com
   - DOMAIN-SUFFIX,facebbook.com
@@ -230,6 +231,7 @@ payload:
   - DOMAIN-SUFFIX,facebgook.com
   - DOMAIN-SUFFIX,facebhook.com
   - DOMAIN-SUFFIX,facebkkk.com
+  - DOMAIN-SUFFIX,facebo-ok.com
   - DOMAIN-SUFFIX,faceboak.com
   - DOMAIN-SUFFIX,facebock.com
   - DOMAIN-SUFFIX,facebocke.com
@@ -257,12 +259,28 @@ payload:
   - DOMAIN-SUFFIX,facebooik.com
   - DOMAIN-SUFFIX,facebooik.org
   - DOMAIN-SUFFIX,facebooj.com
+  - DOMAIN-SUFFIX,facebook-corp.com
+  - DOMAIN-SUFFIX,facebook-covid-19.com
+  - DOMAIN-SUFFIX,facebook-ebook.com
+  - DOMAIN-SUFFIX,facebook-forum.com
+  - DOMAIN-SUFFIX,facebook-hardware.com
+  - DOMAIN-SUFFIX,facebook-inc.com
+  - DOMAIN-SUFFIX,facebook-login.com
+  - DOMAIN-SUFFIX,facebook-newsroom.com
+  - DOMAIN-SUFFIX,facebook-newsroom.org
+  - DOMAIN-SUFFIX,facebook-pmdcenter.com
+  - DOMAIN-SUFFIX,facebook-pmdcenter.net
+  - DOMAIN-SUFFIX,facebook-pmdcenter.org
+  - DOMAIN-SUFFIX,facebook-privacy.com
+  - DOMAIN-SUFFIX,facebook-program.com
+  - DOMAIN-SUFFIX,facebook-studio.com
+  - DOMAIN-SUFFIX,facebook-support.org
+  - DOMAIN-SUFFIX,facebook-texas-holdem.com
+  - DOMAIN-SUFFIX,facebook-texas-holdem.net
   - DOMAIN-SUFFIX,facebook.br
   - DOMAIN-SUFFIX,facebook.ca
   - DOMAIN-SUFFIX,facebook.cc
   - DOMAIN-SUFFIX,facebook.com
-  - DOMAIN-SUFFIX,facebo-ok.com
-  - DOMAIN-SUFFIX,face-book.com
   - DOMAIN-SUFFIX,facebook.design
   - DOMAIN-SUFFIX,facebook.hu
   - DOMAIN-SUFFIX,facebook.in
@@ -298,40 +316,33 @@ payload:
   - DOMAIN-SUFFIX,facebookconnect.com
   - DOMAIN-SUFFIX,facebookconsultant.org
   - DOMAIN-SUFFIX,facebookcoronavirus.com
-  - DOMAIN-SUFFIX,facebook-corp.com
   - DOMAIN-SUFFIX,facebookcovers.org
-  - DOMAIN-SUFFIX,facebook-covid-19.com
   - DOMAIN-SUFFIX,facebookcredits.info
   - DOMAIN-SUFFIX,facebookdating.net
   - DOMAIN-SUFFIX,facebookdevelopergarage.com
   - DOMAIN-SUFFIX,facebookdusexe.org
-  - DOMAIN-SUFFIX,facebook-ebook.com
   - DOMAIN-SUFFIX,facebookemail.com
   - DOMAIN-SUFFIX,facebookenespanol.com
   - DOMAIN-SUFFIX,facebookexchange.com
   - DOMAIN-SUFFIX,facebookexchange.net
   - DOMAIN-SUFFIX,facebookfacebook.com
   - DOMAIN-SUFFIX,facebookflow.com
-  - DOMAIN-SUFFIX,facebook-forum.com
   - DOMAIN-SUFFIX,facebookgames.com
   - DOMAIN-SUFFIX,facebookgraphsearch.com
   - DOMAIN-SUFFIX,facebookgraphsearch.info
   - DOMAIN-SUFFIX,facebookgroups.com
-  - DOMAIN-SUFFIX,facebook-hardware.com
   - DOMAIN-SUFFIX,facebookhome.cc
   - DOMAIN-SUFFIX,facebookhome.com
   - DOMAIN-SUFFIX,facebookhome.info
   - DOMAIN-SUFFIX,facebookhub.com
   - DOMAIN-SUFFIX,facebooki.com
   - DOMAIN-SUFFIX,facebookinc.com
-  - DOMAIN-SUFFIX,facebook-inc.com
   - DOMAIN-SUFFIX,facebookland.com
   - DOMAIN-SUFFIX,facebooklikeexchange.com
   - DOMAIN-SUFFIX,facebooklive.com
   - DOMAIN-SUFFIX,facebooklivestaging.net
   - DOMAIN-SUFFIX,facebooklivestaging.org
   - DOMAIN-SUFFIX,facebooklogin.com
-  - DOMAIN-SUFFIX,facebook-login.com
   - DOMAIN-SUFFIX,facebooklogin.info
   - DOMAIN-SUFFIX,facebookloginhelp.net
   - DOMAIN-SUFFIX,facebooklogs.com
@@ -344,8 +355,6 @@ payload:
   - DOMAIN-SUFFIX,facebookmobile.com
   - DOMAIN-SUFFIX,facebookmsn.com
   - DOMAIN-SUFFIX,facebooknews.com
-  - DOMAIN-SUFFIX,facebook-newsroom.com
-  - DOMAIN-SUFFIX,facebook-newsroom.org
   - DOMAIN-SUFFIX,facebooknfl.com
   - DOMAIN-SUFFIX,facebooknude.com
   - DOMAIN-SUFFIX,facebookofsex.com
@@ -356,9 +365,6 @@ payload:
   - DOMAIN-SUFFIX,facebookphoto.com
   - DOMAIN-SUFFIX,facebookphotos.com
   - DOMAIN-SUFFIX,facebookpmdcenter.com
-  - DOMAIN-SUFFIX,facebook-pmdcenter.com
-  - DOMAIN-SUFFIX,facebook-pmdcenter.net
-  - DOMAIN-SUFFIX,facebook-pmdcenter.org
   - DOMAIN-SUFFIX,facebookpoke.net
   - DOMAIN-SUFFIX,facebookpoke.org
   - DOMAIN-SUFFIX,facebookpoker.info
@@ -367,8 +373,6 @@ payload:
   - DOMAIN-SUFFIX,facebookporn.org
   - DOMAIN-SUFFIX,facebookporno.net
   - DOMAIN-SUFFIX,facebookportal.com
-  - DOMAIN-SUFFIX,facebook-privacy.com
-  - DOMAIN-SUFFIX,facebook-program.com
   - DOMAIN-SUFFIX,facebookquotes4u.com
   - DOMAIN-SUFFIX,facebooks.com
   - DOMAIN-SUFFIX,facebooksafety.com
@@ -377,17 +381,13 @@ payload:
   - DOMAIN-SUFFIX,facebooksignup.net
   - DOMAIN-SUFFIX,facebooksite.net
   - DOMAIN-SUFFIX,facebookstories.com
-  - DOMAIN-SUFFIX,facebook-studio.com
   - DOMAIN-SUFFIX,facebookstudios.net
   - DOMAIN-SUFFIX,facebookstudios.org
   - DOMAIN-SUFFIX,facebooksupplier.com
   - DOMAIN-SUFFIX,facebooksuppliers.com
-  - DOMAIN-SUFFIX,facebook-support.org
   - DOMAIN-SUFFIX,facebookswagemea.com
   - DOMAIN-SUFFIX,facebookswagstore.com
   - DOMAIN-SUFFIX,facebooksz.com
-  - DOMAIN-SUFFIX,facebook-texas-holdem.com
-  - DOMAIN-SUFFIX,facebook-texas-holdem.net
   - DOMAIN-SUFFIX,facebookthreads.net
   - DOMAIN-SUFFIX,facebooktv.net
   - DOMAIN-SUFFIX,facebooktv.org
@@ -468,9 +468,9 @@ payload:
   - DOMAIN-SUFFIX,fbaddins.com
   - DOMAIN-SUFFIX,fbbmarket.com
   - DOMAIN-SUFFIX,fbboostyourbusiness.com
+  - DOMAIN-SUFFIX,fbcdn-a.akamaihd.net
   - DOMAIN-SUFFIX,fbcdn.com
   - DOMAIN-SUFFIX,fbcdn.net
-  - DOMAIN-SUFFIX,fbcdn-a.akamaihd.net
   - DOMAIN-SUFFIX,fbf8.com
   - DOMAIN-SUFFIX,fbfeedback.com
   - DOMAIN-SUFFIX,fbhome.com
@@ -540,10 +540,10 @@ payload:
   - DOMAIN-SUFFIX,frescolib.org
   - DOMAIN-SUFFIX,friendbook.info
   - DOMAIN-SUFFIX,friendfed.com
-  - DOMAIN-SUFFIX,friendfeed.com
   - DOMAIN-SUFFIX,friendfeed-api.com
-  - DOMAIN-SUFFIX,friendfeedmedia.com
   - DOMAIN-SUFFIX,friendfeed-media.com
+  - DOMAIN-SUFFIX,friendfeed.com
+  - DOMAIN-SUFFIX,friendfeedmedia.com
   - DOMAIN-SUFFIX,frontiersin.org
   - DOMAIN-SUFFIX,fsacebok.com
   - DOMAIN-SUFFIX,fscebook.com
@@ -563,6 +563,9 @@ payload:
   - DOMAIN-SUFFIX,ghproxy.com
   - DOMAIN-SUFFIX,gigsgigscloud.com
   - DOMAIN-SUFFIX,git.io
+  - DOMAIN-SUFFIX,github-atom-io-herokuapp-com.freetls.fastly.net
+  - DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com
+  - DOMAIN-SUFFIX,github-cloud.s3.amazonaws.com
   - DOMAIN-SUFFIX,github.blog
   - DOMAIN-SUFFIX,github.com
   - DOMAIN-SUFFIX,github.community
@@ -570,9 +573,6 @@ payload:
   - DOMAIN-SUFFIX,github.io
   - DOMAIN-SUFFIX,githubapp.com
   - DOMAIN-SUFFIX,githubassets.com
-  - DOMAIN-SUFFIX,github-atom-io-herokuapp-com.freetls.fastly.net
-  - DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com
-  - DOMAIN-SUFFIX,github-cloud.s3.amazonaws.com
   - DOMAIN-SUFFIX,githubcopilot.com
   - DOMAIN-SUFFIX,githubhackathon.com
   - DOMAIN-SUFFIX,githubnext.com
@@ -634,14 +634,16 @@ payload:
   - DOMAIN-SUFFIX,instagmania.com
   - DOMAIN-SUFFIX,instagor.com
   - DOMAIN-SUFFIX,instagr.am
-  - DOMAIN-SUFFIX,instagram.com
   - DOMAIN-SUFFIX,instagram-brand.com
+  - DOMAIN-SUFFIX,instagram-engineering.com
+  - DOMAIN-SUFFIX,instagram-help.com
+  - DOMAIN-SUFFIX,instagram-press.com
+  - DOMAIN-SUFFIX,instagram-press.net
+  - DOMAIN-SUFFIX,instagram.com
   - DOMAIN-SUFFIX,instagramci.com
   - DOMAIN-SUFFIX,instagramcn.com
   - DOMAIN-SUFFIX,instagramdi.com
-  - DOMAIN-SUFFIX,instagram-engineering.com
   - DOMAIN-SUFFIX,instagramhashtags.net
-  - DOMAIN-SUFFIX,instagram-help.com
   - DOMAIN-SUFFIX,instagramhilecim.com
   - DOMAIN-SUFFIX,instagramhilesi.org
   - DOMAIN-SUFFIX,instagramium.com
@@ -652,8 +654,6 @@ payload:
   - DOMAIN-SUFFIX,instagramn.com
   - DOMAIN-SUFFIX,instagrampartners.com
   - DOMAIN-SUFFIX,instagramphoto.com
-  - DOMAIN-SUFFIX,instagram-press.com
-  - DOMAIN-SUFFIX,instagram-press.net
   - DOMAIN-SUFFIX,instagramq.com
   - DOMAIN-SUFFIX,instagramsepeti.com
   - DOMAIN-SUFFIX,instagramtakipcisatinal.net
@@ -764,6 +764,7 @@ payload:
   - DOMAIN-SUFFIX,npmjs.com
   - DOMAIN-SUFFIX,npmjs.org
   - DOMAIN-SUFFIX,ocul.us
+  - DOMAIN-SUFFIX,oculus-china.com
   - DOMAIN-SUFFIX,oculus.com
   - DOMAIN-SUFFIX,oculus2014.com
   - DOMAIN-SUFFIX,oculus3d.com
@@ -771,7 +772,6 @@ payload:
   - DOMAIN-SUFFIX,oculusbrand.com
   - DOMAIN-SUFFIX,oculuscasino.net
   - DOMAIN-SUFFIX,oculuscdn.com
-  - DOMAIN-SUFFIX,oculus-china.com
   - DOMAIN-SUFFIX,oculusconnect.com
   - DOMAIN-SUFFIX,oculusdiving.com
   - DOMAIN-SUFFIX,oculusforbusiness.com
@@ -786,10 +786,10 @@ payload:
   - DOMAIN-SUFFIX,omgubuntu.co.uk
   - DOMAIN-SUFFIX,omscr.com
   - DOMAIN-SUFFIX,oninstagram.com
-  - DOMAIN-SUFFIX,online.net
   - DOMAIN-SUFFIX,online-deals.net
-  - DOMAIN-SUFFIX,onlineinstagram.com
   - DOMAIN-SUFFIX,online-instagram.com
+  - DOMAIN-SUFFIX,online.net
+  - DOMAIN-SUFFIX,onlineinstagram.com
   - DOMAIN-SUFFIX,opencreate.org
   - DOMAIN-SUFFIX,opengraphprotocol.com
   - DOMAIN-SUFFIX,opengraphprotocol.org
@@ -888,13 +888,13 @@ payload:
   - DOMAIN-SUFFIX,rsc.org
   - DOMAIN-SUFFIX,sagepub.com
   - DOMAIN-SUFFIX,scholarpedia.org
+  - DOMAIN-SUFFIX,sci-hub.tw
   - DOMAIN-SUFFIX,science.org
   - DOMAIN-SUFFIX,sciencedirect.com
   - DOMAIN-SUFFIX,sciencedirectassets.com
   - DOMAIN-SUFFIX,sciencemag.org
   - DOMAIN-SUFFIX,sciencenets.com
   - DOMAIN-SUFFIX,scientificamerican.com
-  - DOMAIN-SUFFIX,sci-hub.tw
   - DOMAIN-SUFFIX,scitation.org
   - DOMAIN-SUFFIX,scopus.com
   - DOMAIN-SUFFIX,semanticscholar.org
@@ -956,6 +956,26 @@ payload:
   - DOMAIN-SUFFIX,twvid.com
   - DOMAIN-SUFFIX,ualinux.com
   - DOMAIN-SUFFIX,ubucentrum.net
+  - DOMAIN-SUFFIX,ubuntu-br.org
+  - DOMAIN-SUFFIX,ubuntu-cl.org
+  - DOMAIN-SUFFIX,ubuntu-fi.org
+  - DOMAIN-SUFFIX,ubuntu-fr.org
+  - DOMAIN-SUFFIX,ubuntu-gr.org
+  - DOMAIN-SUFFIX,ubuntu-hr.org
+  - DOMAIN-SUFFIX,ubuntu-ie.org
+  - DOMAIN-SUFFIX,ubuntu-it.org
+  - DOMAIN-SUFFIX,ubuntu-manual.org
+  - DOMAIN-SUFFIX,ubuntu-news.ru
+  - DOMAIN-SUFFIX,ubuntu-nl.org
+  - DOMAIN-SUFFIX,ubuntu-pe.org
+  - DOMAIN-SUFFIX,ubuntu-pt.org
+  - DOMAIN-SUFFIX,ubuntu-rs.org
+  - DOMAIN-SUFFIX,ubuntu-se.org
+  - DOMAIN-SUFFIX,ubuntu-touch.io
+  - DOMAIN-SUFFIX,ubuntu-tr.net
+  - DOMAIN-SUFFIX,ubuntu-tw.org
+  - DOMAIN-SUFFIX,ubuntu-vn.org
+  - DOMAIN-SUFFIX,ubuntu-za.org
   - DOMAIN-SUFFIX,ubuntu.com
   - DOMAIN-SUFFIX,ubuntu.cz
   - DOMAIN-SUFFIX,ubuntu.hu
@@ -971,34 +991,14 @@ payload:
   - DOMAIN-SUFFIX,ubuntu.se
   - DOMAIN-SUFFIX,ubuntu.si
   - DOMAIN-SUFFIX,ubuntu.sk
-  - DOMAIN-SUFFIX,ubuntu-br.org
-  - DOMAIN-SUFFIX,ubuntu-cl.org
   - DOMAIN-SUFFIX,ubuntuclub.com
-  - DOMAIN-SUFFIX,ubuntu-fi.org
   - DOMAIN-SUFFIX,ubuntuforums.org
-  - DOMAIN-SUFFIX,ubuntu-fr.org
   - DOMAIN-SUFFIX,ubuntugeek.com
-  - DOMAIN-SUFFIX,ubuntu-gr.org
   - DOMAIN-SUFFIX,ubuntuguide.org
-  - DOMAIN-SUFFIX,ubuntu-hr.org
-  - DOMAIN-SUFFIX,ubuntu-ie.org
-  - DOMAIN-SUFFIX,ubuntu-it.org
   - DOMAIN-SUFFIX,ubuntulinux.jp
   - DOMAIN-SUFFIX,ubuntulinux.org
-  - DOMAIN-SUFFIX,ubuntu-manual.org
-  - DOMAIN-SUFFIX,ubuntu-news.ru
-  - DOMAIN-SUFFIX,ubuntu-nl.org
-  - DOMAIN-SUFFIX,ubuntu-pe.org
-  - DOMAIN-SUFFIX,ubuntu-pt.org
-  - DOMAIN-SUFFIX,ubuntu-rs.org
-  - DOMAIN-SUFFIX,ubuntu-se.org
   - DOMAIN-SUFFIX,ubuntustats.com
-  - DOMAIN-SUFFIX,ubuntu-touch.io
-  - DOMAIN-SUFFIX,ubuntu-tr.net
-  - DOMAIN-SUFFIX,ubuntu-tw.org
   - DOMAIN-SUFFIX,ubuntuusers.de
-  - DOMAIN-SUFFIX,ubuntu-vn.org
-  - DOMAIN-SUFFIX,ubuntu-za.org
   - DOMAIN-SUFFIX,uchicago.edu
   - DOMAIN-SUFFIX,ucla.edu
   - DOMAIN-SUFFIX,ukwhoswho.com
@@ -1028,6 +1028,9 @@ payload:
   - DOMAIN-SUFFIX,westlaw.com
   - DOMAIN-SUFFIX,westlawchina.com
   - DOMAIN-SUFFIX,westworldss.com
+  - DOMAIN-SUFFIX,whatsapp-plus.info
+  - DOMAIN-SUFFIX,whatsapp-plus.me
+  - DOMAIN-SUFFIX,whatsapp-plus.net
   - DOMAIN-SUFFIX,whatsapp.biz
   - DOMAIN-SUFFIX,whatsapp.cc
   - DOMAIN-SUFFIX,whatsapp.com
@@ -1036,9 +1039,6 @@ payload:
   - DOMAIN-SUFFIX,whatsapp.org
   - DOMAIN-SUFFIX,whatsapp.tv
   - DOMAIN-SUFFIX,whatsappbrand.com
-  - DOMAIN-SUFFIX,whatsapp-plus.info
-  - DOMAIN-SUFFIX,whatsapp-plus.me
-  - DOMAIN-SUFFIX,whatsapp-plus.net
   - DOMAIN-SUFFIX,whatshub.top
   - DOMAIN-SUFFIX,whyfacebook.com
   - DOMAIN-SUFFIX,wikibooks.org
@@ -1067,9 +1067,9 @@ payload:
   - DOMAIN-SUFFIX,worldbank.org
   - DOMAIN-SUFFIX,worldhack.com
   - DOMAIN-SUFFIX,worldscientific.com
+  - DOMAIN-SUFFIX,www-facebook.com
   - DOMAIN-SUFFIX,wwwfacebok.com
   - DOMAIN-SUFFIX,wwwfacebook.com
-  - DOMAIN-SUFFIX,www-facebook.com
   - DOMAIN-SUFFIX,wwwinstagram.com
   - DOMAIN-SUFFIX,wwwmfacebook.com
   - DOMAIN-SUFFIX,wznka.tk
@@ -1078,8 +1078,8 @@ payload:
   - DOMAIN-SUFFIX,yale.edu
   - DOMAIN-SUFFIX,yck.mumuceo.com
   - DOMAIN-SUFFIX,yogalayout.com
-  - DOMAIN-SUFFIX,zlib.life
   - DOMAIN-SUFFIX,z-lib.org
+  - DOMAIN-SUFFIX,zlib.life
   - DOMAIN-SUFFIX,zlibcdn.com
   - DOMAIN-SUFFIX,zlibcdn2.com
   - DOMAIN-SUFFIX,zotero.org

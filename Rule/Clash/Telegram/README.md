@@ -2,8 +2,8 @@
 
 - **策略组**：`电报信息`
 - **Behavior**：`classical`
-- **规则总数**：77 条
-- **更新时间**：2026-12-19 15:19:41 UTC
+- **规则总数**：79 条
+- **更新时间**：2026-12-19 15:22:15 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml
 
 ## Clash / Mihomo 配置
@@ -27,12 +27,12 @@ rules:
 |---|---:|
 | DOMAIN | 3 |
 | DOMAIN-KEYWORD | 2 |
-| DOMAIN-SUFFIX | 27 |
+| DOMAIN-SUFFIX | 29 |
 | IP-ASN | 5 |
 | IP-CIDR | 26 |
 | IP-CIDR6 | 8 |
 | PROCESS-NAME | 6 |
-| **TOTAL** | **77** |
+| **TOTAL** | **79** |
 
 > 已自动过滤 Clash/Mihomo rule-provider 不支持的 Surge 专属规则（USER-AGENT / URL-REGEX / 复合 OR）共 **1** 条。
 

@@ -1,7 +1,7 @@
 # NAME: PrivateTracker
 # POLICY: PT下载
 # BEHAVIOR: classical
-# UPDATED: 2026-12-19 15:19:41 UTC
+# UPDATED: 2026-12-19 15:22:15 UTC
 # DOMAIN: 146
 # DOMAIN-KEYWORD: 3
 # DOMAIN-SUFFIX: 393
@@ -83,6 +83,7 @@ payload:
   - DOMAIN,torrents.artixlinux.org
   - DOMAIN,torrentsmd.com
   - DOMAIN,tr.burnabyhighstar.com
+  - DOMAIN,tracker-udp.gbitt.info
   - DOMAIN,tracker.0x7c0.com
   - DOMAIN,tracker.anima.nz
   - DOMAIN,tracker.artixlinux.org
@@ -121,13 +122,13 @@ payload:
   - DOMAIN,tracker.skyts.net
   - DOMAIN,tracker.srv00.com
   - DOMAIN,tracker.swateam.org.uk
+  - DOMAIN,tracker.t-rb.org
   - DOMAIN,tracker.tamersunion.org
   - DOMAIN,tracker.theoks.net
   - DOMAIN,tracker.therarbg.com
   - DOMAIN,tracker.therarbg.to
   - DOMAIN,tracker.tiny-vps.com
   - DOMAIN,tracker.torrent.eu.org
-  - DOMAIN,tracker.t-rb.org
   - DOMAIN,tracker.tryhackx.org
   - DOMAIN,tracker.yemekyedim.com
   - DOMAIN,tracker1.520.jp
@@ -139,7 +140,6 @@ payload:
   - DOMAIN,tracker3.itzmx.com
   - DOMAIN,tracker4.itzmx.com
   - DOMAIN,trackers.mlsub.net
-  - DOMAIN,tracker-udp.gbitt.info
   - DOMAIN,ttk2.nbaonlineservice.com
   - DOMAIN,u4.trakx.crim.ist
   - DOMAIN,u6.trakx.crim.ist
@@ -287,15 +287,20 @@ payload:
   - DOMAIN-SUFFIX,funkytorrents.com
   - DOMAIN-SUFFIX,gainbound.net
   - DOMAIN-SUFFIX,gardencenterstage.org
+  - DOMAIN-SUFFIX,gay-torrents.org
   - DOMAIN-SUFFIX,gaytor.rent
   - DOMAIN-SUFFIX,gaytorrent.ru
-  - DOMAIN-SUFFIX,gay-torrents.org
   - DOMAIN-SUFFIX,gazellegames.net
   - DOMAIN-SUFFIX,gfxpeers.net
   - DOMAIN-SUFFIX,ghtt.net
   - DOMAIN-SUFFIX,greatposterwall.com
   - DOMAIN-SUFFIX,haidan.video
   - DOMAIN-SUFFIX,hares.top
+  - DOMAIN-SUFFIX,hd-only.org
+  - DOMAIN-SUFFIX,hd-space.org
+  - DOMAIN-SUFFIX,hd-space.pw
+  - DOMAIN-SUFFIX,hd-spain.com
+  - DOMAIN-SUFFIX,hd-torrents.org
   - DOMAIN-SUFFIX,hd4.xyz
   - DOMAIN-SUFFIX,hd4fans.org
   - DOMAIN-SUFFIX,hdarea.club
@@ -317,18 +322,13 @@ payload:
   - DOMAIN-SUFFIX,hdhome.org
   - DOMAIN-SUFFIX,hdkyl.in
   - DOMAIN-SUFFIX,hdkylin.com
-  - DOMAIN-SUFFIX,hd-only.org
   - DOMAIN-SUFFIX,hdpost.top
   - DOMAIN-SUFFIX,hdroute.org
   - DOMAIN-SUFFIX,hdsky.me
-  - DOMAIN-SUFFIX,hd-space.org
-  - DOMAIN-SUFFIX,hd-space.pw
-  - DOMAIN-SUFFIX,hd-spain.com
   - DOMAIN-SUFFIX,hdstreet.club
   - DOMAIN-SUFFIX,hdtime.org
-  - DOMAIN-SUFFIX,hd-torrents.org
-  - DOMAIN-SUFFIX,hdts.ru
   - DOMAIN-SUFFIX,hdts-announce.ru
+  - DOMAIN-SUFFIX,hdts.ru
   - DOMAIN-SUFFIX,hdturk.de
   - DOMAIN-SUFFIX,hdupt.com
   - DOMAIN-SUFFIX,hdwing.org
@@ -369,6 +369,7 @@ payload:
   - DOMAIN-SUFFIX,libble.me
   - DOMAIN-SUFFIX,losslessclub.com
   - DOMAIN-SUFFIX,lztr.me
+  - DOMAIN-SUFFIX,m-team.cc
   - DOMAIN-SUFFIX,madsrevolution.net
   - DOMAIN-SUFFIX,magictorrents.com
   - DOMAIN-SUFFIX,milkie.cc
@@ -379,7 +380,6 @@ payload:
   - DOMAIN-SUFFIX,morethan.tv
   - DOMAIN-SUFFIX,morethantv.me
   - DOMAIN-SUFFIX,msg.vg
-  - DOMAIN-SUFFIX,m-team.cc
   - DOMAIN-SUFFIX,mteam.fr
   - DOMAIN-SUFFIX,music-vid.com
   - DOMAIN-SUFFIX,mvgroup.org
@@ -430,8 +430,8 @@ payload:
   - DOMAIN-SUFFIX,pt.hdupt.com
   - DOMAIN-SUFFIX,pt.j99.info
   - DOMAIN-SUFFIX,pt.keepfrds.com
-  - DOMAIN-SUFFIX,pt.msg.vg
   - DOMAIN-SUFFIX,pt.m-team.cc
+  - DOMAIN-SUFFIX,pt.msg.vg
   - DOMAIN-SUFFIX,pt.nwsuaf6.edu.cn
   - DOMAIN-SUFFIX,pt.sjtu.edu.cn
   - DOMAIN-SUFFIX,pt.soulvoice.club
@@ -525,9 +525,9 @@ payload:
   - DOMAIN-SUFFIX,tv-vault.me
   - DOMAIN-SUFFIX,u2.dmhy.org
   - DOMAIN-SUFFIX,ubits.club
+  - DOMAIN-SUFFIX,uhd-heaven.xyz
   - DOMAIN-SUFFIX,uhd100.com
   - DOMAIN-SUFFIX,uhdbits.org
-  - DOMAIN-SUFFIX,uhd-heaven.xyz
   - DOMAIN-SUFFIX,ultrahd.net
   - DOMAIN-SUFFIX,upxin.net
   - DOMAIN-SUFFIX,vhstapes.org
@@ -535,10 +535,10 @@ payload:
   - DOMAIN-SUFFIX,wintersakura.net
   - DOMAIN-SUFFIX,world-in-hd.net
   - DOMAIN-SUFFIX,www.hdkylin.top
+  - DOMAIN-SUFFIX,x-ite.me
   - DOMAIN-SUFFIX,xauat6.edu.cn
   - DOMAIN-SUFFIX,xbtmusic.org
   - DOMAIN-SUFFIX,xingtan.one
-  - DOMAIN-SUFFIX,x-ite.me
   - DOMAIN-SUFFIX,xspeeds.eu
   - DOMAIN-SUFFIX,xthor.tk
   - DOMAIN-SUFFIX,xtremebytes.net

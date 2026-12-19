@@ -1,6 +1,6 @@
 # NAME: Music
 # POLICY: 无损音乐
-# UPDATED: 2026-12-19 15:19:41 UTC
+# UPDATED: 2026-12-19 15:22:15 UTC
 # DOMAIN: 13
 # DOMAIN-KEYWORD: 4
 # DOMAIN-SUFFIX: 76
@@ -15,11 +15,11 @@
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Pandora/Pandora.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/SoundCloud/SoundCloud.list
 DOMAIN,amp-api-edge.media.apple.com
-DOMAIN,aod.itunes.apple.com
 DOMAIN,aod-ssl.itunes.apple.com
+DOMAIN,aod.itunes.apple.com
+DOMAIN,audio-ssl.itunes.apple.com
 DOMAIN,audio.itunes.apple.com
 DOMAIN,audio4-ak-spotify-com.akamaized.net
-DOMAIN,audio-ssl.itunes.apple.com
 DOMAIN,cdn-spotify-experiments.conductrics.com
 DOMAIN,heads-ak-spotify-com.akamaized.net
 DOMAIN,mvod.itunes.apple.com
@@ -46,8 +46,8 @@ DOMAIN-SUFFIX,kobuz.fr
 DOMAIN-SUFFIX,lifeatspotify.com
 DOMAIN-SUFFIX,music.apple.com
 DOMAIN-SUFFIX,musickit.net
-DOMAIN-SUFFIX,pandora.com
 DOMAIN-SUFFIX,p-cdn.us
+DOMAIN-SUFFIX,pandora.com
 DOMAIN-SUFFIX,pscdn.co
 DOMAIN-SUFFIX,qobuz.at
 DOMAIN-SUFFIX,qobuz.be
@@ -80,6 +80,8 @@ DOMAIN-SUFFIX,sndcdn.com
 DOMAIN-SUFFIX,soundcloud.cloud
 DOMAIN-SUFFIX,soundcloud.com
 DOMAIN-SUFFIX,spoti.fi
+DOMAIN-SUFFIX,spotify-com.akamaized.net
+DOMAIN-SUFFIX,spotify-everywhere.com
 DOMAIN-SUFFIX,spotify.app.link
 DOMAIN-SUFFIX,spotify.com
 DOMAIN-SUFFIX,spotify.com.edgesuite.net
@@ -89,24 +91,22 @@ DOMAIN-SUFFIX,spotifycdn.com
 DOMAIN-SUFFIX,spotifycdn.net
 DOMAIN-SUFFIX,spotifycharts.com
 DOMAIN-SUFFIX,spotifycodes.com
-DOMAIN-SUFFIX,spotify-com.akamaized.net
-DOMAIN-SUFFIX,spotify-everywhere.com
 DOMAIN-SUFFIX,spotifyforbrands.com
 DOMAIN-SUFFIX,spotifyforvendors.com
 DOMAIN-SUFFIX,spotifyjobs.com
 DOMAIN-SUFFIX,spotifynewsroom.jp
 DOMAIN-SUFFIX,spotilocal.com
 DOMAIN-SUFFIX,static-qobuz.com
-DOMAIN-SUFFIX,tidal.com
 DOMAIN-SUFFIX,tidal-cms.s3.amazonaws.com
+DOMAIN-SUFFIX,tidal.com
 DOMAIN-SUFFIX,tidalhifi.com
 DOMAIN-SUFFIX,tospotify.com
 DOMAIN-SUFFIX,wimpmusic.com
 DOMAIN-SUFFIX,wwwapplemusic.com
-DOMAIN-KEYWORD,spotify
 DOMAIN-KEYWORD,-spotify-
-DOMAIN-KEYWORD,spotify.com
 DOMAIN-KEYWORD,-spotify-com
+DOMAIN-KEYWORD,spotify
+DOMAIN-KEYWORD,spotify.com
 PROCESS-NAME,com.spotify.music
 PROCESS-NAME,Music
 USER-AGENT,Music*

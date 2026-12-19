@@ -1,7 +1,7 @@
 # NAME: DouYin
 # POLICY: DIRECT
 # BEHAVIOR: classical
-# UPDATED: 2026-12-19 15:19:41 UTC
+# UPDATED: 2026-12-19 15:22:15 UTC
 # DOMAIN: 8
 # DOMAIN-KEYWORD: 9
 # DOMAIN-SUFFIX: 94
@@ -12,8 +12,8 @@ payload:
   - DOMAIN,log0-misc-hl.amemv.com
   - DOMAIN,ma3-normal-lq.zijieapi.com
   - DOMAIN,mon0-misc-hl.amemv.com
-  - DOMAIN,p5-sign.douyinpic.com
   - DOMAIN,p-aweme-im-img-sign.bytedance.net
+  - DOMAIN,p5-sign.douyinpic.com
   - DOMAIN,v5-dy-o-abtest.zjcdn.com
   - DOMAIN-SUFFIX,activity-wbsj.com
   - DOMAIN-SUFFIX,aihst8.com
@@ -27,10 +27,10 @@ payload:
   - DOMAIN-SUFFIX,betastar.cn
   - DOMAIN-SUFFIX,boxdouyin.com
   - DOMAIN-SUFFIX,bytecdn.cn
+  - DOMAIN-SUFFIX,byted-static.com
   - DOMAIN-SUFFIX,byted.org
   - DOMAIN-SUFFIX,bytedance.com
   - DOMAIN-SUFFIX,bytednsdoc.com
-  - DOMAIN-SUFFIX,byted-static.com
   - DOMAIN-SUFFIX,byteeffecttos.com
   - DOMAIN-SUFFIX,bytegecko.com
   - DOMAIN-SUFFIX,bytegoofy.com

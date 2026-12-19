@@ -1,15 +1,15 @@
 # NAME: Telegram
 # POLICY: 电报信息
 # BEHAVIOR: classical
-# UPDATED: 2026-12-19 15:19:41 UTC
+# UPDATED: 2026-12-19 15:22:15 UTC
 # DOMAIN: 3
 # DOMAIN-KEYWORD: 2
-# DOMAIN-SUFFIX: 27
+# DOMAIN-SUFFIX: 29
 # IP-ASN: 5
 # IP-CIDR: 26
 # IP-CIDR6: 8
 # PROCESS-NAME: 6
-# TOTAL: 77
+# TOTAL: 79
 payload:
   - DOMAIN,api.imem.app
   - DOMAIN,api.iturrit.com
@@ -17,9 +17,11 @@ payload:
   - DOMAIN-SUFFIX,cdn-telegram.org
   - DOMAIN-SUFFIX,comments.app
   - DOMAIN-SUFFIX,contest.com
+  - DOMAIN-SUFFIX,contest.dev
   - DOMAIN-SUFFIX,fragment.com
   - DOMAIN-SUFFIX,graph.org
   - DOMAIN-SUFFIX,legra.ph
+  - DOMAIN-SUFFIX,magic.org
   - DOMAIN-SUFFIX,mbrx.app
   - DOMAIN-SUFFIX,nicegram.app
   - DOMAIN-SUFFIX,quiz.directory
@@ -28,11 +30,11 @@ payload:
   - DOMAIN-SUFFIX,tdesktop.com
   - DOMAIN-SUFFIX,telega.one
   - DOMAIN-SUFFIX,telegra.ph
+  - DOMAIN-SUFFIX,telegram-cdn.org
   - DOMAIN-SUFFIX,telegram.dog
   - DOMAIN-SUFFIX,telegram.me
   - DOMAIN-SUFFIX,telegram.org
   - DOMAIN-SUFFIX,telegram.space
-  - DOMAIN-SUFFIX,telegram-cdn.org
   - DOMAIN-SUFFIX,telegramdownload.com
   - DOMAIN-SUFFIX,telesco.pe
   - DOMAIN-SUFFIX,tg.dev
@@ -45,8 +47,8 @@ payload:
   - DOMAIN-KEYWORD,telegram
   - PROCESS-NAME,nekox.messenger
   - PROCESS-NAME,org.telegram.messenger
-  - PROCESS-NAME,Telegram.exe
   - PROCESS-NAME,telegram-desktop
+  - PROCESS-NAME,Telegram.exe
   - PROCESS-NAME,tw.nekomimi.nekogram
   - PROCESS-NAME,xyz.nextalone.nagram
   - IP-ASN,211157,no-resolve

@@ -3,7 +3,7 @@
 - **策略组**：`谷歌服务`
 - **Behavior**：`classical`
 - **规则总数**：829 条
-- **更新时间**：2026-12-19 15:19:41 UTC
+- **更新时间**：2026-12-19 15:22:15 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Google/Google.yaml
 
 ## Clash / Mihomo 配置
