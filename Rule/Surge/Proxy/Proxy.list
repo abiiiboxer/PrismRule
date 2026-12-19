@@ -1,12 +1,12 @@
 # NAME: Proxy
 # POLICY: 节点选择
-# UPDATED: 2026-12-19 01:34:28 UTC
+# UPDATED: 2026-12-19 15:19:41 UTC
 # DOMAIN: 13
-# DOMAIN-KEYWORD: 15
-# DOMAIN-SUFFIX: 1132
+# DOMAIN-KEYWORD: 13
+# DOMAIN-SUFFIX: 1063
 # IP-ASN: 1
 # IP-CIDR: 40
-# TOTAL: 1201
+# TOTAL: 1130
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/GitHub/GitHub.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Discord/Discord.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Docker/Docker.list
@@ -18,7 +18,6 @@
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Facebook/Facebook.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Twitter/Twitter.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Wikimedia/Wikimedia.list
-# SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/Porn/Porn.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Whatsapp/Whatsapp.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Ubuntu/Ubuntu.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Reddit/Reddit.list
@@ -45,11 +44,6 @@ DOMAIN-SUFFIX,1lib.to
 DOMAIN-SUFFIX,1lib.tw
 DOMAIN-SUFFIX,2lib.org
 DOMAIN-SUFFIX,3lib.net
-DOMAIN-SUFFIX,3movs.com
-DOMAIN-SUFFIX,4tube.com
-DOMAIN-SUFFIX,85tube.com
-DOMAIN-SUFFIX,91porn.com
-DOMAIN-SUFFIX,abbywinters.com
 DOMAIN-SUFFIX,aboutfacebook.com
 DOMAIN-SUFFIX,accessfacebookfromschool.com
 DOMAIN-SUFFIX,accountkit.com
@@ -63,7 +57,6 @@ DOMAIN-SUFFIX,aclweb.org
 DOMAIN-SUFFIX,acm.org
 DOMAIN-SUFFIX,acs.org
 DOMAIN-SUFFIX,ads-twitter.com
-DOMAIN-SUFFIX,adultempire.com
 DOMAIN-SUFFIX,advancediddetection.com
 DOMAIN-SUFFIX,aerialline.com
 DOMAIN-SUFFIX,aiaa.org
@@ -98,10 +91,8 @@ DOMAIN-SUFFIX,atom.io
 DOMAIN-SUFFIX,atscaleconference.com
 DOMAIN-SUFFIX,audioscrobbler.com
 DOMAIN-SUFFIX,azureedge.net
-DOMAIN-SUFFIX,backroomcastingcouch.com
 DOMAIN-SUFFIX,bbfc1.tk
 DOMAIN-SUFFIX,bc9oa.tk
-DOMAIN-SUFFIX,beeg.com
 DOMAIN-SUFFIX,berkeley.edu
 DOMAIN-SUFFIX,bgp.he.net
 DOMAIN-SUFFIX,bigbeans.solutions
@@ -136,14 +127,11 @@ DOMAIN-SUFFIX,buyoculus.com
 DOMAIN-SUFFIX,bvuno.tk
 DOMAIN-SUFFIX,bwh88.net
 DOMAIN-SUFFIX,cabdirect.org
-DOMAIN-SUFFIX,cam4.com
 DOMAIN-SUFFIX,cambridge.org
 DOMAIN-SUFFIX,cambridgedigital.net
 DOMAIN-SUFFIX,cambridgemaths.org
 DOMAIN-SUFFIX,cambridgeschoolshakespeare.com
-DOMAIN-SUFFIX,camsoda.com
 DOMAIN-SUFFIX,canonical.com
-DOMAIN-SUFFIX,caoliu.io
 DOMAIN-SUFFIX,careersatfb.com
 DOMAIN-SUFFIX,carstagram.com
 DOMAIN-SUFFIX,cas.org
@@ -151,7 +139,6 @@ DOMAIN-SUFFIX,cdninstagram.com
 DOMAIN-SUFFIX,cdnpure.com
 DOMAIN-SUFFIX,celebgramme.com
 DOMAIN-SUFFIX,cell.com
-DOMAIN-SUFFIX,chaturbate.com
 DOMAIN-SUFFIX,chickstagram.com
 DOMAIN-SUFFIX,china-facebook.com
 DOMAIN-SUFFIX,clarivate.com
@@ -229,10 +216,8 @@ DOMAIN-SUFFIX,emerald.com
 DOMAIN-SUFFIX,endnote.com
 DOMAIN-SUFFIX,engineeringvillage.com
 DOMAIN-SUFFIX,epigeum.com
-DOMAIN-SUFFIX,eporner.com
 DOMAIN-SUFFIX,europepmc.org
 DOMAIN-SUFFIX,evise.com
-DOMAIN-SUFFIX,exploitedcollegegirls.com
 DOMAIN-SUFFIX,expresswifi.com
 DOMAIN-SUFFIX,f8.com
 DOMAIN-SUFFIX,faacebok.com
@@ -481,7 +466,6 @@ DOMAIN-SUFFIX,faecebok.com
 DOMAIN-SUFFIX,faesebook.com
 DOMAIN-SUFFIX,fafacebook.com
 DOMAIN-SUFFIX,faicbooc.com
-DOMAIN-SUFFIX,faphouse.com
 DOMAIN-SUFFIX,fasebokk.com
 DOMAIN-SUFFIX,fasebook.com
 DOMAIN-SUFFIX,faseboox.com
@@ -564,8 +548,6 @@ DOMAIN-SUFFIX,freefacebook.com
 DOMAIN-SUFFIX,freefacebook.net
 DOMAIN-SUFFIX,freefacebookads.net
 DOMAIN-SUFFIX,freefblikes.com
-DOMAIN-SUFFIX,freeones.com
-DOMAIN-SUFFIX,freeones.xxx
 DOMAIN-SUFFIX,freindfeed.com
 DOMAIN-SUFFIX,frescolib.org
 DOMAIN-SUFFIX,friendbook.info
@@ -586,10 +568,6 @@ DOMAIN-SUFFIX,gacebook.com
 DOMAIN-SUFFIX,gale.com
 DOMAIN-SUFFIX,galegroup.com
 DOMAIN-SUFFIX,gameroom.com
-DOMAIN-SUFFIX,gaydvdempire.com
-DOMAIN-SUFFIX,gayempire.com
-DOMAIN-SUFFIX,gaymaletube.com
-DOMAIN-SUFFIX,gaywire.com
 DOMAIN-SUFFIX,geoscienceworld.org
 DOMAIN-SUFFIX,gfacecbook.com
 DOMAIN-SUFFIX,ggsrv.com
@@ -616,7 +594,6 @@ DOMAIN-SUFFIX,githubuniverse.com
 DOMAIN-SUFFIX,githubusercontent.com
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,groups.com
-DOMAIN-SUFFIX,guyselector.com
 DOMAIN-SUFFIX,hackerfacebook.com
 DOMAIN-SUFFIX,hackfacebook.com
 DOMAIN-SUFFIX,hackfacebookid.com
@@ -632,7 +609,6 @@ DOMAIN-SUFFIX,hostevaluate.com
 DOMAIN-SUFFIX,hostloc.com
 DOMAIN-SUFFIX,hotio.dev
 DOMAIN-SUFFIX,howtohackfacebook-account.com
-DOMAIN-SUFFIX,hqporner.com
 DOMAIN-SUFFIX,hsfacebook.com
 DOMAIN-SUFFIX,httpfacebook.com
 DOMAIN-SUFFIX,httpsfacebook.com
@@ -641,7 +617,6 @@ DOMAIN-SUFFIX,hytron.io
 DOMAIN-SUFFIX,i.org
 DOMAIN-SUFFIX,ic.ac.uk
 DOMAIN-SUFFIX,icevirtuallibrary.com
-DOMAIN-SUFFIX,iconmale.com
 DOMAIN-SUFFIX,ieee.org
 DOMAIN-SUFFIX,ieeecomputer.org
 DOMAIN-SUFFIX,ieeecomputersociety.org
@@ -718,11 +693,8 @@ DOMAIN-SUFFIX,ip6.static.sl-reverse.com
 DOMAIN-SUFFIX,isca-speech.org
 DOMAIN-SUFFIX,isiknowledge.com
 DOMAIN-SUFFIX,itnnl.tk
-DOMAIN-SUFFIX,jable.tv
 DOMAIN-SUFFIX,jamanetwork.com
 DOMAIN-SUFFIX,japanknowledge.com
-DOMAIN-SUFFIX,javhd.com
-DOMAIN-SUFFIX,javmenu.com
 DOMAIN-SUFFIX,jbc.org
 DOMAIN-SUFFIX,jbe-platform.com
 DOMAIN-SUFFIX,jdw1v.tk
@@ -783,13 +755,10 @@ DOMAIN-SUFFIX,mitpressjournals.org
 DOMAIN-SUFFIX,mobilefacebook.com
 DOMAIN-SUFFIX,moerats.com
 DOMAIN-SUFFIX,moneywithfacebook.com
-DOMAIN-SUFFIX,motherless.com
 DOMAIN-SUFFIX,mpg.de
 DOMAIN-SUFFIX,musicbrainz.org
 DOMAIN-SUFFIX,mwrel.tk
 DOMAIN-SUFFIX,myfbfans.com
-DOMAIN-SUFFIX,myfreecams.com
-DOMAIN-SUFFIX,mygaysites.com
 DOMAIN-SUFFIX,myilibrary.com
 DOMAIN-SUFFIX,myoctocat.com
 DOMAIN-SUFFIX,name.com
@@ -797,15 +766,12 @@ DOMAIN-SUFFIX,nature.com
 DOMAIN-SUFFIX,nbabot.net
 DOMAIN-SUFFIX,ncbi.nlm.nih.gov
 DOMAIN-SUFFIX,nejm.org
-DOMAIN-SUFFIX,netflav5.com
-DOMAIN-SUFFIX,netvideogirls.com
 DOMAIN-SUFFIX,neurology.org
 DOMAIN-SUFFIX,newisiknowledge.com
 DOMAIN-SUFFIX,newsfeed.com
 DOMAIN-SUFFIX,nextstop.com
 DOMAIN-SUFFIX,nnr.moe
 DOMAIN-SUFFIX,nodeseek.com
-DOMAIN-SUFFIX,noirmale.com
 DOMAIN-SUFFIX,npm.community
 DOMAIN-SUFFIX,npmjs.com
 DOMAIN-SUFFIX,npmjs.org
@@ -836,7 +802,6 @@ DOMAIN-SUFFIX,online.net
 DOMAIN-SUFFIX,online-deals.net
 DOMAIN-SUFFIX,onlineinstagram.com
 DOMAIN-SUFFIX,online-instagram.com
-DOMAIN-SUFFIX,onlyfans.com
 DOMAIN-SUFFIX,opencreate.org
 DOMAIN-SUFFIX,opengraphprotocol.com
 DOMAIN-SUFFIX,opengraphprotocol.org
@@ -871,15 +836,6 @@ DOMAIN-SUFFIX,physiology.org
 DOMAIN-SUFFIX,pkulaw.com
 DOMAIN-SUFFIX,plos.org
 DOMAIN-SUFFIX,pnas.org
-DOMAIN-SUFFIX,pornavhd.com
-DOMAIN-SUFFIX,pornbest.org
-DOMAIN-SUFFIX,porndig.com
-DOMAIN-SUFFIX,porndudecasting.com
-DOMAIN-SUFFIX,porngo.com
-DOMAIN-SUFFIX,pornhub.com
-DOMAIN-SUFFIX,pornobae.com
-DOMAIN-SUFFIX,pornone.com
-DOMAIN-SUFFIX,porntrex.com
 DOMAIN-SUFFIX,postimg.cc
 DOMAIN-SUFFIX,powersunitedvr.com
 DOMAIN-SUFFIX,pqqx2.tk
@@ -893,8 +849,6 @@ DOMAIN-SUFFIX,ptpimg.me
 DOMAIN-SUFFIX,pureapk.com
 DOMAIN-SUFFIX,pyrobot.org
 DOMAIN-SUFFIX,pythonhosted.org
-DOMAIN-SUFFIX,qsav808.pw
-DOMAIN-SUFFIX,r18.dev
 DOMAIN-SUFFIX,rarbg.bypassed.org
 DOMAIN-SUFFIX,rarbg.is
 DOMAIN-SUFFIX,rarbg.link
@@ -932,7 +886,6 @@ DOMAIN-SUFFIX,reddituploads.com
 DOMAIN-SUFFIX,reddituploads.com.cdn-cf.behance.net
 DOMAIN-SUFFIX,reddituploads.com.cdn-cf.dropbox.com
 DOMAIN-SUFFIX,redkix.com
-DOMAIN-SUFFIX,redtube.com
 DOMAIN-SUFFIX,repo.new
 DOMAIN-SUFFIX,researchgate.net
 DOMAIN-SUFFIX,rfnva.tk
@@ -946,7 +899,6 @@ DOMAIN-SUFFIX,routledgehandbooks.com
 DOMAIN-SUFFIX,royalsocietypublishing.org
 DOMAIN-SUFFIX,rsc.org
 DOMAIN-SUFFIX,sagepub.com
-DOMAIN-SUFFIX,sayuncle.com
 DOMAIN-SUFFIX,scholarpedia.org
 DOMAIN-SUFFIX,science.org
 DOMAIN-SUFFIX,sciencedirect.com
@@ -970,19 +922,14 @@ DOMAIN-SUFFIX,sipriyearbook.org
 DOMAIN-SUFFIX,sleele.com
 DOMAIN-SUFFIX,slowcheetah.org
 DOMAIN-SUFFIX,snapcraft.io
-DOMAIN-SUFFIX,spankbang.com
 DOMAIN-SUFFIX,spiedigitallibrary.org
 DOMAIN-SUFFIX,sportsfacebook.com
 DOMAIN-SUFFIX,sportstream.com
 DOMAIN-SUFFIX,springer.com
 DOMAIN-SUFFIX,springerlink.com
 DOMAIN-SUFFIX,springernature.com
-DOMAIN-SUFFIX,stashdb.org
 DOMAIN-SUFFIX,statsmakemecry.com
-DOMAIN-SUFFIX,stboy.net
-DOMAIN-SUFFIX,stripchat.com
 DOMAIN-SUFFIX,supportfacebook.com
-DOMAIN-SUFFIX,sxyprn.com
 DOMAIN-SUFFIX,t.co
 DOMAIN-SUFFIX,tandf.co.uk
 DOMAIN-SUFFIX,tandfonline.com
@@ -996,18 +943,11 @@ DOMAIN-SUFFIX,thefind.com
 DOMAIN-SUFFIX,thegithubshop.com
 DOMAIN-SUFFIX,theinstagramhack.com
 DOMAIN-SUFFIX,thelancet.com
-DOMAIN-SUFFIX,theporndb.net
-DOMAIN-SUFFIX,theporndude.com
-DOMAIN-SUFFIX,therarbg.to
-DOMAIN-SUFFIX,tiktokcrb508.pw
-DOMAIN-SUFFIX,titanmen.com
 DOMAIN-SUFFIX,tlsusenet.com
 DOMAIN-SUFFIX,tnjqk.tk
 DOMAIN-SUFFIX,toolforge.org
 DOMAIN-SUFFIX,toplayerserver.com
 DOMAIN-SUFFIX,trakt.tv
-DOMAIN-SUFFIX,tt1069.com
-DOMAIN-SUFFIX,tube8.com
 DOMAIN-SUFFIX,turnitin.com
 DOMAIN-SUFFIX,tweetdeck.com
 DOMAIN-SUFFIX,twimg.co
@@ -1074,7 +1014,6 @@ DOMAIN-SUFFIX,ubuntu-za.org
 DOMAIN-SUFFIX,uchicago.edu
 DOMAIN-SUFFIX,ucla.edu
 DOMAIN-SUFFIX,ukwhoswho.com
-DOMAIN-SUFFIX,ulusmod109.pw
 DOMAIN-SUFFIX,umass.edu
 DOMAIN-SUFFIX,un.org
 DOMAIN-SUFFIX,uni-bielefeld.de
@@ -1089,9 +1028,7 @@ DOMAIN-SUFFIX,veryshortintroductions.com
 DOMAIN-SUFFIX,viewpointsfromfacebook.com
 DOMAIN-SUFFIX,vine.co
 DOMAIN-SUFFIX,virmach.com
-DOMAIN-SUFFIX,virtualrealgay.com
 DOMAIN-SUFFIX,vpsxb.net
-DOMAIN-SUFFIX,vxxx.com
 DOMAIN-SUFFIX,w.wiki
 DOMAIN-SUFFIX,wa.me
 DOMAIN-SUFFIX,wanfangdata.com
@@ -1149,17 +1086,10 @@ DOMAIN-SUFFIX,wwwinstagram.com
 DOMAIN-SUFFIX,wwwmfacebook.com
 DOMAIN-SUFFIX,wznka.tk
 DOMAIN-SUFFIX,x.com
-DOMAIN-SUFFIX,xchina.tube
-DOMAIN-SUFFIX,xhamster.com
-DOMAIN-SUFFIX,xmoviesforyou.com
 DOMAIN-SUFFIX,xn--4gq62f52gdss.com
-DOMAIN-SUFFIX,xnxx.com
-DOMAIN-SUFFIX,xtube.com
-DOMAIN-SUFFIX,xvideos.com
 DOMAIN-SUFFIX,yale.edu
 DOMAIN-SUFFIX,yck.mumuceo.com
 DOMAIN-SUFFIX,yogalayout.com
-DOMAIN-SUFFIX,youjizz.com
 DOMAIN-SUFFIX,zlib.life
 DOMAIN-SUFFIX,z-lib.org
 DOMAIN-SUFFIX,zlibcdn.com
@@ -1176,9 +1106,7 @@ DOMAIN-KEYWORD,grindr
 DOMAIN-KEYWORD,htx.com
 DOMAIN-KEYWORD,instagram
 DOMAIN-KEYWORD,musicbrainz
-DOMAIN-KEYWORD,pantheonmen
 DOMAIN-KEYWORD,raidrive
-DOMAIN-KEYWORD,rarbg
 DOMAIN-KEYWORD,twitter
 DOMAIN-KEYWORD,unraid
 DOMAIN-KEYWORD,whatsapp

@@ -13,6 +13,7 @@ rule-providers:
   Google: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Google/Google.yaml', path: ./Rules/Google.yaml }
   Microsoft: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml', path: ./Rules/Microsoft.yaml }
   Music: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Music/Music.yaml', path: ./Rules/Music.yaml }
+  Porn: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Porn/Porn.yaml', path: ./Rules/Porn.yaml }
   PrivateTracker: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/PrivateTracker/PrivateTracker.yaml', path: ./Rules/PrivateTracker.yaml }
   Proxy: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Proxy/Proxy.yaml', path: ./Rules/Proxy.yaml }
   Reject: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Reject/Reject.yaml', path: ./Rules/Reject.yaml }
@@ -28,6 +29,7 @@ rules:
   - RULE-SET,Block,全球拦截
   - RULE-SET,AI,人工智能
   - RULE-SET,Proxy,节点选择
+  - RULE-SET,Porn,节点选择
   - RULE-SET,GlobalMedia,环球影视
   - RULE-SET,Music,无损音乐
   - RULE-SET,Telegram,电报信息

@@ -45,8 +45,8 @@ $policyName = @{
 $policyAlias = @{ 'DIRECT' = '全球直连' }
 # 仅保留外部直链、不托管到本库的规则集名 (其余加进 sources.txt 的上游都会托管到本库并定时更新)
 $externalOnly = @()
-# 保持独立的规则集 (不并入合集, 原样保留): DouYin 必须在 TikTok 前且带 extended-matching; Direct 独立于国内服务合集 China; ChinaMax_Domain 是大型 DOMAIN-SET; ASN.China 独立托管并跟随上游更新
-$keepSoloNames = @('DouYin', 'Direct', 'ChinaMax_Domain', 'ASN.China')
+# 保持独立的规则集 (不并入合集, 原样保留): DouYin 必须在 TikTok 前且带 extended-matching; Porn / Direct 独立于合集; ChinaMax_Domain 是大型 DOMAIN-SET; ASN.China 独立托管并跟随上游更新
+$keepSoloNames = @('DouYin', 'Porn', 'Direct', 'ChinaMax_Domain', 'ASN.China')
 
 # 不从参考库 (MultiClientProxyCore / SynlenceRule) 补充的规则集
 $noSupplement = @('Speedtest', 'Proxy', 'Block', 'Reject', 'Usenet', 'PrivateTracker', 'Direct', 'ChinaMax_Domain', 'ASN.China')
@@ -60,7 +60,7 @@ $subtractFrom = @{
 
 # 输出 [Rule] 的顺序 (按 clash.yaml 模版顺序: 具体分流与拦截在前, 大厂/游戏/直连兜底在后)
 $groupOrder = @(
-    'Reject', 'DouYin', 'Block', 'AI', 'Proxy',
+    'Reject', 'DouYin', 'Block', 'AI', 'Proxy', 'Porn',
     'GlobalMedia', 'Music', 'Telegram', 'YouTube', 'Google',
     'TikTok', 'Finance', 'Apple', 'Microsoft', 'Speedtest',
     'Game', 'Usenet', 'PrivateTracker', 'Direct', 'China',

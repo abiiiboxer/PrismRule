@@ -1,8 +1,8 @@
 # Proxy
 
 - **策略组**：`节点选择`
-- **规则总数**：1201 条
-- **更新时间**：2026-12-19 01:34:28 UTC
+- **规则总数**：1130 条
+- **更新时间**：2026-12-19 15:19:41 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Proxy/Proxy.list
 
 ## Surge 配置
@@ -16,11 +16,11 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Pro
 | 类型 | 数量 |
 |---|---:|
 | DOMAIN | 13 |
-| DOMAIN-KEYWORD | 15 |
-| DOMAIN-SUFFIX | 1132 |
+| DOMAIN-KEYWORD | 13 |
+| DOMAIN-SUFFIX | 1063 |
 | IP-ASN | 1 |
 | IP-CIDR | 40 |
-| **TOTAL** | **1201** |
+| **TOTAL** | **1130** |
 
 ## 来源列表
 
@@ -35,7 +35,6 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Pro
 - [Facebook](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Facebook/Facebook.list)
 - [Twitter](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Twitter/Twitter.list)
 - [Wikimedia](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Wikimedia/Wikimedia.list)
-- [Porn](https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/Porn/Porn.list)
 - [Whatsapp](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Whatsapp/Whatsapp.list)
 - [Ubuntu](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Ubuntu/Ubuntu.list)
 - [Reddit](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Reddit/Reddit.list)

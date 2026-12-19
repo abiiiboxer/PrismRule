@@ -2,7 +2,7 @@
 
 自用精简合并分流规则库，同时提供 **Surge** 与 **Clash / Mihomo** 规则集。
 
-- 原 154 个零散规则集按策略组合并精简为 **22** 个（全部 22 个均由本库托管并跟随上游自动更新）。
+- 原 154 个零散规则集按策略组合并精简为 **23** 个（全部 23 个均由本库托管并跟随上游自动更新）。
 - 三大厂规则（Apple / Microsoft / Google）已自动剔除已拆分的子服务规则（AppleMusic、AppleTV、YouTube、Gemini、Copilot、GitHub、Xbox）。
 - 完整配置：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，合并明细见 [REPORT.md](./REPORT.md)。
 
@@ -14,7 +14,8 @@
 | DouYin | DIRECT | [目录](./Rule/Surge/DouYin) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/DouYin/DouYin.list) (111) | [目录](./Rule/Clash/DouYin) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/DouYin/DouYin.yaml) (111, classical) |
 | Block | 全球拦截 | [目录](./Rule/Surge/Block) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Block/Block.list) (137) | [目录](./Rule/Clash/Block) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Block/Block.yaml) (137, classical) |
 | AI | 人工智能 | [目录](./Rule/Surge/AI) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/AI/AI.list) (615) | [目录](./Rule/Clash/AI) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/AI/AI.yaml) (613, classical) |
-| Proxy | 节点选择 | [目录](./Rule/Surge/Proxy) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Proxy/Proxy.list) (1201) | [目录](./Rule/Clash/Proxy) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Proxy/Proxy.yaml) (1201, classical) |
+| Proxy | 节点选择 | [目录](./Rule/Surge/Proxy) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Proxy/Proxy.list) (1130) | [目录](./Rule/Clash/Proxy) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Proxy/Proxy.yaml) (1130, classical) |
+| Porn | 节点选择 | [目录](./Rule/Surge/Porn) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Porn/Porn.list) (6548) | [目录](./Rule/Clash/Porn) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Porn/Porn.yaml) (6547, classical) |
 | GlobalMedia | 环球影视 | [目录](./Rule/Surge/GlobalMedia) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/GlobalMedia/GlobalMedia.list) (2665) | [目录](./Rule/Clash/GlobalMedia) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/GlobalMedia/GlobalMedia.yaml) (2640, classical) |
 | Music | 无损音乐 | [目录](./Rule/Surge/Music) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Music/Music.list) (105) | [目录](./Rule/Clash/Music) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Music/Music.yaml) (99, classical) |
 | Telegram | 电报信息 | [目录](./Rule/Surge/Telegram) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Telegram/Telegram.list) (78) | [目录](./Rule/Clash/Telegram) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml) (77, classical) |

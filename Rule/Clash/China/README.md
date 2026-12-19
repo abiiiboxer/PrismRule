@@ -3,7 +3,7 @@
 - **策略组**：`全球直连`
 - **Behavior**：`classical`
 - **规则总数**：6987 条
-- **更新时间**：2026-12-19 01:34:28 UTC
+- **更新时间**：2026-12-19 15:19:41 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/China/China.yaml
 
 ## Clash / Mihomo 配置

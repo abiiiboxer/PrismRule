@@ -1,8 +1,8 @@
 # 合并报告
 
-生成时间: 2026-12-19 01:34:28 UTC
+生成时间: 2026-12-19 15:19:41 UTC
 
-原规则集: 154 个 → 合并后: 22 个（全部 22 个均由本库托管并跟随上游自动更新）
+原规则集: 154 个 → 合并后: 23 个（全部 23 个均由本库托管并跟随上游自动更新）
 
 | 文件 | 策略 | 来源数 | 原规则 | 组内去重 | 参考库补充 | 剔除子服务 | 输出 |
 |---|---|---|---|---|---|---|---|
@@ -10,7 +10,8 @@
 | DouYin | DIRECT | 1 | 34 | 0 | +77 | -0 | **111** |
 | Block (未合并) | 全球拦截 | 1 | 137 | 0 | +0 | -0 | **137** |
 | AI | 人工智能 | 5 | 272 | 63 | +406 | -0 | **615** |
-| Proxy | 节点选择 | 15 | 1210 | 9 | +0 | -0 | **1201** |
+| Proxy | 节点选择 | 14 | 1138 | 8 | +0 | -0 | **1130** |
+| Porn | 节点选择 | 1 | 72 | 1 | +6477 | -0 | **6548** |
 | GlobalMedia | 环球影视 | 30 | 2190 | 98 | +573 | -0 | **2665** |
 | Music | 无损音乐 | 6 | 88 | 1 | +18 | -0 | **105** |
 | Telegram | 电报信息 | 1 | 46 | 0 | +32 | -0 | **78** |
@@ -32,7 +33,7 @@
 ## 合并组成
 
 - **AI** (人工智能): OpenAI, Claude, Copilot, Gemini, AI
-- **Proxy** (节点选择): GitHub, Discord, Docker, Rarbg, LastFM, Proxy, Scholar, Instagram, Facebook, Twitter, Wikimedia, Porn, Whatsapp, Ubuntu, Reddit
+- **Proxy** (节点选择): GitHub, Discord, Docker, Rarbg, LastFM, Proxy, Scholar, Instagram, Facebook, Twitter, Wikimedia, Whatsapp, Ubuntu, Reddit
 - **GlobalMedia** (环球影视): MovieTV, Netflix, Disney, IMDB, Tmdb, Bahamut, AppleTV, BBC, DAZN, DiscoveryPlus, TVB, EncoreTVB, FOXNOW, FOXPlus, Fox, Max, Hulu, HuluJP, HuluUSA, JOOX, KKBOX, KKTV, LineTV, myTVSUPER, PandoraTV, PBS, ViuTV, AbemaTV, AmazonPrimeVideo, Amazon
 - **Music** (无损音乐): Spotify, TIDAL, AppleMusic, Qobuz, Pandora, SoundCloud
 - **YouTube** (油管视频): YouTubeMusic, YouTube

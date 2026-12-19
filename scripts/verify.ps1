@@ -9,7 +9,7 @@ $root = Split-Path $PSScriptRoot -Parent
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 $expected = @(
-    'Reject', 'DouYin', 'TikTok', 'YouTube', 'AI', 'Proxy',
+    'Reject', 'DouYin', 'TikTok', 'YouTube', 'AI', 'Proxy', 'Porn',
     'GlobalMedia', 'Music', 'Telegram', 'Apple', 'Game',
     'Speedtest', 'Finance', 'Microsoft', 'Google',
     'Block', 'Usenet', 'PrivateTracker', 'China', 'Direct',

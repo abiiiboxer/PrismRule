@@ -2,8 +2,8 @@
 
 - **策略组**：`节点选择`
 - **Behavior**：`classical`
-- **规则总数**：1201 条
-- **更新时间**：2026-12-19 01:34:28 UTC
+- **规则总数**：1130 条
+- **更新时间**：2026-12-19 15:19:41 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Proxy/Proxy.yaml
 
 ## Clash / Mihomo 配置
@@ -26,9 +26,9 @@ rules:
 | 类型 | 数量 |
 |---|---:|
 | DOMAIN | 13 |
-| DOMAIN-KEYWORD | 15 |
-| DOMAIN-SUFFIX | 1132 |
+| DOMAIN-KEYWORD | 13 |
+| DOMAIN-SUFFIX | 1063 |
 | IP-ASN | 1 |
 | IP-CIDR | 40 |
-| **TOTAL** | **1201** |
+| **TOTAL** | **1130** |
 
