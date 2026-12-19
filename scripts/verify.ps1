@@ -25,7 +25,10 @@ foreach ($name in $expected) {
     if (-not (Test-Path $sPath)) { $errors.Add("缺少 Surge 文件: $sPath"); continue }
     if (-not (Test-Path $cPath)) { $errors.Add("缺少 Clash 文件: $cPath"); continue }
 
-    $sCount = @([IO.File]::ReadAllLines($sPath, $utf8) | Where-Object { $_ -and -not $_.StartsWith('#') }).Count
+    $sLines = [IO.File]::ReadAllLines($sPath, $utf8)
+    $sCount = @($sLines | Where-Object { $_ -and -not $_.StartsWith('#') }).Count
+    $badTld = @($sLines | Where-Object { $_ -match '^DOMAIN-SUFFIX,[a-zA-Z]{2}$' })
+    if ($badTld.Count -gt 0) { $errors.Add("规则集 $name 含裸 2 字母顶级域名污染: $($badTld -join ', ')") }
     $cLines = [IO.File]::ReadAllLines($cPath, $utf8)
     $cCount = @($cLines | Where-Object { $_ -match '^\s*-\s+' }).Count
 

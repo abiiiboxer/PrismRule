@@ -3,6 +3,7 @@ source/
 ref/
 backup/
 rule.txt
+clash.yaml
 \[Proxy Group\].txt
 DIFF_REPORT.md
 scripts/download.ps1

@@ -8,8 +8,8 @@ on:
       - 'custom/**'
       - 'sources.txt'
   schedule:
-    # 每天北京时间 04:00 (UTC 20:00) 自动更新
-    - cron: '0 20 * * *'
+    # 每天北京时间 04:17 (UTC 20:17, 避开整点高峰) 自动更新
+    - cron: '17 20 * * *'
   workflow_dispatch:
 
 permissions:
@@ -38,9 +38,10 @@ jobs:
 
       - name: Commit & push if rules changed
         run: |
-          # 忽略纯时间戳变动, 仅在规则内容确实变化时才提交
+          # 忽略纯时间戳变动, 仅在规则内容确实变化或出现新规则集目录时才提交
           CHANGED=$(git diff -I '^# UPDATED:' -I '^生成时间:' -I '^- \*\*更新时间\*\*：' -- Rule/ surge_rule.conf clash_rule.yaml)
-          if [ -z "$CHANGED" ]; then
+          UNTRACKED=$(git ls-files --others --exclude-standard -- Rule/)
+          if [ -z "$CHANGED" ] && [ -z "$UNTRACKED" ]; then
             echo "No rule content changes detected. Skipping commit."
             exit 0
           fi
