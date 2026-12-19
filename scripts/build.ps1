@@ -49,7 +49,7 @@ $externalOnly = @()
 $keepSoloNames = @('DouYin', 'Direct', 'ChinaMax_Domain', 'ASN.China')
 
 # 不从参考库 (MultiClientProxyCore / SynlenceRule) 补充的规则集
-$noSupplement = @('Speedtest', 'Proxy', 'Block', 'Reject', 'Usenet', 'Direct', 'ChinaMax_Domain', 'ASN.China')
+$noSupplement = @('Speedtest', 'Proxy', 'Block', 'Reject', 'Usenet', 'PrivateTracker', 'Direct', 'ChinaMax_Domain', 'ASN.China')
 
 # 从大厂合集中剔除已拆分的子服务规则 (父组名 -> 子来源文件名列表)
 $subtractFrom = @{

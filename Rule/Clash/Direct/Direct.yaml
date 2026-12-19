@@ -1,15 +1,14 @@
 # NAME: Direct
 # POLICY: 全球直连
 # BEHAVIOR: classical
-# UPDATED: 2026-12-19 00:47:58 UTC
-# DOMAIN: 26
+# UPDATED: 2026-12-19 01:02:51 UTC
+# DOMAIN: 25
 # DOMAIN-KEYWORD: 10
-# DOMAIN-SUFFIX: 85
+# DOMAIN-SUFFIX: 84
 # IP-CIDR: 5
-# TOTAL: 126
+# TOTAL: 124
 payload:
   - DOMAIN,26p.d.d.d.266nets.com
-  - DOMAIN,api.cloudflare.com
   - DOMAIN,domain.u53e3.com
   - DOMAIN,fwa.lifesizecloud.com
   - DOMAIN,hkg-sntp-1-v4.37ccys.uk
@@ -51,7 +50,6 @@ payload:
   - DOMAIN-SUFFIX,911-gt3-rs.com
   - DOMAIN-SUFFIX,acl4.ssr
   - DOMAIN-SUFFIX,adguard.com
-  - DOMAIN-SUFFIX,amazon.cn
   - DOMAIN-SUFFIX,anytlsnode.top
   - DOMAIN-SUFFIX,api.madrabbit.cf
   - DOMAIN-SUFFIX,apt-agent.org
@@ -111,8 +109,8 @@ payload:
   - DOMAIN-SUFFIX,u53e3.com
   - DOMAIN-SUFFIX,vencyn1715.asia
   - DOMAIN-SUFFIX,wmuu.de
-  - DOMAIN-SUFFIX,xn--yetu23ca.cn
   - DOMAIN-SUFFIX,xns.one
+  - DOMAIN-SUFFIX,xn--yetu23ca.cn
   - DOMAIN-SUFFIX,yingzisub.com
   - DOMAIN-SUFFIX,ypojie.com
   - DOMAIN-SUFFIX,yuyan.vin

@@ -1,8 +1,8 @@
 # PrivateTracker
 
 - **策略组**：`PT下载`
-- **规则总数**：632 条
-- **更新时间**：2026-12-19 00:47:58 UTC
+- **规则总数**：539 条
+- **更新时间**：2026-12-19 01:02:51 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/PrivateTracker/PrivateTracker.list
 
 ## Surge 配置
@@ -15,14 +15,11 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Pri
 
 | 类型 | 数量 |
 |---|---:|
-| DOMAIN | 223 |
-| DOMAIN-KEYWORD | 6 |
-| DOMAIN-SUFFIX | 400 |
-| IP-CIDR | 3 |
-| **TOTAL** | **632** |
+| DOMAIN | 146 |
+| DOMAIN-KEYWORD | 3 |
+| DOMAIN-SUFFIX | 390 |
+| **TOTAL** | **539** |
 
 ## 来源列表
 
 - [PrivateTracker](https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/PrivateTracker/PrivateTracker.list)
-
-> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **93** 条规则。

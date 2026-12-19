@@ -1,8 +1,8 @@
 # Direct
 
 - **策略组**：`全球直连`
-- **规则总数**：126 条
-- **更新时间**：2026-12-19 00:47:58 UTC
+- **规则总数**：124 条
+- **更新时间**：2026-12-19 01:02:51 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Direct/Direct.list
 
 ## Surge 配置
@@ -15,11 +15,11 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Dir
 
 | 类型 | 数量 |
 |---|---:|
-| DOMAIN | 26 |
+| DOMAIN | 25 |
 | DOMAIN-KEYWORD | 10 |
-| DOMAIN-SUFFIX | 85 |
+| DOMAIN-SUFFIX | 84 |
 | IP-CIDR | 5 |
-| **TOTAL** | **126** |
+| **TOTAL** | **124** |
 
 ## 来源列表
 
