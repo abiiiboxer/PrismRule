@@ -2,8 +2,8 @@
 
 - **策略组**：`全球直连`
 - **Behavior**：`classical`
-- **规则总数**：122 条
-- **更新时间**：2026-12-19 01:11:17 UTC
+- **规则总数**：120 条
+- **更新时间**：2026-12-19 01:15:11 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Direct/Direct.yaml
 
 ## Clash / Mihomo 配置
@@ -27,7 +27,7 @@ rules:
 |---|---:|
 | DOMAIN | 25 |
 | DOMAIN-KEYWORD | 10 |
-| DOMAIN-SUFFIX | 82 |
+| DOMAIN-SUFFIX | 80 |
 | IP-CIDR | 5 |
-| **TOTAL** | **122** |
+| **TOTAL** | **120** |
 

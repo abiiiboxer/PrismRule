@@ -1,10 +1,10 @@
 # NAME: PrivateTracker
 # POLICY: PT下载
-# UPDATED: 2026-12-19 01:11:17 UTC
+# UPDATED: 2026-12-19 01:15:11 UTC
 # DOMAIN: 146
 # DOMAIN-KEYWORD: 3
-# DOMAIN-SUFFIX: 391
-# TOTAL: 540
+# DOMAIN-SUFFIX: 393
+# TOTAL: 542
 # SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/PrivateTracker/PrivateTracker.list
 DOMAIN,1337.abcvg.info
 DOMAIN,1c.premierzal.ru
@@ -211,6 +211,7 @@ DOMAIN-SUFFIX,blutopia.cc
 DOMAIN-SUFFIX,brasiltracker.org
 DOMAIN-SUFFIX,broadcasthe.net
 DOMAIN-SUFFIX,broadcity.in
+DOMAIN-SUFFIX,brokenstones.is
 DOMAIN-SUFFIX,bt.byr.cn
 DOMAIN-SUFFIX,bt.neu6.edu.cn
 DOMAIN-SUFFIX,btgigs.info
@@ -288,6 +289,7 @@ DOMAIN-SUFFIX,gardencenterstage.org
 DOMAIN-SUFFIX,gaytor.rent
 DOMAIN-SUFFIX,gaytorrent.ru
 DOMAIN-SUFFIX,gay-torrents.org
+DOMAIN-SUFFIX,gazellegames.net
 DOMAIN-SUFFIX,gfxpeers.net
 DOMAIN-SUFFIX,ghtt.net
 DOMAIN-SUFFIX,greatposterwall.com
