@@ -4,6 +4,7 @@ ref/
 backup/
 rule.txt
 clash.yaml
+shellcrash.yaml
 \[Proxy Group\].txt
 DIFF_REPORT.md
 scripts/download.ps1
