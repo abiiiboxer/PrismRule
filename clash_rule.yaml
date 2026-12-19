@@ -1,159 +1,51 @@
 rule-providers:
-  Reject:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Reject/Reject.yaml"
-    path: ./ruleset/Reject.yaml
-    interval: 86400
-  DouYin:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/DouYin/DouYin.yaml"
-    path: ./ruleset/DouYin.yaml
-    interval: 86400
-  TikTok:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml"
-    path: ./ruleset/TikTok.yaml
-    interval: 86400
-  YouTube:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/YouTube/YouTube.yaml"
-    path: ./ruleset/YouTube.yaml
-    interval: 86400
-  AI:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/AI/AI.yaml"
-    path: ./ruleset/AI.yaml
-    interval: 86400
-  Proxy:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Proxy/Proxy.yaml"
-    path: ./ruleset/Proxy.yaml
-    interval: 86400
-  GlobalMedia:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/GlobalMedia/GlobalMedia.yaml"
-    path: ./ruleset/GlobalMedia.yaml
-    interval: 86400
-  Music:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Music/Music.yaml"
-    path: ./ruleset/Music.yaml
-    interval: 86400
-  Telegram:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml"
-    path: ./ruleset/Telegram.yaml
-    interval: 86400
-  Apple:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Apple/Apple.yaml"
-    path: ./ruleset/Apple.yaml
-    interval: 86400
-  Game:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Game/Game.yaml"
-    path: ./ruleset/Game.yaml
-    interval: 86400
-  Speedtest:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Speedtest/Speedtest.yaml"
-    path: ./ruleset/Speedtest.yaml
-    interval: 86400
-  Finance:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Finance/Finance.yaml"
-    path: ./ruleset/Finance.yaml
-    interval: 86400
-  Microsoft:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml"
-    path: ./ruleset/Microsoft.yaml
-    interval: 86400
-  Google:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Google/Google.yaml"
-    path: ./ruleset/Google.yaml
-    interval: 86400
-  Block:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Block/Block.yaml"
-    path: ./ruleset/Block.yaml
-    interval: 86400
-  Usenet:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Usenet/Usenet.yaml"
-    path: ./ruleset/Usenet.yaml
-    interval: 86400
-  PrivateTracker:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/PrivateTracker/PrivateTracker.yaml"
-    path: ./ruleset/PrivateTracker.yaml
-    interval: 86400
-  China:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/China/China.yaml"
-    path: ./ruleset/China.yaml
-    interval: 86400
-  Direct:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Direct/Direct.yaml"
-    path: ./ruleset/Direct.yaml
-    interval: 86400
-  ChinaMax_Domain:
-    type: http
-    behavior: domain
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ChinaMax_Domain/ChinaMax_Domain.yaml"
-    path: ./ruleset/ChinaMax_Domain.yaml
-    interval: 86400
-  ASN.China:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ASN.China/ASN.China.yaml"
-    path: ./ruleset/ASN.China.yaml
-    interval: 86400
+  AI: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/AI/AI.yaml', path: ./Rules/AI.yaml }
+  Apple: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Apple/Apple.yaml', path: ./Rules/Apple.yaml }
+  ASN.China: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ASN.China/ASN.China.yaml', path: ./Rules/ASN.China.yaml }
+  Block: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Block/Block.yaml', path: ./Rules/Block.yaml }
+  China: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/China/China.yaml', path: ./Rules/China.yaml }
+  ChinaMax_Domain: { type: http, behavior: domain, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ChinaMax_Domain/ChinaMax_Domain.yaml', path: ./Rules/ChinaMax_Domain.yaml }
+  Direct: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Direct/Direct.yaml', path: ./Rules/Direct.yaml }
+  DouYin: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/DouYin/DouYin.yaml', path: ./Rules/DouYin.yaml }
+  Finance: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Finance/Finance.yaml', path: ./Rules/Finance.yaml }
+  Game: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Game/Game.yaml', path: ./Rules/Game.yaml }
+  GlobalMedia: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/GlobalMedia/GlobalMedia.yaml', path: ./Rules/GlobalMedia.yaml }
+  Google: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Google/Google.yaml', path: ./Rules/Google.yaml }
+  Microsoft: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml', path: ./Rules/Microsoft.yaml }
+  Music: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Music/Music.yaml', path: ./Rules/Music.yaml }
+  PrivateTracker: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/PrivateTracker/PrivateTracker.yaml', path: ./Rules/PrivateTracker.yaml }
+  Proxy: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Proxy/Proxy.yaml', path: ./Rules/Proxy.yaml }
+  Reject: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Reject/Reject.yaml', path: ./Rules/Reject.yaml }
+  Speedtest: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Speedtest/Speedtest.yaml', path: ./Rules/Speedtest.yaml }
+  Telegram: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml', path: ./Rules/Telegram.yaml }
+  TikTok: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml', path: ./Rules/TikTok.yaml }
+  Usenet: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Usenet/Usenet.yaml', path: ./Rules/Usenet.yaml }
+  YouTube: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/YouTube/YouTube.yaml', path: ./Rules/YouTube.yaml }
 
 rules:
-  - RULE-SET,Reject,REJECT
+  - RULE-SET,Reject,REJECT-DROP
   - RULE-SET,DouYin,DIRECT
-  - RULE-SET,TikTok,国外抖音
-  - RULE-SET,YouTube,油管视频
+  - RULE-SET,Block,全球拦截
   - RULE-SET,AI,人工智能
   - RULE-SET,Proxy,节点选择
   - RULE-SET,GlobalMedia,环球影视
   - RULE-SET,Music,无损音乐
   - RULE-SET,Telegram,电报信息
-  - RULE-SET,Apple,苹果服务
-  - RULE-SET,Game,数字游戏
-  - RULE-SET,Speedtest,测速软件
-  - RULE-SET,Finance,金融交易
-  - RULE-SET,Microsoft,微软服务
+  - RULE-SET,YouTube,油管视频
   - RULE-SET,Google,谷歌服务
-  - RULE-SET,Block,全球拦截
+  - RULE-SET,TikTok,国外抖音
+  - RULE-SET,Finance,金融交易
+  - RULE-SET,Apple,苹果服务
+  - RULE-SET,Microsoft,微软服务
+  - RULE-SET,Speedtest,测速软件
+  - RULE-SET,Game,数字游戏
+  - RULE-SET,China,全球直连
   - RULE-SET,Usenet,Usenet
   - RULE-SET,PrivateTracker,PT下载
-  - RULE-SET,China,全球直连
   - RULE-SET,Direct,全球直连
   - RULE-SET,ChinaMax_Domain,全球直连
+  - GEOSITE,private,全球直连
+  - GEOSITE,cn,全球直连
   - RULE-SET,ASN.China,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,漏网之鱼

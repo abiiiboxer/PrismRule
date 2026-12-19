@@ -3,7 +3,7 @@
 - **策略组**：`国外抖音`
 - **Behavior**：`classical`
 - **规则总数**：75 条
-- **更新时间**：2026-12-19 01:15:11 UTC
+- **更新时间**：2026-12-19 01:23:38 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml
 
 ## Clash / Mihomo 配置

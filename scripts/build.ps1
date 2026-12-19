@@ -58,12 +58,12 @@ $subtractFrom = @{
     'Apple'     = @('AppleMusic', 'AppleTV')
 }
 
-# 输出 [Rule] 的顺序 (具体分流在前, 通用大厂与直连在后)
+# 输出 [Rule] 的顺序 (按 clash.yaml 模版顺序: 具体分流与拦截在前, 大厂/游戏/直连兜底在后)
 $groupOrder = @(
-    'Reject', 'DouYin', 'TikTok', 'YouTube', 'AI', 'Proxy',
-    'GlobalMedia', 'Music', 'Telegram', 'Apple', 'Game',
-    'Speedtest', 'Finance', 'Microsoft', 'Google',
-    'Block', 'Usenet', 'PrivateTracker', 'China', 'Direct',
+    'Reject', 'DouYin', 'Block', 'AI', 'Proxy',
+    'GlobalMedia', 'Music', 'Telegram', 'YouTube', 'Google',
+    'TikTok', 'Finance', 'Apple', 'Microsoft', 'Speedtest',
+    'Game', 'China', 'Usenet', 'PrivateTracker', 'Direct',
     'ChinaMax_Domain', 'ASN.China'
 )
 
@@ -253,8 +253,10 @@ foreach ($g in $ordered) {
     # 准备大厂要剔除的子服务规则集合 (含参考库中子服务的新增规则)
     $subKeys = New-Object 'System.Collections.Generic.HashSet[string]'
     $subDoms = New-Object 'System.Collections.Generic.HashSet[string]'
+    $subNames = @()
     if ($subtractFrom.ContainsKey($g.Name)) {
         foreach ($childName in $subtractFrom[$g.Name]) {
+            $subNames += $childName.ToLower()
             if (-not $byName.ContainsKey($childName)) { continue }
             $childRules = Get-SourceWithRefs $byName[$childName] $true
             foreach ($r in $childRules) {
@@ -273,6 +275,9 @@ foreach ($g in $ordered) {
             $g.InCount++
             if (-not $local.Add($r.Key)) { $g.DupCount++; continue }
             $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
+            if (-not $hitSub -and $r.Type -eq 'DOMAIN-KEYWORD' -and $subNames.Count) {
+                foreach ($sn in $subNames) { if ($r.Val.Contains($sn)) { $hitSub = $true; break } }
+            }
             if ($hitSub) { $g.SubCount++; $removed.Add($r.Text); continue }
             $out.Add($r)
         }
@@ -285,8 +290,13 @@ foreach ($g in $ordered) {
                 if (-not $rm.ContainsKey($sk)) { continue }
                 $fake = [pscustomobject]@{ Cache = $rm[$sk]; Type = $e.Type }
                 foreach ($r in (Get-Rules $fake)) {
+                    # 过滤参考库中损坏的裸 2 字母国家顶级域名 (如 MultiClientProxyCore/Google.list 中的 DOMAIN-SUFFIX,hk / co / sg)
+                    if ($r.Type -eq 'DOMAIN-SUFFIX' -and $r.Val -match '^[a-z]{2}$') { continue }
                     if (-not $local.Add($r.Key)) { continue }
                     $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
+                    if (-not $hitSub -and $r.Type -eq 'DOMAIN-KEYWORD' -and $subNames.Count) {
+                        foreach ($sn in $subNames) { if ($r.Val.Contains($sn)) { $hitSub = $true; break } }
+                    }
                     if ($hitSub) { $g.SubCount++; $removed.Add($r.Text); continue }
                     $g.RefAddCount++
                     $out.Add($r)
@@ -468,34 +478,26 @@ foreach ($g in $ordered) {
     [IO.File]::WriteAllText((Join-Path $cDir 'README.md'), $crm.ToString().Replace("`r`n", "`n"), $utf8)
 }
 
-# 写入根目录 clash_rule.yaml
+# 写入根目录 clash_rule.yaml (按 clash.yaml 模版: rule-providers 按字母单行排列, rules 按模版顺序)
 $ccfg = New-Object System.Text.StringBuilder
 [void]$ccfg.AppendLine("rule-providers:")
-foreach ($g in $ordered) {
+foreach ($g in ($ordered | Sort-Object Name)) {
     if ($g.External) {
-        # ASN.China 转换为 Mihomo 兼容的 yaml 链接或保留原列表
-        [void]$ccfg.AppendLine("  $($g.Name):")
-        [void]$ccfg.AppendLine("    type: http")
-        [void]$ccfg.AppendLine("    behavior: classical")
-        [void]$ccfg.AppendLine("    format: text")
-        [void]$ccfg.AppendLine("    url: `"$($g.Members[0].Url)`"")
-        [void]$ccfg.AppendLine("    path: ./ruleset/$($g.Name).list")
-        [void]$ccfg.AppendLine("    interval: 86400")
+        [void]$ccfg.AppendLine("  $($g.Name): { type: http, behavior: classical, format: text, interval: 86400, url: '$($g.Members[0].Url)', path: ./Rules/$($g.Name).list }")
     } else {
         $st = $clashStats[$g.Name]
         $cRawUrl = "$RepoRaw/Rule/Clash/$($g.Name)/$($g.Name).yaml"
-        [void]$ccfg.AppendLine("  $($g.Name):")
-        [void]$ccfg.AppendLine("    type: http")
-        [void]$ccfg.AppendLine("    behavior: $($st.Behavior)")
-        [void]$ccfg.AppendLine("    url: `"$cRawUrl`"")
-        [void]$ccfg.AppendLine("    path: ./ruleset/$($g.Name).yaml")
-        [void]$ccfg.AppendLine("    interval: 86400")
+        [void]$ccfg.AppendLine("  $($g.Name): { type: http, behavior: $($st.Behavior), interval: 86400, url: '$cRawUrl', path: ./Rules/$($g.Name).yaml }")
     }
 }
 [void]$ccfg.AppendLine("")
 [void]$ccfg.AppendLine("rules:")
 foreach ($g in $ordered) {
-    $cPol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT' } else { $g.Policy }
+    $cPol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT-DROP' } else { $g.Policy }
+    if ($g.Name -eq 'ASN.China') {
+        [void]$ccfg.AppendLine("  - GEOSITE,private,全球直连")
+        [void]$ccfg.AppendLine("  - GEOSITE,cn,全球直连")
+    }
     [void]$ccfg.AppendLine("  - RULE-SET,$($g.Name),$cPol")
 }
 [void]$ccfg.AppendLine("  - GEOIP,CN,DIRECT")

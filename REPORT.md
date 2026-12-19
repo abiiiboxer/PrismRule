@@ -1,6 +1,6 @@
 # 合并报告
 
-生成时间: 2026-12-19 01:15:11 UTC
+生成时间: 2026-12-19 01:23:38 UTC
 
 原规则集: 154 个 → 合并后: 22 个（全部 22 个均由本库托管并跟随上游自动更新）
 
@@ -8,44 +8,44 @@
 |---|---|---|---|---|---|---|---|
 | Reject (未合并) | REJECT-NO-DROP | 1 | 49 | 0 | +0 | -0 | **49** |
 | DouYin | DIRECT | 1 | 34 | 0 | +77 | -0 | **111** |
-| TikTok | 国外抖音 | 1 | 40 | 0 | +36 | -0 | **76** |
-| YouTube | 油管视频 | 2 | 195 | 4 | +5 | -0 | **196** |
+| Block (未合并) | 全球拦截 | 1 | 137 | 0 | +0 | -0 | **137** |
 | AI | 人工智能 | 5 | 272 | 63 | +406 | -0 | **615** |
 | Proxy | 节点选择 | 15 | 1210 | 9 | +0 | -0 | **1201** |
 | GlobalMedia | 环球影视 | 30 | 2190 | 98 | +573 | -0 | **2665** |
 | Music | 无损音乐 | 6 | 88 | 1 | +18 | -0 | **105** |
 | Telegram | 电报信息 | 1 | 46 | 0 | +32 | -0 | **78** |
-| Apple | 苹果服务 | 19 | 4669 | 2868 | +48 | -29 | **1820** |
-| Game | 数字游戏 | 18 | 1208 | 401 | +720 | -0 | **1527** |
-| Speedtest (未合并) | 测速软件 | 1 | 9 | 0 | +0 | -0 | **9** |
+| YouTube | 油管视频 | 2 | 195 | 4 | +5 | -0 | **196** |
+| Google | 谷歌服务 | 6 | 771 | 6 | +72 | -181 | **833** |
+| TikTok | 国外抖音 | 1 | 40 | 0 | +36 | -0 | **76** |
 | Finance | 金融交易 | 2 | 658 | 1 | +144 | -0 | **801** |
-| Microsoft | 微软服务 | 6 | 969 | 21 | +142 | -83 | **1051** |
-| Google | 谷歌服务 | 6 | 771 | 6 | +100 | -181 | **861** |
-| Block (未合并) | 全球拦截 | 1 | 137 | 0 | +0 | -0 | **137** |
+| Apple | 苹果服务 | 19 | 4669 | 2868 | +48 | -29 | **1820** |
+| Microsoft | 微软服务 | 6 | 969 | 21 | +138 | -87 | **1047** |
+| Speedtest (未合并) | 测速软件 | 1 | 9 | 0 | +0 | -0 | **9** |
+| Game | 数字游戏 | 18 | 1208 | 401 | +720 | -0 | **1527** |
+| China | 全球直连 | 34 | 3986 | 402 | +3445 | -0 | **7029** |
 | Usenet (未合并) | Usenet | 1 | 11 | 1 | +0 | -0 | **10** |
 | PrivateTracker (未合并) | PT下载 | 1 | 544 | 2 | +0 | -0 | **542** |
-| China | 全球直连 | 34 | 3986 | 402 | +3445 | -0 | **7029** |
 | Direct (未合并) | 全球直连 | 1 | 120 | 0 | +0 | -0 | **120** |
 | ChinaMax_Domain (未合并) | 全球直连 | 1 | 110426 | 0 | +0 | -0 | **110426** |
 | ASN.China (未合并) | DIRECT | 1 | 5076 | 0 | +0 | -0 | **5076** |
 
 ## 合并组成
 
-- **YouTube** (油管视频): YouTubeMusic, YouTube
 - **AI** (人工智能): OpenAI, Claude, Copilot, Gemini, AI
 - **Proxy** (节点选择): GitHub, Discord, Docker, Rarbg, LastFM, Proxy, Scholar, Instagram, Facebook, Twitter, Wikimedia, Porn, Whatsapp, Ubuntu, Reddit
 - **GlobalMedia** (环球影视): MovieTV, Netflix, Disney, IMDB, Tmdb, Bahamut, AppleTV, BBC, DAZN, DiscoveryPlus, TVB, EncoreTVB, FOXNOW, FOXPlus, Fox, Max, Hulu, HuluJP, HuluUSA, JOOX, KKBOX, KKTV, LineTV, myTVSUPER, PandoraTV, PBS, ViuTV, AbemaTV, AmazonPrimeVideo, Amazon
 - **Music** (无损音乐): Spotify, TIDAL, AppleMusic, Qobuz, Pandora, SoundCloud
-- **Apple** (苹果服务): Apple, Apple_All, AppStore, iCloud, SystemOTA, AppleID, TestFlight, AppleMail, AppleNews, AppleFirmware, AppleHardware, AppleDaily, AppleDev, AppleMedia, Apple_Domain, FitnessPlus, Siri, AppleProxy, Beats
-- **Game** (数字游戏): Steam, SteamCN, Game, Blizzard, Rockstar, PlayStation, Epic, WildRift, Supercell, EA, Garena, Gog, HoYoverse, Assassin'sCreed-Origins, NGA, GameDownload, Sony, Xbox
-- **Finance** (金融交易): PayPal, Crypto
-- **Microsoft** (微软服务): Microsoft, MicrosoftEdge, OneDrive, Bing, Teams, Intel
+- **YouTube** (油管视频): YouTubeMusic, YouTube
 - **Google** (谷歌服务): Google, GoogleDrive, GoogleVoice, Chromecast, GoogleFCM, GoogleEarth
+- **Finance** (金融交易): PayPal, Crypto
+- **Apple** (苹果服务): Apple, Apple_All, AppStore, iCloud, SystemOTA, AppleID, TestFlight, AppleMail, AppleNews, AppleFirmware, AppleHardware, AppleDaily, AppleDev, AppleMedia, Apple_Domain, FitnessPlus, Siri, AppleProxy, Beats
+- **Microsoft** (微软服务): Microsoft, MicrosoftEdge, OneDrive, Bing, Teams, Intel
+- **Game** (数字游戏): Steam, SteamCN, Game, Blizzard, Rockstar, PlayStation, Epic, WildRift, Supercell, EA, Garena, Gog, HoYoverse, Assassin'sCreed-Origins, NGA, GameDownload, Sony, Xbox
 - **China** (全球直连): TencentLoLMobile, GameDownloadCN, 12306, KugouKuwo, Alibaba_Domain, Baidu, BaiDuTieBa, iQIYI, LeTV, MOOMusic, NetEaseMusic, NetEase, TencentVideo, Tencent, Youku, WeTV, ABC, CCTV, DingTalk, Hupu, AliPay, DouBan, GaoDe, JingDong, MeiTuan, Sina, SMZDM, Weibo, BiliBili, WeChat, ChinaMedia, Pinduoduo, XiaoMi, ByteDance
 
 ## 从大厂合集中剔除的子服务规则
 
-### Microsoft (剔除 Copilot, GitHub, Xbox 共 83 条)
+### Microsoft (剔除 Copilot, GitHub, Xbox 共 87 条)
 
 - `DOMAIN-SUFFIX,beth.games`
 - `DOMAIN-SUFFIX,bethesda.net`
@@ -128,6 +128,10 @@
 - `DOMAIN-SUFFIX,repo.new`
 - `DOMAIN-SUFFIX,thegithubshop.com`
 - `DOMAIN-SUFFIX,xbox`
+- `DOMAIN-KEYWORD,xbox`
+- `DOMAIN-KEYWORD,xbox360`
+- `DOMAIN-KEYWORD,xboxlive`
+- `DOMAIN-KEYWORD,xboxone`
 - `DOMAIN,location.microsoft.com`
 - `DOMAIN-SUFFIX,copilot.microsoft.com`
 

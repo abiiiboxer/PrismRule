@@ -1,13 +1,13 @@
 # NAME: Microsoft
 # POLICY: 微软服务
-# UPDATED: 2026-12-19 01:15:11 UTC
+# UPDATED: 2026-12-19 01:23:38 UTC
 # DOMAIN: 7
-# DOMAIN-KEYWORD: 49
+# DOMAIN-KEYWORD: 45
 # DOMAIN-SUFFIX: 989
 # DOMAIN-WILDCARD: 1
 # PROCESS-NAME: 2
 # USER-AGENT: 3
-# TOTAL: 1051
+# TOTAL: 1047
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Microsoft/Microsoft.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/MicrosoftEdge/MicrosoftEdge.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/OneDrive/OneDrive.list
@@ -1055,10 +1055,6 @@ DOMAIN-KEYWORD,visualstudio
 DOMAIN-KEYWORD,windows
 DOMAIN-KEYWORD,windowsazure
 DOMAIN-KEYWORD,winhec
-DOMAIN-KEYWORD,xbox
-DOMAIN-KEYWORD,xbox360
-DOMAIN-KEYWORD,xboxlive
-DOMAIN-KEYWORD,xboxone
 DOMAIN-WILDCARD,onedrive.*
 PROCESS-NAME,OneDrive
 PROCESS-NAME,OneDriveUpdater
