@@ -39,17 +39,17 @@ $policyName = @{
     '全球拦截'       = 'Block'
     'Usenet'         = 'Usenet'
     'PT下载'         = 'PrivateTracker'
-    '全球直连'       = 'Direct'
+    '全球直连'       = 'China'
 }
 # DIRECT 与 全球直连 合并为同一个出口
 $policyAlias = @{ 'DIRECT' = '全球直连' }
 # 仅保留外部直链、不托管到本库的规则集名 (其余加进 sources.txt 的上游都会托管到本库并定时更新)
-$externalOnly = @('ASN.China')
-# 保持独立的规则集 (不并入合集, 原样保留): DouYin 必须在 TikTok 前且带 extended-matching; ChinaMax_Domain 是大型 DOMAIN-SET
-$keepSoloNames = @('DouYin', 'ChinaMax_Domain')
+$externalOnly = @()
+# 保持独立的规则集 (不并入合集, 原样保留): DouYin 必须在 TikTok 前且带 extended-matching; Direct 独立于国内服务合集 China; ChinaMax_Domain 是大型 DOMAIN-SET; ASN.China 独立托管并跟随上游更新
+$keepSoloNames = @('DouYin', 'Direct', 'ChinaMax_Domain', 'ASN.China')
 
 # 不从参考库 (MultiClientProxyCore / SynlenceRule) 补充的规则集
-$noSupplement = @('Speedtest', 'Proxy', 'Block', 'Reject', 'Usenet', 'ChinaMax_Domain', 'ASN.China')
+$noSupplement = @('Speedtest', 'Proxy', 'Block', 'Reject', 'Usenet', 'Direct', 'ChinaMax_Domain', 'ASN.China')
 
 # 从大厂合集中剔除已拆分的子服务规则 (父组名 -> 子来源文件名列表)
 $subtractFrom = @{
@@ -63,7 +63,7 @@ $groupOrder = @(
     'Reject', 'DouYin', 'TikTok', 'YouTube', 'AI', 'Proxy',
     'GlobalMedia', 'Music', 'Telegram', 'Apple', 'Game',
     'Speedtest', 'Finance', 'Microsoft', 'Google',
-    'Block', 'Usenet', 'PrivateTracker', 'Direct',
+    'Block', 'Usenet', 'PrivateTracker', 'China', 'Direct',
     'ChinaMax_Domain', 'ASN.China'
 )
 
@@ -518,7 +518,10 @@ foreach ($t in $tailRules)    { [void]$cfg.AppendLine($t) }
 $rootRm = New-Object System.Text.StringBuilder
 [void]$rootRm.AppendLine("# PrismRule`n")
 [void]$rootRm.AppendLine("自用精简合并分流规则库，同时提供 **Surge** 与 **Clash / Mihomo** 规则集。`n")
-[void]$rootRm.AppendLine("- 原 154 个零散规则集按策略组合并精简为 **$($ordered.Count)** 个（本库托管 $(@($ordered | Where-Object { -not $_.External }).Count) 个 + 外部直链 $(@($ordered | Where-Object External).Count) 个）。")
+$hostedCount = @($ordered | Where-Object { -not $_.External }).Count
+$extCount    = @($ordered | Where-Object External).Count
+$countDesc   = if ($extCount -gt 0) { "本库托管 $hostedCount 个 + 外部直链 $extCount 个" } else { "全部 $hostedCount 个均由本库托管并跟随上游自动更新" }
+[void]$rootRm.AppendLine("- 原 $($entries.Count) 个零散规则集按策略组合并精简为 **$($ordered.Count)** 个（$countDesc）。")
 [void]$rootRm.AppendLine("- 三大厂规则（`Apple` / `Microsoft` / `Google`）已自动剔除已拆分的子服务规则（`AppleMusic`、`AppleTV`、`YouTube`、`Gemini`、`Copilot`、`GitHub`、`Xbox`）。")
 [void]$rootRm.AppendLine("- 完整配置：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，合并明细见 [REPORT.md](./REPORT.md)。`n")
 [void]$rootRm.AppendLine("## 规则集目录`n")
@@ -541,7 +544,7 @@ foreach ($g in $ordered) {
 # ---------------------------------------------------------------- 8. write REPORT.md
 $rp = New-Object System.Text.StringBuilder
 [void]$rp.AppendLine("# 合并报告`n`n生成时间: $stamp`n")
-[void]$rp.AppendLine("原规则集: $($entries.Count) 个 → 合并后: $($ordered.Count) 个（本库托管 $(@($ordered | Where-Object { -not $_.External }).Count) 个 + 外部直链 $(@($ordered | Where-Object External).Count) 个）`n")
+[void]$rp.AppendLine("原规则集: $($entries.Count) 个 → 合并后: $($ordered.Count) 个（$countDesc）`n")
 [void]$rp.AppendLine('| 文件 | 策略 | 来源数 | 原规则 | 组内去重 | 参考库补充 | 剔除子服务 | 输出 |')
 [void]$rp.AppendLine('|---|---|---|---|---|---|---|---|')
 foreach ($g in $ordered) {

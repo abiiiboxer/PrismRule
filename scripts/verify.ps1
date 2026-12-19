@@ -1,6 +1,6 @@
 ﻿<#
   自动更新前的安全校验脚本 (不通过则以非 0 退出码中止, 阻止推送)
-  1. 校验 20 个 Surge / Clash 规则集均存在且非空
+  1. 校验所有托管的 Surge / Clash 规则集均存在且非空
   2. 校验与上次提交 (HEAD) 相比, 单个规则集条数未异常暴跌 (>30%)
   3. 校验核心域名分流断言全部命中预期策略组
 #>
@@ -12,7 +12,8 @@ $expected = @(
     'Reject', 'DouYin', 'TikTok', 'YouTube', 'AI', 'Proxy',
     'GlobalMedia', 'Music', 'Telegram', 'Apple', 'Game',
     'Speedtest', 'Finance', 'Microsoft', 'Google',
-    'Block', 'Usenet', 'PrivateTracker', 'Direct', 'ChinaMax_Domain'
+    'Block', 'Usenet', 'PrivateTracker', 'China', 'Direct',
+    'ChinaMax_Domain', 'ASN.China'
 )
 
 $errors = New-Object System.Collections.Generic.List[string]
@@ -33,8 +34,12 @@ foreach ($name in $expected) {
     if (-not ($cLines -contains 'payload:')) { $errors.Add("Clash YAML 缺少 payload: $name") }
 
     # 与 HEAD 对比, 防止上游 404/故障导致规则暴跌超过 30%
+    $oldEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
     $prev = git -C $root show "HEAD:Rule/Surge/$name/$name.list" 2>$null
-    if ($LASTEXITCODE -eq 0 -and $prev) {
+    $gitCode = $LASTEXITCODE
+    $ErrorActionPreference = $oldEap
+    if ($gitCode -eq 0 -and $prev) {
         $prevCount = @($prev | Where-Object { $_ -and -not $_.StartsWith('#') }).Count
         if ($prevCount -ge 20 -and $sCount -lt [math]::Floor($prevCount * 0.7)) {
             $errors.Add("规则集 $name 条数异常暴跌: $prevCount -> $sCount (跌幅超过 30%)")
@@ -114,4 +119,4 @@ if ($errors.Count -gt 0) {
     exit 1
 }
 
-Write-Output "VERIFY OK: 20 Surge + 20 Clash rulesets & $($assertions.Count) routing assertions all passed."
+Write-Output "VERIFY OK: $($expected.Count) Surge + $($expected.Count) Clash rulesets & $($assertions.Count) routing assertions all passed."

@@ -1,6 +1,6 @@
 # NAME: Block
 # POLICY: 全球拦截
-# UPDATED: 2026-12-18 13:59:49 UTC
+# UPDATED: 2026-12-19 00:40:51 UTC
 # DOMAIN: 1
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 135
@@ -11,14 +11,13 @@ DOMAIN-SUFFIX,10xfotolia.com
 DOMAIN-SUFFIX,2o7.net
 DOMAIN-SUFFIX,acrobat.com
 DOMAIN-SUFFIX,adbecrsl.com
-DOMAIN-SUFFIX,adobe-aemassets-value.com
-DOMAIN-SUFFIX,adobe-audience-finder.com
-DOMAIN-SUFFIX,adobe-video-partner-finder.com
 DOMAIN-SUFFIX,adobe.com
 DOMAIN-SUFFIX,adobe.io
 DOMAIN-SUFFIX,adobe.ly
+DOMAIN-SUFFIX,adobe-aemassets-value.com
 DOMAIN-SUFFIX,adobeaemcloud.com
 DOMAIN-SUFFIX,adobeaemcloud.net
+DOMAIN-SUFFIX,adobe-audience-finder.com
 DOMAIN-SUFFIX,adobeawards.com
 DOMAIN-SUFFIX,adobecc.com
 DOMAIN-SUFFIX,adobecce.com
@@ -52,6 +51,7 @@ DOMAIN-SUFFIX,adobetcstrialdvd.com
 DOMAIN-SUFFIX,adobetechcomm.com
 DOMAIN-SUFFIX,adobetechcommcallback.com
 DOMAIN-SUFFIX,adobetechcommdemo.com
+DOMAIN-SUFFIX,adobe-video-partner-finder.com
 DOMAIN-SUFFIX,adobexdplatform.com
 DOMAIN-SUFFIX,assetsadobe.com
 DOMAIN-SUFFIX,authorxml.com
@@ -82,10 +82,10 @@ DOMAIN-SUFFIX,foftolia.com
 DOMAIN-SUFFIX,fonolia.com
 DOMAIN-SUFFIX,fotiolia.com
 DOMAIN-SUFFIX,fotoiia.com
-DOMAIN-SUFFIX,fotolia-noticias.com
 DOMAIN-SUFFIX,fotolia.cc
 DOMAIN-SUFFIX,fotolia.com
 DOMAIN-SUFFIX,fotolia.tv
+DOMAIN-SUFFIX,fotolia-noticias.com
 DOMAIN-SUFFIX,fotolja.com
 DOMAIN-SUFFIX,fptolia.com
 DOMAIN-SUFFIX,ftcdn.net

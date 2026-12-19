@@ -1,7 +1,7 @@
 # NAME: Microsoft
 # POLICY: 微软服务
 # BEHAVIOR: classical
-# UPDATED: 2026-12-18 13:59:49 UTC
+# UPDATED: 2026-12-19 00:40:51 UTC
 # DOMAIN: 7
 # DOMAIN-KEYWORD: 49
 # DOMAIN-SUFFIX: 989
@@ -22,7 +22,6 @@ payload:
   - DOMAIN-SUFFIX,21vbc.com
   - DOMAIN-SUFFIX,21vbluecloud.com
   - DOMAIN-SUFFIX,21vbluecloud.net
-  - DOMAIN-SUFFIX,a-msedge.net
   - DOMAIN-SUFFIX,a1158.g.akamai.net
   - DOMAIN-SUFFIX,a122.dscg3.akamai.net
   - DOMAIN-SUFFIX,a767.dscg3.akamai.net
@@ -45,6 +44,7 @@ payload:
   - DOMAIN-SUFFIX,alterauserforum.net
   - DOMAIN-SUFFIX,alterauserforums.com
   - DOMAIN-SUFFIX,alterauserforums.net
+  - DOMAIN-SUFFIX,a-msedge.net
   - DOMAIN-SUFFIX,ankarazirvesi2018.com
   - DOMAIN-SUFFIX,api-extractor.com
   - DOMAIN-SUFFIX,apihub-internal.cn
@@ -76,23 +76,45 @@ payload:
   - DOMAIN-SUFFIX,azchcdnq.com
   - DOMAIN-SUFFIX,azchcdnr.com
   - DOMAIN-SUFFIX,azchcdns.com
-  - DOMAIN-SUFFIX,azcrmc-test.cn
   - DOMAIN-SUFFIX,azcrmc.cn
+  - DOMAIN-SUFFIX,azcrmc-test.cn
   - DOMAIN-SUFFIX,azk8s.cn
   - DOMAIN-SUFFIX,aznbcontent.cn
   - DOMAIN-SUFFIX,aztask.cn
   - DOMAIN-SUFFIX,azure
+  - DOMAIN-SUFFIX,azure.cn
+  - DOMAIN-SUFFIX,azure.com
+  - DOMAIN-SUFFIX,azure.net
   - DOMAIN-SUFFIX,azure-api.cn
   - DOMAIN-SUFFIX,azure-api.net
   - DOMAIN-SUFFIX,azure-apihub.cn
   - DOMAIN-SUFFIX,azure-apim.net
   - DOMAIN-SUFFIX,azure-automation.cn
-  - DOMAIN-SUFFIX,azure-connectedvehicles-stage.cn
+  - DOMAIN-SUFFIX,azurecomcdn.net
+  - DOMAIN-SUFFIX,azurecomm.net
   - DOMAIN-SUFFIX,azure-connectedvehicles.cn
-  - DOMAIN-SUFFIX,azure-devices-int.net
-  - DOMAIN-SUFFIX,azure-devices-provisioning.cn
+  - DOMAIN-SUFFIX,azure-connectedvehicles-stage.cn
+  - DOMAIN-SUFFIX,azurecontainer.io
+  - DOMAIN-SUFFIX,azurecosmos.net
+  - DOMAIN-SUFFIX,azurecosmosdb.com
+  - DOMAIN-SUFFIX,azurecosmosdb.info
+  - DOMAIN-SUFFIX,azurecosmosdb.net
+  - DOMAIN-SUFFIX,azurecr.cn
+  - DOMAIN-SUFFIX,azurecr-test.cn
+  - DOMAIN-SUFFIX,azuredatabricks.net
   - DOMAIN-SUFFIX,azure-devices.cn
   - DOMAIN-SUFFIX,azure-devices.net
+  - DOMAIN-SUFFIX,azure-devices-int.net
+  - DOMAIN-SUFFIX,azure-devices-provisioning.cn
+  - DOMAIN-SUFFIX,azuredevopslaunch.com
+  - DOMAIN-SUFFIX,azuredigitaltwin.com
+  - DOMAIN-SUFFIX,azuredigitaltwins.com
+  - DOMAIN-SUFFIX,azuredigitaltwins.net
+  - DOMAIN-SUFFIX,azure-dns.cn
+  - DOMAIN-SUFFIX,azure-dns.com
+  - DOMAIN-SUFFIX,azure-dns.info
+  - DOMAIN-SUFFIX,azure-dns.net
+  - DOMAIN-SUFFIX,azure-dns.org
   - DOMAIN-SUFFIX,azure-dns-1.cn
   - DOMAIN-SUFFIX,azure-dns-10.cn
   - DOMAIN-SUFFIX,azure-dns-2.cn
@@ -103,37 +125,11 @@ payload:
   - DOMAIN-SUFFIX,azure-dns-7.cn
   - DOMAIN-SUFFIX,azure-dns-8.cn
   - DOMAIN-SUFFIX,azure-dns-9.cn
-  - DOMAIN-SUFFIX,azure-dns.cn
-  - DOMAIN-SUFFIX,azure-dns.com
-  - DOMAIN-SUFFIX,azure-dns.info
-  - DOMAIN-SUFFIX,azure-dns.net
-  - DOMAIN-SUFFIX,azure-dns.org
-  - DOMAIN-SUFFIX,azure-mobile.cn
-  - DOMAIN-SUFFIX,azure-mobile.net
-  - DOMAIN-SUFFIX,azure-sphere.com
-  - DOMAIN-SUFFIX,azure-test.net
-  - DOMAIN-SUFFIX,azure.cn
-  - DOMAIN-SUFFIX,azure.com
-  - DOMAIN-SUFFIX,azure.net
-  - DOMAIN-SUFFIX,azurecomcdn.net
-  - DOMAIN-SUFFIX,azurecomm.net
-  - DOMAIN-SUFFIX,azurecontainer.io
-  - DOMAIN-SUFFIX,azurecosmos.net
-  - DOMAIN-SUFFIX,azurecosmosdb.com
-  - DOMAIN-SUFFIX,azurecosmosdb.info
-  - DOMAIN-SUFFIX,azurecosmosdb.net
-  - DOMAIN-SUFFIX,azurecr-test.cn
-  - DOMAIN-SUFFIX,azurecr.cn
-  - DOMAIN-SUFFIX,azuredatabricks.net
-  - DOMAIN-SUFFIX,azuredevopslaunch.com
-  - DOMAIN-SUFFIX,azuredigitaltwin.com
-  - DOMAIN-SUFFIX,azuredigitaltwins.com
-  - DOMAIN-SUFFIX,azuredigitaltwins.net
   - DOMAIN-SUFFIX,azuredns-prd.info
   - DOMAIN-SUFFIX,azuredns-prd.org
-  - DOMAIN-SUFFIX,azureedge-test.net
   - DOMAIN-SUFFIX,azureedge.net
   - DOMAIN-SUFFIX,azureedge.us
+  - DOMAIN-SUFFIX,azureedge-test.net
   - DOMAIN-SUFFIX,azurefd.net
   - DOMAIN-SUFFIX,azurefd.us
   - DOMAIN-SUFFIX,azurehdinsight.cn
@@ -141,6 +137,8 @@ payload:
   - DOMAIN-SUFFIX,azureiotsolutions.com
   - DOMAIN-SUFFIX,azureiotsuite.cn
   - DOMAIN-SUFFIX,azureiotsuite.com
+  - DOMAIN-SUFFIX,azure-mobile.cn
+  - DOMAIN-SUFFIX,azure-mobile.net
   - DOMAIN-SUFFIX,azuremresolver.cn
   - DOMAIN-SUFFIX,azureplanetscale.info
   - DOMAIN-SUFFIX,azureplanetscale.net
@@ -150,8 +148,10 @@ payload:
   - DOMAIN-SUFFIX,azuresandbox.cn
   - DOMAIN-SUFFIX,azureserviceprofiler.com
   - DOMAIN-SUFFIX,azuresmartspaces.net
+  - DOMAIN-SUFFIX,azure-sphere.com
   - DOMAIN-SUFFIX,azurestackvalidation.com
   - DOMAIN-SUFFIX,azurestaticapps.net
+  - DOMAIN-SUFFIX,azure-test.net
   - DOMAIN-SUFFIX,azurewebsites.net
   - DOMAIN-SUFFIX,b.akamaiedge.net
   - DOMAIN-SUFFIX,b2clogin.cn
@@ -201,7 +201,6 @@ payload:
   - DOMAIN-SUFFIX,brazilpartneruniversity.com
   - DOMAIN-SUFFIX,breakdown.me
   - DOMAIN-SUFFIX,buyaltera.com
-  - DOMAIN-SUFFIX,c-msedge.net
   - DOMAIN-SUFFIX,cegid-cloud.cn
   - DOMAIN-SUFFIX,celeron.com
   - DOMAIN-SUFFIX,celeron.net
@@ -210,9 +209,9 @@ payload:
   - DOMAIN-SUFFIX,centrino.net
   - DOMAIN-SUFFIX,ch9.ms
   - DOMAIN-SUFFIX,charticulator.com
-  - DOMAIN-SUFFIX,chinacloud-mobile.cn
   - DOMAIN-SUFFIX,chinacloudapi.cn
   - DOMAIN-SUFFIX,chinacloudapp.cn
+  - DOMAIN-SUFFIX,chinacloud-mobile.cn
   - DOMAIN-SUFFIX,chinacloudsites.cn
   - DOMAIN-SUFFIX,chips.com
   - DOMAIN-SUFFIX,cilk.com
@@ -224,11 +223,12 @@ payload:
   - DOMAIN-SUFFIX,cloudappsecurity.com
   - DOMAIN-SUFFIX,cloudinsights.com
   - DOMAIN-SUFFIX,clusterconnection.com
+  - DOMAIN-SUFFIX,c-msedge.net
   - DOMAIN-SUFFIX,codethemicrobit.com
   - DOMAIN-SUFFIX,comm-verse.com
-  - DOMAIN-SUFFIX,copilot-stg.com
   - DOMAIN-SUFFIX,copilot.cloud.microsoft
   - DOMAIN-SUFFIX,copilot.com
+  - DOMAIN-SUFFIX,copilot-stg.com
   - DOMAIN-SUFFIX,coreduo.com
   - DOMAIN-SUFFIX,coreextreme.com
   - DOMAIN-SUFFIX,cortana.ai
@@ -236,8 +236,8 @@ payload:
   - DOMAIN-SUFFIX,cortanaskills.com
   - DOMAIN-SUFFIX,cosmosdb.info
   - DOMAIN-SUFFIX,cosmosdb.net
-  - DOMAIN-SUFFIX,crmdynint-gcc.com
   - DOMAIN-SUFFIX,crmdynint.com
+  - DOMAIN-SUFFIX,crmdynint-gcc.com
   - DOMAIN-SUFFIX,crossborderexpansion.com
   - DOMAIN-SUFFIX,crosswalk-project.com
   - DOMAIN-SUFFIX,crosswalk-project.net
@@ -255,17 +255,17 @@ payload:
   - DOMAIN-SUFFIX,dwh5.com
   - DOMAIN-SUFFIX,dynamics.cn
   - DOMAIN-SUFFIX,dynamics.com
-  - DOMAIN-SUFFIX,e-msedge.net
   - DOMAIN-SUFFIX,easic.com
   - DOMAIN-SUFFIX,edgesuite.net
   - DOMAIN-SUFFIX,efproject.net
+  - DOMAIN-SUFFIX,e-msedge.net
   - DOMAIN-SUFFIX,engkoo.com
   - DOMAIN-SUFFIX,enpirion.com
   - DOMAIN-SUFFIX,evoke-windowsservices-tas.msedge
   - DOMAIN-SUFFIX,exascale-tech.com
-  - DOMAIN-SUFFIX,exp-tas.com
   - DOMAIN-SUFFIX,explorebing.com
   - DOMAIN-SUFFIX,exploreintel.com
+  - DOMAIN-SUFFIX,exp-tas.com
   - DOMAIN-SUFFIX,fabric.io
   - DOMAIN-SUFFIX,fasttrackreadysupport.com
   - DOMAIN-SUFFIX,femalefounderscomp.com
@@ -315,8 +315,6 @@ payload:
   - DOMAIN-SUFFIX,insight.tech
   - DOMAIN-SUFFIX,intc.com
   - DOMAIN-SUFFIX,intel
-  - DOMAIN-SUFFIX,intel-research.net
-  - DOMAIN-SUFFIX,intel-university-collaboration.net
   - DOMAIN-SUFFIX,intel.ac
   - DOMAIN-SUFFIX,intel.ae
   - DOMAIN-SUFFIX,intel.af
@@ -493,6 +491,7 @@ payload:
   - DOMAIN-SUFFIX,intelrealsense.com
   - DOMAIN-SUFFIX,intelrealsense.net
   - DOMAIN-SUFFIX,intelreimbursement.com
+  - DOMAIN-SUFFIX,intel-research.net
   - DOMAIN-SUFFIX,intelrxt.com
   - DOMAIN-SUFFIX,intelsalestraining.com
   - DOMAIN-SUFFIX,intelsecurity.com
@@ -500,6 +499,7 @@ payload:
   - DOMAIN-SUFFIX,intelsoftwarenetwork.com
   - DOMAIN-SUFFIX,intelstore.com
   - DOMAIN-SUFFIX,inteltechnologyprovider.com
+  - DOMAIN-SUFFIX,intel-university-collaboration.net
   - DOMAIN-SUFFIX,intelvmwarecybersecurity.com
   - DOMAIN-SUFFIX,internetexplorer.co
   - DOMAIN-SUFFIX,internetexplorer.com
@@ -512,7 +512,6 @@ payload:
   - DOMAIN-SUFFIX,jwt.ms
   - DOMAIN-SUFFIX,kidgrid.tv
   - DOMAIN-SUFFIX,kumo.com
-  - DOMAIN-SUFFIX,l-msedge.net
   - DOMAIN-SUFFIX,latampartneruniversity.com
   - DOMAIN-SUFFIX,latencytop.com
   - DOMAIN-SUFFIX,live.cn
@@ -523,6 +522,7 @@ payload:
   - DOMAIN-SUFFIX,livefilestore.com
   - DOMAIN-SUFFIX,livetileedge.dsx.mp.microsoft.com.edgekey.net
   - DOMAIN-SUFFIX,livingyourambition.com
+  - DOMAIN-SUFFIX,l-msedge.net
   - DOMAIN-SUFFIX,localytics.com
   - DOMAIN-SUFFIX,lookinside.com
   - DOMAIN-SUFFIX,lync.cn
@@ -532,10 +532,10 @@ payload:
   - DOMAIN-SUFFIX,makecode.org
   - DOMAIN-SUFFIX,makesenseofdata.com
   - DOMAIN-SUFFIX,managedmeetingrooms.com
-  - DOMAIN-SUFFIX,management-azure-devices-int.net
-  - DOMAIN-SUFFIX,management-azure-devices-provisioning.cn
   - DOMAIN-SUFFIX,management-azure-devices.cn
   - DOMAIN-SUFFIX,management-azure-devices.net
+  - DOMAIN-SUFFIX,management-azure-devices-int.net
+  - DOMAIN-SUFFIX,management-azure-devices-provisioning.cn
   - DOMAIN-SUFFIX,mapblast.com
   - DOMAIN-SUFFIX,mappoint.com
   - DOMAIN-SUFFIX,masalladeloslimites.com
@@ -548,16 +548,6 @@ payload:
   - DOMAIN-SUFFIX,mgmt-azure-api.cn
   - DOMAIN-SUFFIX,microbit.org
   - DOMAIN-SUFFIX,microsoft
-  - DOMAIN-SUFFIX,microsoft-falcon.io
-  - DOMAIN-SUFFIX,microsoft-give.com
-  - DOMAIN-SUFFIX,microsoft-int.com
-  - DOMAIN-SUFFIX,microsoft-online.cn
-  - DOMAIN-SUFFIX,microsoft-online.com.cn
-  - DOMAIN-SUFFIX,microsoft-ppe.com
-  - DOMAIN-SUFFIX,microsoft-sap-events.com
-  - DOMAIN-SUFFIX,microsoft-sbs-domains.com
-  - DOMAIN-SUFFIX,microsoft-smb.cn
-  - DOMAIN-SUFFIX,microsoft-tst.com
   - DOMAIN-SUFFIX,microsoft.az
   - DOMAIN-SUFFIX,microsoft.be
   - DOMAIN-SUFFIX,microsoft.by
@@ -618,9 +608,12 @@ payload:
   - DOMAIN-SUFFIX,microsoftedgeinsider.com
   - DOMAIN-SUFFIX,microsoftemail.com
   - DOMAIN-SUFFIX,microsoftestore.com.hk
+  - DOMAIN-SUFFIX,microsoft-falcon.io
   - DOMAIN-SUFFIX,microsoftgamestack.com
+  - DOMAIN-SUFFIX,microsoft-give.com
   - DOMAIN-SUFFIX,microsofthouse.com
   - DOMAIN-SUFFIX,microsofthouse.net
+  - DOMAIN-SUFFIX,microsoft-int.com
   - DOMAIN-SUFFIX,microsoftinternetsafety.net
   - DOMAIN-SUFFIX,microsoftiotcentral.com
   - DOMAIN-SUFFIX,microsoftiotinsiderlabs.com
@@ -642,30 +635,36 @@ payload:
   - DOMAIN-SUFFIX,microsoftnewskids.org
   - DOMAIN-SUFFIX,microsoftol.com
   - DOMAIN-SUFFIX,microsoftol.com.cn
+  - DOMAIN-SUFFIX,microsoftonline.cn
+  - DOMAIN-SUFFIX,microsoft-online.cn
+  - DOMAIN-SUFFIX,microsoftonline.com
+  - DOMAIN-SUFFIX,microsoft-online.com.cn
   - DOMAIN-SUFFIX,microsoftonline-i.cn
-  - DOMAIN-SUFFIX,microsoftonline-m-i.cn
   - DOMAIN-SUFFIX,microsoftonline-m.cn
-  - DOMAIN-SUFFIX,microsoftonline-p-i.cn
-  - DOMAIN-SUFFIX,microsoftonline-p-i.net.cn
+  - DOMAIN-SUFFIX,microsoftonline-m-i.cn
   - DOMAIN-SUFFIX,microsoftonline-p.cn
   - DOMAIN-SUFFIX,microsoftonline-p.com
   - DOMAIN-SUFFIX,microsoftonline-p.net
   - DOMAIN-SUFFIX,microsoftonline-p.net.cn
-  - DOMAIN-SUFFIX,microsoftonline.cn
-  - DOMAIN-SUFFIX,microsoftonline.com
+  - DOMAIN-SUFFIX,microsoftonline-p-i.cn
+  - DOMAIN-SUFFIX,microsoftonline-p-i.net.cn
   - DOMAIN-SUFFIX,microsoftpartnercommunity.com
   - DOMAIN-SUFFIX,microsoftpartnersolutions.com
   - DOMAIN-SUFFIX,microsoftpersonalcontent.com
+  - DOMAIN-SUFFIX,microsoft-ppe.com
   - DOMAIN-SUFFIX,microsoftreactor.cn
   - DOMAIN-SUFFIX,microsoftreactor.com.cn
   - DOMAIN-SUFFIX,microsoftreactor.info
   - DOMAIN-SUFFIX,microsoftreactor.net
   - DOMAIN-SUFFIX,microsoftreactor.org
   - DOMAIN-SUFFIX,microsoftready.com
+  - DOMAIN-SUFFIX,microsoft-sap-events.com
+  - DOMAIN-SUFFIX,microsoft-sbs-domains.com
   - DOMAIN-SUFFIX,microsoftsilverlight.com
   - DOMAIN-SUFFIX,microsoftsilverlight.net
   - DOMAIN-SUFFIX,microsoftsilverlight.org
   - DOMAIN-SUFFIX,microsoftsiteselection.com
+  - DOMAIN-SUFFIX,microsoft-smb.cn
   - DOMAIN-SUFFIX,microsoftsqlserver.com
   - DOMAIN-SUFFIX,microsoftstart.com
   - DOMAIN-SUFFIX,microsoftstore.com
@@ -674,8 +673,9 @@ payload:
   - DOMAIN-SUFFIX,microsoftstream.com
   - DOMAIN-SUFFIX,microsoftteams.com
   - DOMAIN-SUFFIX,microsofttradein.com
-  - DOMAIN-SUFFIX,microsofttranslator-int.cn
   - DOMAIN-SUFFIX,microsofttranslator.com
+  - DOMAIN-SUFFIX,microsofttranslator-int.cn
+  - DOMAIN-SUFFIX,microsoft-tst.com
   - DOMAIN-SUFFIX,microsoftusercontent.com
   - DOMAIN-SUFFIX,microsoftuwp.com
   - DOMAIN-SUFFIX,mmais.com.cn
@@ -688,7 +688,6 @@ payload:
   - DOMAIN-SUFFIX,movidius.net
   - DOMAIN-SUFFIX,movidius.org
   - DOMAIN-SUFFIX,mpnevolution.com
-  - DOMAIN-SUFFIX,ms-studiosmedia.com
   - DOMAIN-SUFFIX,ms365surfaceoffer.com
   - DOMAIN-SUFFIX,msa.akadns6.net
   - DOMAIN-SUFFIX,msads.net
@@ -744,6 +743,7 @@ payload:
   - DOMAIN-SUFFIX,mspil.cn
   - DOMAIN-SUFFIX,msra.cn
   - DOMAIN-SUFFIX,msropendata.com
+  - DOMAIN-SUFFIX,ms-studiosmedia.com
   - DOMAIN-SUFFIX,mstea.ms
   - DOMAIN-SUFFIX,msturing.org
   - DOMAIN-SUFFIX,msudalosti.com
@@ -767,17 +767,17 @@ payload:
   - DOMAIN-SUFFIX,nxta.org
   - DOMAIN-SUFFIX,o365cn.com
   - DOMAIN-SUFFIX,o365files.cn
+  - DOMAIN-SUFFIX,o365weve.com
   - DOMAIN-SUFFIX,o365weve-dev.com
   - DOMAIN-SUFFIX,o365weve-ppe.com
-  - DOMAIN-SUFFIX,o365weve.com
   - DOMAIN-SUFFIX,oaspapps.com
   - DOMAIN-SUFFIX,office
   - DOMAIN-SUFFIX,office.com
   - DOMAIN-SUFFIX,office.net
-  - DOMAIN-SUFFIX,office365-net.cn
   - DOMAIN-SUFFIX,office365.cn
   - DOMAIN-SUFFIX,office365.com
   - DOMAIN-SUFFIX,office365love.com
+  - DOMAIN-SUFFIX,office365-net.cn
   - DOMAIN-SUFFIX,office365tw.com
   - DOMAIN-SUFFIX,officecdn-microsoft-com.akamaized.net
   - DOMAIN-SUFFIX,officedev.cn
@@ -863,14 +863,10 @@ payload:
   - DOMAIN-SUFFIX,renlifang.com
   - DOMAIN-SUFFIX,renovacionoffice.com
   - DOMAIN-SUFFIX,researchintel.com
-  - DOMAIN-SUFFIX,s-dc-msedge.net
-  - DOMAIN-SUFFIX,s-microsoft.com
-  - DOMAIN-SUFFIX,s-msedge.net
-  - DOMAIN-SUFFIX,s-msft.com
-  - DOMAIN-SUFFIX,s-msn.com
   - DOMAIN-SUFFIX,saffrontech.com
   - DOMAIN-SUFFIX,sankie.net
   - DOMAIN-SUFFIX,sclive.net
+  - DOMAIN-SUFFIX,s-dc-msedge.net
   - DOMAIN-SUFFIX,sensorynetworks.com
   - DOMAIN-SUFFIX,serverlesslibrary.net
   - DOMAIN-SUFFIX,sfbassets.com
@@ -881,8 +877,8 @@ payload:
   - DOMAIN-SUFFIX,sharepointonline.com
   - DOMAIN-SUFFIX,signalr.net
   - DOMAIN-SUFFIX,sigopt.com
-  - DOMAIN-SUFFIX,silicon-mobility.com
   - DOMAIN-SUFFIX,siliconmobility.com
+  - DOMAIN-SUFFIX,silicon-mobility.com
   - DOMAIN-SUFFIX,siport.com
   - DOMAIN-SUFFIX,skydrive.wns.windows.com
   - DOMAIN-SUFFIX,skype
@@ -892,17 +888,21 @@ payload:
   - DOMAIN-SUFFIX,skypeassets.net
   - DOMAIN-SUFFIX,skypeforbusiness.com
   - DOMAIN-SUFFIX,smart-edge.com
+  - DOMAIN-SUFFIX,smartedge.info
   - DOMAIN-SUFFIX,smart-edge.info
   - DOMAIN-SUFFIX,smart-edge.io
   - DOMAIN-SUFFIX,smart-edge.net
   - DOMAIN-SUFFIX,smart-edge.org
   - DOMAIN-SUFFIX,smart-edge.systems
-  - DOMAIN-SUFFIX,smartedge.info
+  - DOMAIN-SUFFIX,s-microsoft.com
+  - DOMAIN-SUFFIX,s-msedge.net
+  - DOMAIN-SUFFIX,s-msft.com
+  - DOMAIN-SUFFIX,s-msn.com
   - DOMAIN-SUFFIX,snap-telemetry.io
+  - DOMAIN-SUFFIX,sovcloud.cn
   - DOMAIN-SUFFIX,sovcloud-mx.cn
   - DOMAIN-SUFFIX,sovcloud-static.cn
   - DOMAIN-SUFFIX,sovcloud-usercontent.cn
-  - DOMAIN-SUFFIX,sovcloud.cn
   - DOMAIN-SUFFIX,spo-msedge.net
   - DOMAIN-SUFFIX,spoprod-a.akamaihd.net
   - DOMAIN-SUFFIX,sprinklesapp.com
@@ -920,12 +920,11 @@ payload:
   - DOMAIN-SUFFIX,successwithteams.com
   - DOMAIN-SUFFIX,surface.com
   - DOMAIN-SUFFIX,svc.ms
+  - DOMAIN-SUFFIX,sway.com
   - DOMAIN-SUFFIX,sway-cdn.com
   - DOMAIN-SUFFIX,sway-extensions.com
-  - DOMAIN-SUFFIX,sway.com
   - DOMAIN-SUFFIX,syncshop.cn
   - DOMAIN-SUFFIX,sysinternals.com
-  - DOMAIN-SUFFIX,t-msedge.net
   - DOMAIN-SUFFIX,tailwindtraders.com
   - DOMAIN-SUFFIX,teams.cdn.live.net
   - DOMAIN-SUFFIX,teams.live.com
@@ -937,6 +936,7 @@ payload:
   - DOMAIN-SUFFIX,threadingbuildingblocks.org
   - DOMAIN-SUFFIX,thunderbolttechnology.net
   - DOMAIN-SUFFIX,timelinestoryteller.com
+  - DOMAIN-SUFFIX,t-msedge.net
   - DOMAIN-SUFFIX,trafficmanager.cn
   - DOMAIN-SUFFIX,trafficmanager.net
   - DOMAIN-SUFFIX,translatetheweb.com
@@ -956,28 +956,26 @@ payload:
   - DOMAIN-SUFFIX,videoindexer.ai
   - DOMAIN-SUFFIX,vip5.afdorigin-prod-am02.afdogw.com
   - DOMAIN-SUFFIX,virtualearth.net
-  - DOMAIN-SUFFIX,visualstudio-staging.com
   - DOMAIN-SUFFIX,visualstudio.co
   - DOMAIN-SUFFIX,visualstudio.co.uk
   - DOMAIN-SUFFIX,visualstudio.com
   - DOMAIN-SUFFIX,visualstudio.eu
   - DOMAIN-SUFFIX,visualstudio.net
+  - DOMAIN-SUFFIX,visualstudio-staging.com
   - DOMAIN-SUFFIX,vokevr.com
   - DOMAIN-SUFFIX,vpro.com
   - DOMAIN-SUFFIX,vpro.net
   - DOMAIN-SUFFIX,vsallin.net
   - DOMAIN-SUFFIX,vsassets.io
-  - DOMAIN-SUFFIX,vscode-cdn.net
-  - DOMAIN-SUFFIX,vscode-unpkg.net
-  - DOMAIN-SUFFIX,vscode-webview.net
   - DOMAIN-SUFFIX,vscode.dev
+  - DOMAIN-SUFFIX,vscode-cdn.net
   - DOMAIN-SUFFIX,vscodeedu.app
   - DOMAIN-SUFFIX,vscodeedu.com
+  - DOMAIN-SUFFIX,vscode-unpkg.net
+  - DOMAIN-SUFFIX,vscode-webview.net
   - DOMAIN-SUFFIX,wbd.ms
   - DOMAIN-SUFFIX,what-fan.net
   - DOMAIN-SUFFIX,windows
-  - DOMAIN-SUFFIX,windows-int.net
-  - DOMAIN-SUFFIX,windows-ppe.net
   - DOMAIN-SUFFIX,windows.com
   - DOMAIN-SUFFIX,windows.net
   - DOMAIN-SUFFIX,windows.nl
@@ -986,10 +984,12 @@ payload:
   - DOMAIN-SUFFIX,windowsazure.com
   - DOMAIN-SUFFIX,windowsazurestatus.cn
   - DOMAIN-SUFFIX,windowscommunity.net
+  - DOMAIN-SUFFIX,windows-int.net
   - DOMAIN-SUFFIX,windowslive.cn
   - DOMAIN-SUFFIX,windowsmarketplace.com
-  - DOMAIN-SUFFIX,windowsphone-int.com
   - DOMAIN-SUFFIX,windowsphone.com
+  - DOMAIN-SUFFIX,windowsphone-int.com
+  - DOMAIN-SUFFIX,windows-ppe.net
   - DOMAIN-SUFFIX,windowssearch.com
   - DOMAIN-SUFFIX,windowsupdate.com
   - DOMAIN-SUFFIX,winhec.com
@@ -1008,9 +1008,9 @@ payload:
   - DOMAIN-KEYWORD,1drv
   - DOMAIN-KEYWORD,Applicationinsights
   - DOMAIN-KEYWORD,Azure
-  - DOMAIN-KEYWORD,azure-dns
   - DOMAIN-KEYWORD,azurecosmosdb
   - DOMAIN-KEYWORD,azuredigitaltwins
+  - DOMAIN-KEYWORD,azure-dns
   - DOMAIN-KEYWORD,azuredns-prd
   - DOMAIN-KEYWORD,azurefd
   - DOMAIN-KEYWORD,azureplanetscale
@@ -1022,12 +1022,12 @@ payload:
   - DOMAIN-KEYWORD,internetexplorer
   - DOMAIN-KEYWORD,joinms
   - DOMAIN-KEYWORD,microsoft
-  - DOMAIN-KEYWORD,microsoft-online
   - DOMAIN-KEYWORD,microsofthouse
   - DOMAIN-KEYWORD,microsoftnews
   - DOMAIN-KEYWORD,microsoftnewsforkids
   - DOMAIN-KEYWORD,microsoftnewskids
   - DOMAIN-KEYWORD,microsoftol
+  - DOMAIN-KEYWORD,microsoft-online
   - DOMAIN-KEYWORD,microsoftreactor
   - DOMAIN-KEYWORD,microsoftsilverlight
   - DOMAIN-KEYWORD,microsoftstore

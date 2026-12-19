@@ -1,8 +1,8 @@
 # 合并报告
 
-生成时间: 2026-12-18 13:59:49 UTC
+生成时间: 2026-12-19 00:40:51 UTC
 
-原规则集: 154 个 → 合并后: 21 个（本库托管 20 个 + 外部直链 1 个）
+原规则集: 154 个 → 合并后: 22 个（全部 22 个均由本库托管并跟随上游自动更新）
 
 | 文件 | 策略 | 来源数 | 原规则 | 组内去重 | 参考库补充 | 剔除子服务 | 输出 |
 |---|---|---|---|---|---|---|---|
@@ -24,9 +24,10 @@
 | Block (未合并) | 全球拦截 | 1 | 137 | 0 | +0 | -0 | **137** |
 | Usenet (未合并) | Usenet | 1 | 11 | 1 | +0 | -0 | **10** |
 | PrivateTracker | PT下载 | 1 | 541 | 2 | +93 | -0 | **632** |
-| Direct | 全球直连 | 35 | 4112 | 402 | +3825 | -0 | **7535** |
+| China | 全球直连 | 34 | 3986 | 402 | +3445 | -0 | **7029** |
+| Direct (未合并) | 全球直连 | 1 | 126 | 0 | +0 | -0 | **126** |
 | ChinaMax_Domain (未合并) | 全球直连 | 1 | 110426 | 0 | +0 | -0 | **110426** |
-| ASN.China (外部直链) | DIRECT | 1 | 5076 | 0 | +0 | -0 | **5076** |
+| ASN.China (未合并) | DIRECT | 1 | 5076 | 0 | +0 | -0 | **5076** |
 
 ## 合并组成
 
@@ -40,7 +41,7 @@
 - **Finance** (金融交易): PayPal, Crypto
 - **Microsoft** (微软服务): Microsoft, MicrosoftEdge, OneDrive, Bing, Teams, Intel
 - **Google** (谷歌服务): Google, GoogleDrive, GoogleVoice, Chromecast, GoogleFCM, GoogleEarth
-- **Direct** (全球直连): TencentLoLMobile, GameDownloadCN, 12306, KugouKuwo, Alibaba_Domain, Baidu, BaiDuTieBa, iQIYI, LeTV, MOOMusic, NetEaseMusic, NetEase, TencentVideo, Tencent, Youku, WeTV, ABC, CCTV, DingTalk, Hupu, AliPay, DouBan, GaoDe, JingDong, MeiTuan, Sina, SMZDM, Weibo, BiliBili, WeChat, ChinaMedia, Pinduoduo, XiaoMi, ByteDance, Direct
+- **China** (全球直连): TencentLoLMobile, GameDownloadCN, 12306, KugouKuwo, Alibaba_Domain, Baidu, BaiDuTieBa, iQIYI, LeTV, MOOMusic, NetEaseMusic, NetEase, TencentVideo, Tencent, Youku, WeTV, ABC, CCTV, DingTalk, Hupu, AliPay, DouBan, GaoDe, JingDong, MeiTuan, Sina, SMZDM, Weibo, BiliBili, WeChat, ChinaMedia, Pinduoduo, XiaoMi, ByteDance
 
 ## 从大厂合集中剔除的子服务规则
 

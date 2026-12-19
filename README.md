@@ -2,7 +2,7 @@
 
 自用精简合并分流规则库，同时提供 **Surge** 与 **Clash / Mihomo** 规则集。
 
-- 原 154 个零散规则集按策略组合并精简为 **21** 个（本库托管 20 个 + 外部直链 1 个）。
+- 原 154 个零散规则集按策略组合并精简为 **22** 个（全部 22 个均由本库托管并跟随上游自动更新）。
 - 三大厂规则（Apple / Microsoft / Google）已自动剔除已拆分的子服务规则（AppleMusic、AppleTV、YouTube、Gemini、Copilot、GitHub、Xbox）。
 - 完整配置：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，合并明细见 [REPORT.md](./REPORT.md)。
 
@@ -28,6 +28,7 @@
 | Block | 全球拦截 | [目录](./Rule/Surge/Block) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Block/Block.list) (137) | [目录](./Rule/Clash/Block) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Block/Block.yaml) (137, classical) |
 | Usenet | Usenet | [目录](./Rule/Surge/Usenet) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Usenet/Usenet.list) (10) | [目录](./Rule/Clash/Usenet) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Usenet/Usenet.yaml) (10, classical) |
 | PrivateTracker | PT下载 | [目录](./Rule/Surge/PrivateTracker) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/PrivateTracker/PrivateTracker.list) (632) | [目录](./Rule/Clash/PrivateTracker) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/PrivateTracker/PrivateTracker.yaml) (632, classical) |
-| Direct | 全球直连 | [目录](./Rule/Surge/Direct) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Direct/Direct.list) (7535) | [目录](./Rule/Clash/Direct) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Direct/Direct.yaml) (7491, classical) |
+| China | 全球直连 | [目录](./Rule/Surge/China) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/China/China.list) (7029) | [目录](./Rule/Clash/China) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/China/China.yaml) (6987, classical) |
+| Direct | 全球直连 | [目录](./Rule/Surge/Direct) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Direct/Direct.list) (126) | [目录](./Rule/Clash/Direct) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Direct/Direct.yaml) (126, classical) |
 | ChinaMax_Domain | 全球直连 | [目录](./Rule/Surge/ChinaMax_Domain) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain.list) (110426) | [目录](./Rule/Clash/ChinaMax_Domain) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ChinaMax_Domain/ChinaMax_Domain.yaml) (110426, domain) |
-| ASN.China | DIRECT | [外部直链](https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list) (5076) | [外部直链](https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list) |
+| ASN.China | DIRECT | [目录](./Rule/Surge/ASN.China) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ASN.China/ASN.China.list) (5076) | [目录](./Rule/Clash/ASN.China) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ASN.China/ASN.China.yaml) (5076, classical) |

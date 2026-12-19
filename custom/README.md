@@ -7,7 +7,8 @@
 1. 在本目录下新建或编辑与规则集同名的 `.list` 文件，例如：
    - `custom/AI.list`（归入人工智能）
    - `custom/Proxy.list`（归入节点选择）
-   - `custom/Direct.list`（归入全球直连）
+   - `custom/China.list`（归入全球直连 - 国内服务）
+   - `custom/Direct.list`（归入全球直连 - 通用直连）
    - `custom/GlobalMedia.list`（归入环球影视）
    - `custom/Music.list`（归入无损音乐）
    - `custom/Reject.list`（归入广告拦截）

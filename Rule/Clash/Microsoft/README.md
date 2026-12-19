@@ -3,7 +3,7 @@
 - **策略组**：`微软服务`
 - **Behavior**：`classical`
 - **规则总数**：1048 条
-- **更新时间**：2026-12-18 13:59:49 UTC
+- **更新时间**：2026-12-19 00:40:51 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml
 
 ## Clash / Mihomo 配置

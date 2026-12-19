@@ -107,6 +107,12 @@ rule-providers:
     url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/PrivateTracker/PrivateTracker.yaml"
     path: ./ruleset/PrivateTracker.yaml
     interval: 86400
+  China:
+    type: http
+    behavior: classical
+    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/China/China.yaml"
+    path: ./ruleset/China.yaml
+    interval: 86400
   Direct:
     type: http
     behavior: classical
@@ -122,9 +128,8 @@ rule-providers:
   ASN.China:
     type: http
     behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list"
-    path: ./ruleset/ASN.China.list
+    url: "https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ASN.China/ASN.China.yaml"
+    path: ./ruleset/ASN.China.yaml
     interval: 86400
 
 rules:
@@ -146,6 +151,7 @@ rules:
   - RULE-SET,Block,全球拦截
   - RULE-SET,Usenet,Usenet
   - RULE-SET,PrivateTracker,PT下载
+  - RULE-SET,China,全球直连
   - RULE-SET,Direct,全球直连
   - RULE-SET,ChinaMax_Domain,全球直连
   - RULE-SET,ASN.China,DIRECT
