@@ -5,6 +5,9 @@ backup/
 rule.txt
 clash.yaml
 shellcrash.yaml
+egern.yaml
+loon.yaml
+switch-ip.bat
 \[Proxy Group\].txt
 DIFF_REPORT.md
 scripts/download.ps1
