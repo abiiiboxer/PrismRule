@@ -558,16 +558,85 @@ foreach ($c in $tailComments) { [void]$cfg.AppendLine($c) }
 foreach ($t in $tailRules)    { [void]$cfg.AppendLine($t) }
 [IO.File]::WriteAllText((Join-Path $root 'surge_rule.conf'), $cfg.ToString().Replace("`r`n", "`n"), $utf8)
 
+# ---------------------------------------------------------------- 7.2 write egern_rule.yaml
+$ecfg = New-Object System.Text.StringBuilder
+[void]$ecfg.AppendLine('policy_groups:')
+[void]$ecfg.AppendLine('- { select: { name: 节点选择, policies: [自动选择, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png } }')
+[void]$ecfg.AppendLine('- { auto_test: { name: 自动选择, policies: [], url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 人工智能, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 电报信息, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 无损音乐, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 油管视频, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 环球影视, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 国外抖音, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 谷歌服务, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 苹果服务, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 微软服务, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 金融交易, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 测速软件, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 数字游戏, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png } }')
+[void]$ecfg.AppendLine('- { select: { name: Usenet, policies: [节点选择, 全球直连], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }')
+[void]$ecfg.AppendLine('- { select: { name: PT下载, policies: [节点选择, 全球直连], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 全球直连, policies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 全球拦截, policies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png } }')
+[void]$ecfg.AppendLine('- { select: { name: 漏网之鱼, policies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png } }')
+[void]$ecfg.AppendLine('')
+[void]$ecfg.AppendLine('rules:')
+foreach ($g in $ordered) {
+    $url  = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
+    $ePol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT' } else { $g.Policy }
+    [void]$ecfg.AppendLine("- { rule_set: { match: $url, policy: $ePol } }")
+}
+[void]$ecfg.AppendLine('- { geoip: { match: CN, policy: DIRECT } }')
+[void]$ecfg.AppendLine('- { default: { policy: 漏网之鱼 } }')
+[IO.File]::WriteAllText((Join-Path $root 'egern_rule.yaml'), $ecfg.ToString().Replace("`r`n", "`n"), $utf8)
+
+# ---------------------------------------------------------------- 7.3 write loon_rule.conf
+$lcfg = New-Object System.Text.StringBuilder
+[void]$lcfg.AppendLine('[Proxy Group]')
+[void]$lcfg.AppendLine('节点选择 = select,自动选择,DIRECT,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png')
+[void]$lcfg.AppendLine('自动选择 = url-test,url=http://www.gstatic.com/generate_204,interval=300,tolerance=50,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png')
+[void]$lcfg.AppendLine('人工智能 = select,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png')
+[void]$lcfg.AppendLine('电报信息 = select,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png')
+[void]$lcfg.AppendLine('无损音乐 = select,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png')
+[void]$lcfg.AppendLine('油管视频 = select,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png')
+[void]$lcfg.AppendLine('环球影视 = select,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png')
+[void]$lcfg.AppendLine('国外抖音 = select,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png')
+[void]$lcfg.AppendLine('谷歌服务 = select,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png')
+[void]$lcfg.AppendLine('苹果服务 = select,全球直连,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png')
+[void]$lcfg.AppendLine('微软服务 = select,全球直连,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png')
+[void]$lcfg.AppendLine('金融交易 = select,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png')
+[void]$lcfg.AppendLine('测速软件 = select,全球直连,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png')
+[void]$lcfg.AppendLine('数字游戏 = select,全球直连,节点选择,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png')
+[void]$lcfg.AppendLine('Usenet = select,节点选择,全球直连,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png')
+[void]$lcfg.AppendLine('PT下载 = select,节点选择,全球直连,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png')
+[void]$lcfg.AppendLine('全球直连 = select,DIRECT,REJECT,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png')
+[void]$lcfg.AppendLine('全球拦截 = select,REJECT,DIRECT,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png')
+[void]$lcfg.AppendLine('漏网之鱼 = select,节点选择,全球直连,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png')
+[void]$lcfg.AppendLine('')
+[void]$lcfg.AppendLine('[Remote Rule]')
+foreach ($g in $ordered) {
+    $url  = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
+    $lPol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT-DROP' } else { $g.Policy }
+    $extra = if ($g.Name -eq 'ASN.China') { ',no-resolve' } else { '' }
+    [void]$lcfg.AppendLine("$url, policy=$lPol, tag=$($g.Name), enabled=true$extra")
+}
+[void]$lcfg.AppendLine('')
+[void]$lcfg.AppendLine('[Rule]')
+[void]$lcfg.AppendLine('GEOIP,CN,DIRECT')
+[void]$lcfg.AppendLine('FINAL,漏网之鱼')
+[IO.File]::WriteAllText((Join-Path $root 'loon_rule.conf'), $lcfg.ToString().Replace("`r`n", "`n"), $utf8)
+
 # ---------------------------------------------------------------- 7.5 write root README.md
 $rootRm = New-Object System.Text.StringBuilder
 [void]$rootRm.AppendLine("# PrismRule`n")
-[void]$rootRm.AppendLine("自用精简合并分流规则库，同时提供 **Surge** 与 **Clash / Mihomo** 规则集。`n")
+[void]$rootRm.AppendLine("自用精简合并分流规则库，同时提供 **Surge**、**Clash / Mihomo**、**Egern** 与 **Loon** 规则集及配置模板。`n")
 $hostedCount = @($ordered | Where-Object { -not $_.External }).Count
 $extCount    = @($ordered | Where-Object External).Count
 $countDesc   = if ($extCount -gt 0) { "本库托管 $hostedCount 个 + 外部直链 $extCount 个" } else { "全部 $hostedCount 个均由本库托管并跟随上游自动更新" }
 [void]$rootRm.AppendLine("- 原 $($entries.Count) 个零散规则集按策略组合并精简为 **$($ordered.Count)** 个（$countDesc）。")
 [void]$rootRm.AppendLine("- 三大厂规则（`Apple` / `Microsoft` / `Google`）已自动剔除已拆分的子服务规则（`AppleMusic`、`AppleTV`、`YouTube`、`Gemini`、`Copilot`、`GitHub`、`Xbox`）。")
-[void]$rootRm.AppendLine("- 完整配置：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，合并明细见 [REPORT.md](./REPORT.md)。`n")
+[void]$rootRm.AppendLine("- 完整配置模板：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，Egern 见 [egern_rule.yaml](./egern_rule.yaml)，Loon 见 [loon_rule.conf](./loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。`n")
 [void]$rootRm.AppendLine("## 规则集目录`n")
 [void]$rootRm.AppendLine('| 规则集 | 策略组 | Surge | Clash / Mihomo |')
 [void]$rootRm.AppendLine('|---|---|---|---|')

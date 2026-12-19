@@ -39,7 +39,7 @@ jobs:
       - name: Commit & push if rules changed
         run: |
           # 忽略纯时间戳变动, 仅在规则内容确实变化或出现新规则集目录时才提交
-          CHANGED=$(git diff -I '^# UPDATED:' -I '^生成时间:' -I '^- \*\*更新时间\*\*：' -- Rule/ surge_rule.conf clash_rule.yaml)
+          CHANGED=$(git diff -I '^# UPDATED:' -I '^生成时间:' -I '^- \*\*更新时间\*\*：' -- Rule/ surge_rule.conf clash_rule.yaml egern_rule.yaml loon_rule.conf)
           UNTRACKED=$(git ls-files --others --exclude-standard -- Rule/)
           if [ -z "$CHANGED" ] && [ -z "$UNTRACKED" ]; then
             echo "No rule content changes detected. Skipping commit."
@@ -47,6 +47,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Rule/ surge_rule.conf clash_rule.yaml README.md REPORT.md
+          git add Rule/ surge_rule.conf clash_rule.yaml egern_rule.yaml loon_rule.conf README.md REPORT.md
           git commit -m "chore: auto-update rules ($(date -u +'%Y-%m-%d'))"
           git push origin main

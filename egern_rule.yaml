@@ -1,0 +1,47 @@
+policy_groups:
+- { select: { name: 节点选择, policies: [自动选择, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png } }
+- { auto_test: { name: 自动选择, policies: [], url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png } }
+- { select: { name: 人工智能, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png } }
+- { select: { name: 电报信息, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png } }
+- { select: { name: 无损音乐, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png } }
+- { select: { name: 油管视频, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png } }
+- { select: { name: 环球影视, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png } }
+- { select: { name: 国外抖音, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png } }
+- { select: { name: 谷歌服务, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png } }
+- { select: { name: 苹果服务, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png } }
+- { select: { name: 微软服务, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png } }
+- { select: { name: 金融交易, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png } }
+- { select: { name: 测速软件, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png } }
+- { select: { name: 数字游戏, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png } }
+- { select: { name: Usenet, policies: [节点选择, 全球直连], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }
+- { select: { name: PT下载, policies: [节点选择, 全球直连], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }
+- { select: { name: 全球直连, policies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png } }
+- { select: { name: 全球拦截, policies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png } }
+- { select: { name: 漏网之鱼, policies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png } }
+
+rules:
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Reject/Reject.list, policy: REJECT } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/DouYin/DouYin.list, policy: DIRECT } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Block/Block.list, policy: 全球拦截 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/AI/AI.list, policy: 人工智能 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Proxy/Proxy.list, policy: 节点选择 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Porn/Porn.list, policy: 节点选择 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/GlobalMedia/GlobalMedia.list, policy: 环球影视 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Music/Music.list, policy: 无损音乐 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Telegram/Telegram.list, policy: 电报信息 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/YouTube/YouTube.list, policy: 油管视频 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list, policy: 谷歌服务 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/TikTok/TikTok.list, policy: 国外抖音 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Finance/Finance.list, policy: 金融交易 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Apple/Apple.list, policy: 苹果服务 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Microsoft/Microsoft.list, policy: 微软服务 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Speedtest/Speedtest.list, policy: 测速软件 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Game/Game.list, policy: 数字游戏 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Usenet/Usenet.list, policy: Usenet } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/PrivateTracker/PrivateTracker.list, policy: PT下载 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Direct/Direct.list, policy: 全球直连 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/China/China.list, policy: 全球直连 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain.list, policy: 全球直连 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ASN.China/ASN.China.list, policy: DIRECT } }
+- { geoip: { match: CN, policy: DIRECT } }
+- { default: { policy: 漏网之鱼 } }
