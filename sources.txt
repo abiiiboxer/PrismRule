@@ -1,5 +1,4 @@
 RULE-SET,https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/Reject/Reject.list,REJECT-NO-DROP,pre-matching,extended-matching,"update-interval=86400"
-# DOMAIN-SET,https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/Anti-AD/Anti-AD.list,REJECT-NO-DROP,pre-matching,extended-matching,"update-interval=86400"
 RULE-SET,https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/DouYin/DouYin.list,DIRECT,extended-matching,"update-interval=86400"
 RULE-SET,https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/GitHub/GitHub.list,节点选择,"update-interval=86400"
 RULE-SET,https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Discord/Discord.list,节点选择,"update-interval=86400"
