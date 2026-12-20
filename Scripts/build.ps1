@@ -4,7 +4,7 @@
   - 每个合并文件内部只做完全去重 (不做关键字/后缀覆盖删减)
   - 从 Google / Microsoft / Apple 三个大厂合集里剔除已拆分的子服务规则 (YouTube/Gemini/Copilot/GitHub/Xbox/AppleMusic/AppleTV)
   - 生成 Rule/Surge/<Name>/<Name>.list、surge_rule.conf 与 REPORT.md
-  用法: powershell -ExecutionPolicy Bypass -File scripts/build.ps1 [-NoDownload] [-RepoRaw https://raw.githubusercontent.com/<user>/<repo>/main]
+  用法: powershell -ExecutionPolicy Bypass -File Scripts/build.ps1 [-NoDownload] [-RepoRaw https://raw.githubusercontent.com/<user>/<repo>/main]
 #>
 param(
     [switch]$NoDownload,
@@ -16,7 +16,7 @@ $srcFile = Join-Path $root 'sources.txt'
 $cache   = Join-Path $root 'source'
 $outDir      = Join-Path $root 'Rule/Surge'
 $clashOutDir = Join-Path $root 'Rule/Clash'
-$customDir   = Join-Path $root 'custom'
+$customDir   = Join-Path $root 'Custom'
 $stateDir    = Join-Path $customDir '.state'
 $utf8        = New-Object System.Text.UTF8Encoding($false)
 New-Item -ItemType Directory -Force $cache, $outDir, $clashOutDir | Out-Null
@@ -1118,7 +1118,7 @@ if ($customSummary.Count -eq 0) {
                     }
                 }
                 if ($hitBy) {
-                    $conflicts.Add("- **$($g.Name)** ($($g.Policy)) 新增的 ``$rawAdd`` 会被排在前面的 **$hitBy** 提前命中（如需生效，请在对应前置规则集的 ``custom/*.list`` 中用 ``-$rawAdd`` 删除）")
+                    $conflicts.Add("- **$($g.Name)** ($($g.Policy)) 新增的 ``$rawAdd`` 会被排在前面的 **$hitBy** 提前命中（如需生效，请在对应前置规则集的 ``Custom/*.list`` 中用 ``-$rawAdd`` 删除）")
                 }
             }
         }

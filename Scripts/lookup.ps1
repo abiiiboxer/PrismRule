@@ -1,6 +1,6 @@
 ﻿<#
   查询域名会命中合并后的哪个规则集 (按 surge_rule.conf 顺序, 仅域名类规则)
-  用法: powershell -File scripts/lookup.ps1 youtube.com gemini.google.com
+  用法: powershell -File Scripts/lookup.ps1 youtube.com gemini.google.com
 #>
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Domains)
 $root = Split-Path $PSScriptRoot -Parent

@@ -11,5 +11,5 @@ egern.yaml
 loon.yaml
 switch-ip.bat
 DIFF_REPORT.md
-scripts/download.ps1
-scripts/compare_refs.ps1
+Scripts/download.ps1
+Scripts/compare_refs.ps1

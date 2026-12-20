@@ -1,5 +1,5 @@
-# Direct 自定义规则 (策略组: 全球直连)
-# 在下方直接添加规则，提交后将自动同步至 Rule/ 并清空本文件 (规则永久保留在 Rule/ 与 custom/.state/)
+# Proxy 自定义规则 (策略组: 节点选择)
+# 在下方直接添加规则，提交后将自动同步至 Rule/ 并清空本文件 (规则永久保留在 Rule/ 与 Custom/.state/)
 # 示例 (每行一条, 取消注释或按格式在下方添加):
 # DOMAIN-SUFFIX,example.com
 # DOMAIN,sub.example.com
