@@ -718,6 +718,77 @@ foreach ($g in $ordered) {
 [void]$ccfg.AppendLine("  - MATCH,漏网之鱼")
 [IO.File]::WriteAllText((Join-Path $root 'clash_rule.yaml'), $ccfg.ToString().Replace("`r`n", "`n"), $utf8)
 
+# ---------------------------------------------------------------- 6.5 write stash_rule.yaml (完整通用 Stash 模板)
+$stcfg = New-Object System.Text.StringBuilder
+[void]$stcfg.AppendLine('allow-lan: true')
+[void]$stcfg.AppendLine('mode: rule')
+[void]$stcfg.AppendLine('log-level: info')
+[void]$stcfg.AppendLine('ipv6: true')
+[void]$stcfg.AppendLine('')
+[void]$stcfg.AppendLine('hosts:')
+[void]$stcfg.AppendLine('  localhost: 127.0.0.1')
+[void]$stcfg.AppendLine('  # 机场或自定义域名映射示例 (按需取消注释并替换)')
+[void]$stcfg.AppendLine('  # node.airport.com: real.airport.com')
+[void]$stcfg.AppendLine('')
+[void]$stcfg.AppendLine('dns:')
+[void]$stcfg.AppendLine('  enable: true')
+[void]$stcfg.AppendLine('  ipv6: true')
+[void]$stcfg.AppendLine("  listen: '0.0.0.0:1053'")
+[void]$stcfg.AppendLine('  use-hosts: true')
+[void]$stcfg.AppendLine('  enhanced-mode: fake-ip')
+[void]$stcfg.AppendLine('  fake-ip-range: 198.18.0.1/16')
+[void]$stcfg.AppendLine('  default-nameserver: [223.5.5.5, 119.29.29.29, 182.254.116.116, 114.114.114.114]')
+[void]$stcfg.AppendLine("  nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']")
+[void]$stcfg.AppendLine('  # 机场专属 DNS 示例 (按需取消注释并替换)')
+[void]$stcfg.AppendLine('  # nameserver-policy:')
+[void]$stcfg.AppendLine("  #   'doh.airport.com': 223.5.5.5")
+[void]$stcfg.AppendLine("  #   '+.airport.com': 'https://doh.airport.com/dns-query'")
+[void]$stcfg.AppendLine("  fake-ip-filter: [$clashFakeIpFilter]")
+[void]$stcfg.AppendLine('')
+[void]$stcfg.AppendLine('proxy-providers:')
+[void]$stcfg.AppendLine("  机场订阅: { type: http, url: '机场订阅链接', interval: 3600 }")
+[void]$stcfg.AppendLine('')
+[void]$stcfg.AppendLine('proxy-groups:')
+[void]$stcfg.AppendLine("  - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }")
+[void]$stcfg.AppendLine("  - { name: 自动选择, type: url-test, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }")
+[void]$stcfg.AppendLine("  - { name: PT下载, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }")
+[void]$stcfg.AppendLine("  - { name: Usenet, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Qure.png }")
+[void]$stcfg.AppendLine("  - { name: 人工智能, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png }")
+[void]$stcfg.AppendLine("  - { name: 电报信息, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png }")
+[void]$stcfg.AppendLine("  - { name: 无损音乐, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png }")
+[void]$stcfg.AppendLine("  - { name: 油管视频, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png }")
+[void]$stcfg.AppendLine("  - { name: 环球影视, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png }")
+[void]$stcfg.AppendLine("  - { name: 国外抖音, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png }")
+[void]$stcfg.AppendLine("  - { name: 谷歌服务, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png }")
+[void]$stcfg.AppendLine("  - { name: 苹果服务, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png }")
+[void]$stcfg.AppendLine("  - { name: 微软服务, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png }")
+[void]$stcfg.AppendLine("  - { name: 金融交易, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png }")
+[void]$stcfg.AppendLine("  - { name: 测速软件, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png }")
+[void]$stcfg.AppendLine("  - { name: 数字游戏, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png }")
+[void]$stcfg.AppendLine("  - { name: 全球直连, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png }")
+[void]$stcfg.AppendLine("  - { name: 全球拦截, type: select, proxies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }")
+[void]$stcfg.AppendLine("  - { name: 漏网之鱼, type: select, proxies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png }")
+[void]$stcfg.AppendLine('')
+[void]$stcfg.AppendLine('rule-providers:')
+foreach ($g in ($ordered | Sort-Object Name)) {
+    if ($g.External) {
+        [void]$stcfg.AppendLine("  $($g.Name): { behavior: classical, format: text, interval: 86400, url: '$($g.Members[0].Url)' }")
+    } else {
+        $st = $clashStats[$g.Name]
+        $cRawUrl = "$RepoRaw/Rule/Clash/$($g.Name)/$($g.Name).yaml"
+        [void]$stcfg.AppendLine("  $($g.Name): { behavior: $($st.Behavior), format: yaml, interval: 86400, url: '$cRawUrl' }")
+    }
+}
+[void]$stcfg.AppendLine('')
+[void]$stcfg.AppendLine('rules:')
+foreach ($g in $ordered) {
+    $cPol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT-DROP' } else { $g.Policy }
+    [void]$stcfg.AppendLine("  - RULE-SET,$($g.Name),$cPol")
+}
+[void]$stcfg.AppendLine('  - GEOIP,CN,DIRECT')
+[void]$stcfg.AppendLine('  - MATCH,漏网之鱼')
+[IO.File]::WriteAllText((Join-Path $root 'stash_rule.yaml'), $stcfg.ToString().Replace("`r`n", "`n"), $utf8)
+
 # ---------------------------------------------------------------- 7. write surge_rule.conf
 $cfg = New-Object System.Text.StringBuilder
 [void]$cfg.AppendLine('[General]')
@@ -962,13 +1033,13 @@ foreach ($g in $ordered) {
 # ---------------------------------------------------------------- 7.5 write root README.md
 $rootRm = New-Object System.Text.StringBuilder
 [void]$rootRm.AppendLine("# PrismRule`n")
-[void]$rootRm.AppendLine("自用精简合并分流规则库，同时提供 **Surge**、**Clash / Mihomo**、**Egern** 与 **Loon** 规则集及配置模板。`n")
+[void]$rootRm.AppendLine("自用精简合并分流规则库，同时提供 **Surge**、**Clash / Mihomo**、**Stash**、**Egern** 与 **Loon** 规则集及配置模板。`n")
 $hostedCount = @($ordered | Where-Object { -not $_.External }).Count
 $extCount    = @($ordered | Where-Object External).Count
 $countDesc   = if ($extCount -gt 0) { "本库托管 $hostedCount 个 + 外部直链 $extCount 个" } else { "全部 $hostedCount 个均由本库托管并跟随上游自动更新" }
 [void]$rootRm.AppendLine("- 原 $($entries.Count) 个零散规则集按策略组合并精简为 **$($ordered.Count)** 个（$countDesc）。")
 [void]$rootRm.AppendLine("- 三大厂规则（`Apple` / `Microsoft` / `Google`）已自动剔除已拆分的子服务规则（`AppleMusic`、`AppleTV`、`YouTube`、`Gemini`、`Copilot`、`GitHub`、`Xbox`）。")
-[void]$rootRm.AppendLine("- 完整配置模板：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，Egern 见 [egern_rule.yaml](./egern_rule.yaml)，Loon 见 [loon_rule.conf](./loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。`n")
+[void]$rootRm.AppendLine("- 完整配置模板：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，Stash 见 [stash_rule.yaml](./stash_rule.yaml)，Egern 见 [egern_rule.yaml](./egern_rule.yaml)，Loon 见 [loon_rule.conf](./loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。`n")
 [void]$rootRm.AppendLine("## 规则集目录`n")
 [void]$rootRm.AppendLine('| 规则集 | 策略组 | Surge | Clash / Mihomo |')
 [void]$rootRm.AppendLine('|---|---|---|---|')

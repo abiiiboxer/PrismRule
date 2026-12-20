@@ -1,10 +1,10 @@
 # PrismRule
 
-自用精简合并分流规则库，同时提供 **Surge**、**Clash / Mihomo**、**Egern** 与 **Loon** 规则集及配置模板。
+自用精简合并分流规则库，同时提供 **Surge**、**Clash / Mihomo**、**Stash**、**Egern** 与 **Loon** 规则集及配置模板。
 
 - 原 154 个零散规则集按策略组合并精简为 **23** 个（全部 23 个均由本库托管并跟随上游自动更新）。
 - 三大厂规则（Apple / Microsoft / Google）已自动剔除已拆分的子服务规则（AppleMusic、AppleTV、YouTube、Gemini、Copilot、GitHub、Xbox）。
-- 完整配置模板：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，Egern 见 [egern_rule.yaml](./egern_rule.yaml)，Loon 见 [loon_rule.conf](./loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。
+- 完整配置模板：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，Stash 见 [stash_rule.yaml](./stash_rule.yaml)，Egern 见 [egern_rule.yaml](./egern_rule.yaml)，Loon 见 [loon_rule.conf](./loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。
 
 ## 规则集目录
 
@@ -18,7 +18,7 @@
 | Porn | 节点选择 | [目录](./Rule/Surge/Porn) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Porn/Porn.list) (6548) | [目录](./Rule/Clash/Porn) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Porn/Porn.yaml) (6547, classical) |
 | GlobalMedia | 环球影视 | [目录](./Rule/Surge/GlobalMedia) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/GlobalMedia/GlobalMedia.list) (2665) | [目录](./Rule/Clash/GlobalMedia) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/GlobalMedia/GlobalMedia.yaml) (2640, classical) |
 | Music | 无损音乐 | [目录](./Rule/Surge/Music) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Music/Music.list) (105) | [目录](./Rule/Clash/Music) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Music/Music.yaml) (99, classical) |
-| Telegram | 电报信息 | [目录](./Rule/Surge/Telegram) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Telegram/Telegram.list) (80) | [目录](./Rule/Clash/Telegram) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml) (79, classical) |
+| Telegram | 电报信息 | [目录](./Rule/Surge/Telegram) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Telegram/Telegram.list) (78) | [目录](./Rule/Clash/Telegram) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml) (77, classical) |
 | YouTube | 油管视频 | [目录](./Rule/Surge/YouTube) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/YouTube/YouTube.list) (196) | [目录](./Rule/Clash/YouTube) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/YouTube/YouTube.yaml) (189, classical) |
 | Google | 谷歌服务 | [目录](./Rule/Surge/Google) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list) (833) | [目录](./Rule/Clash/Google) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Google/Google.yaml) (829, classical) |
 | TikTok | 国外抖音 | [目录](./Rule/Surge/TikTok) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/TikTok/TikTok.list) (76) | [目录](./Rule/Clash/TikTok) · [raw](https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml) (75, classical) |
