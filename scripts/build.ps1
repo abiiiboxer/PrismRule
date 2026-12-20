@@ -629,7 +629,9 @@ $clashFakeIpFilter = ($genericRealIp | ForEach-Object { $v = if ($_.StartsWith('
 $egernRealIp       = ($genericRealIp | ForEach-Object { "'$_'" }) -join ', '
 $surgeRealIp       = $genericRealIp -join ', '
 
-# 写入根目录 clash_rule.yaml (完整通用 Mihomo 模板: 基础设置 + sniffer + dns + proxy-groups + rule-providers + rules)
+# 写入 Config/clash_rule.yaml (完整通用 Mihomo 模板: 基础设置 + sniffer + dns + proxy-groups + rule-providers + rules)
+$configDir = Join-Path $root 'Config'
+New-Item -ItemType Directory -Force $configDir | Out-Null
 $ccfg = New-Object System.Text.StringBuilder
 [void]$ccfg.AppendLine('mixed-port: 7890')
 [void]$ccfg.AppendLine('allow-lan: true')
@@ -716,7 +718,7 @@ foreach ($g in $ordered) {
 }
 [void]$ccfg.AppendLine("  - GEOIP,CN,DIRECT")
 [void]$ccfg.AppendLine("  - MATCH,漏网之鱼")
-[IO.File]::WriteAllText((Join-Path $root 'clash_rule.yaml'), $ccfg.ToString().Replace("`r`n", "`n"), $utf8)
+[IO.File]::WriteAllText((Join-Path $configDir 'clash_rule.yaml'), $ccfg.ToString().Replace("`r`n", "`n"), $utf8)
 
 # ---------------------------------------------------------------- 6.5 write stash_rule.yaml (完整通用 Stash 官方规范模板)
 $stcfg = New-Object System.Text.StringBuilder
@@ -786,7 +788,7 @@ foreach ($g in $ordered) {
 }
 [void]$stcfg.AppendLine('  - GEOIP,CN,DIRECT')
 [void]$stcfg.AppendLine('  - MATCH,漏网之鱼')
-[IO.File]::WriteAllText((Join-Path $root 'stash_rule.yaml'), $stcfg.ToString().Replace("`r`n", "`n"), $utf8)
+[IO.File]::WriteAllText((Join-Path $configDir 'stash_rule.yaml'), $stcfg.ToString().Replace("`r`n", "`n"), $utf8)
 
 # ---------------------------------------------------------------- 7. write surge_rule.conf
 $cfg = New-Object System.Text.StringBuilder
@@ -872,7 +874,7 @@ foreach ($g in $ordered) {
 }
 foreach ($c in $tailComments) { [void]$cfg.AppendLine($c) }
 foreach ($t in $tailRules)    { [void]$cfg.AppendLine($t) }
-[IO.File]::WriteAllText((Join-Path $root 'surge_rule.conf'), $cfg.ToString().Replace("`r`n", "`n"), $utf8)
+[IO.File]::WriteAllText((Join-Path $configDir 'surge_rule.conf'), $cfg.ToString().Replace("`r`n", "`n"), $utf8)
 
 # ---------------------------------------------------------------- 7.2 write egern_rule.yaml
 $ecfg = New-Object System.Text.StringBuilder
@@ -945,7 +947,7 @@ foreach ($g in $ordered) {
 }
 [void]$ecfg.AppendLine('- { geoip: { match: CN, policy: DIRECT } }')
 [void]$ecfg.AppendLine('- { default: { policy: 漏网之鱼 } }')
-[IO.File]::WriteAllText((Join-Path $root 'egern_rule.yaml'), $ecfg.ToString().Replace("`r`n", "`n"), $utf8)
+[IO.File]::WriteAllText((Join-Path $configDir 'egern_rule.yaml'), $ecfg.ToString().Replace("`r`n", "`n"), $utf8)
 
 # ---------------------------------------------------------------- 7.3 write loon_rule.conf
 $lcfg = New-Object System.Text.StringBuilder
@@ -1027,7 +1029,7 @@ foreach ($g in $ordered) {
 [void]$lcfg.AppendLine('[Rule]')
 [void]$lcfg.AppendLine('GEOIP,CN,DIRECT')
 [void]$lcfg.AppendLine('FINAL,漏网之鱼')
-[IO.File]::WriteAllText((Join-Path $root 'loon_rule.conf'), $lcfg.ToString().Replace("`r`n", "`n"), $utf8)
+[IO.File]::WriteAllText((Join-Path $configDir 'loon_rule.conf'), $lcfg.ToString().Replace("`r`n", "`n"), $utf8)
 
 # ---------------------------------------------------------------- 7.5 write root README.md
 $rootRm = New-Object System.Text.StringBuilder
@@ -1038,7 +1040,7 @@ $extCount    = @($ordered | Where-Object External).Count
 $countDesc   = if ($extCount -gt 0) { "本库托管 $hostedCount 个 + 外部直链 $extCount 个" } else { "全部 $hostedCount 个均由本库托管并跟随上游自动更新" }
 [void]$rootRm.AppendLine("- 原 $($entries.Count) 个零散规则集按策略组合并精简为 **$($ordered.Count)** 个（$countDesc）。")
 [void]$rootRm.AppendLine("- 三大厂规则（`Apple` / `Microsoft` / `Google`）已自动剔除已拆分的子服务规则（`AppleMusic`、`AppleTV`、`YouTube`、`Gemini`、`Copilot`、`GitHub`、`Xbox`）。")
-[void]$rootRm.AppendLine("- 完整配置模板：Surge 见 [surge_rule.conf](./surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./clash_rule.yaml)，Stash 见 [stash_rule.yaml](./stash_rule.yaml)，Egern 见 [egern_rule.yaml](./egern_rule.yaml)，Loon 见 [loon_rule.conf](./loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。`n")
+[void]$rootRm.AppendLine("- 完整配置模板（位于 [Config/](./Config)）：Surge 见 [surge_rule.conf](./Config/surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./Config/clash_rule.yaml)，Stash 见 [stash_rule.yaml](./Config/stash_rule.yaml)，Egern 见 [egern_rule.yaml](./Config/egern_rule.yaml)，Loon 见 [loon_rule.conf](./Config/loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。`n")
 [void]$rootRm.AppendLine("## 规则集目录`n")
 [void]$rootRm.AppendLine('| 规则集 | 策略组 | Surge | Clash / Mihomo |')
 [void]$rootRm.AppendLine('|---|---|---|---|')

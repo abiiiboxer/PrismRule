@@ -5,7 +5,7 @@
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Domains)
 $root = Split-Path $PSScriptRoot -Parent
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$conf = [IO.File]::ReadAllLines((Join-Path $root 'surge_rule.conf'), $utf8)
+$conf = [IO.File]::ReadAllLines((Join-Path $root 'Config/surge_rule.conf'), $utf8)
 $sets = @()
 foreach ($l in $conf) {
     if ($l -match '^(RULE-SET|DOMAIN-SET),([^,]+),([^,]+)') {

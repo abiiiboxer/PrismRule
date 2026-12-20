@@ -72,7 +72,7 @@ $assertions = [ordered]@{
     'taobao.com'            = '全球直连'
 }
 
-$conf = [IO.File]::ReadAllLines((Join-Path $root 'surge_rule.conf'), $utf8)
+$conf = [IO.File]::ReadAllLines((Join-Path $root 'Config/surge_rule.conf'), $utf8)
 $sets = @()
 foreach ($l in $conf) {
     if ($l -match '^(RULE-SET|DOMAIN-SET),([^,]+),([^,]+)') {
