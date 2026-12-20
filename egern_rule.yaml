@@ -36,7 +36,7 @@ policy_groups:
 - { select: { name: 节点选择, policies: [自动选择, 机场订阅, DIRECT], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png } }
 - { auto_test: { name: 自动选择, policies: [机场订阅], flatten: true, url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png } }
 - { select: { name: PT下载, policies: [节点选择, 全球直连, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }
-- { select: { name: Usenet, policies: [节点选择, 全球直连, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }
+- { select: { name: Usenet, policies: [节点选择, 全球直连, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Qure.png } }
 - { select: { name: 人工智能, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png } }
 - { select: { name: 电报信息, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png } }
 - { select: { name: 无损音乐, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png } }
