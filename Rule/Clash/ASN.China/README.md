@@ -3,7 +3,7 @@
 - **策略组**：`DIRECT`
 - **Behavior**：`classical`
 - **规则总数**：5076 条
-- **更新时间**：2026-12-20 04:10:49 UTC
+- **更新时间**：2026-12-20 04:38:36 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ASN.China/ASN.China.yaml
 
 ## Clash / Mihomo 配置

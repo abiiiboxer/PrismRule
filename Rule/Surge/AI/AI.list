@@ -1,16 +1,16 @@
 # NAME: AI
 # POLICY: 人工智能
-# UPDATED: 2026-12-20 04:10:49 UTC
+# UPDATED: 2026-12-20 04:38:36 UTC
 # DOMAIN: 159
 # DOMAIN-KEYWORD: 20
-# DOMAIN-SUFFIX: 399
+# DOMAIN-SUFFIX: 402
 # IP-ASN: 4
 # IP-CIDR: 5
 # IP-CIDR6: 2
 # OR: 1
 # PROCESS-NAME: 24
 # URL-REGEX: 1
-# TOTAL: 615
+# TOTAL: 618
 # SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Claude/Claude.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
@@ -389,6 +389,7 @@ DOMAIN-SUFFIX,kilo.codes
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,kimi.com
 DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,kling.ai
 DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,labs.google.com
 DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
@@ -403,7 +404,9 @@ DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,lmarena.ai
 DOMAIN-SUFFIX,lmstudio.ai
+DOMAIN-SUFFIX,lovable.app
 DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,lovableproject.com
 DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,lpsnmedia.net
 DOMAIN-SUFFIX,ls.apple.com
@@ -598,11 +601,11 @@ OR,((IP-ASN,14061,no-resolve),(IP-ASN,20473,no-resolve))
 PROCESS-NAME,Antigravity
 PROCESS-NAME,antigravity
 PROCESS-NAME,Antigravity.exe
-PROCESS-NAME,augment
 PROCESS-NAME,Augment
+PROCESS-NAME,augment
 PROCESS-NAME,Augment.exe
-PROCESS-NAME,chatgpt
 PROCESS-NAME,ChatGPT
+PROCESS-NAME,chatgpt
 PROCESS-NAME,ChatGPT.exe
 PROCESS-NAME,Claude
 PROCESS-NAME,claude
@@ -613,11 +616,11 @@ PROCESS-NAME,Codex
 PROCESS-NAME,codex.exe
 PROCESS-NAME,Codex.exe
 PROCESS-NAME,cowork-svc.exe
-PROCESS-NAME,Cursor
 PROCESS-NAME,cursor
+PROCESS-NAME,Cursor
 PROCESS-NAME,Cursor.exe
-PROCESS-NAME,Windsurf
 PROCESS-NAME,windsurf
+PROCESS-NAME,Windsurf
 PROCESS-NAME,Windsurf.exe
 URL-REGEX,^https?://chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com(?::\d+)?(?:/|$)
 IP-ASN,14061,no-resolve

@@ -2,7 +2,7 @@
 
 - **策略组**：`油管视频`
 - **规则总数**：196 条
-- **更新时间**：2026-12-20 04:10:49 UTC
+- **更新时间**：2026-12-20 04:38:36 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/YouTube/YouTube.list
 
 ## Surge 配置

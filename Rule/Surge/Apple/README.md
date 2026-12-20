@@ -2,7 +2,7 @@
 
 - **策略组**：`苹果服务`
 - **规则总数**：1820 条
-- **更新时间**：2026-12-20 04:10:49 UTC
+- **更新时间**：2026-12-20 04:38:36 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Apple/Apple.list
 
 ## Surge 配置

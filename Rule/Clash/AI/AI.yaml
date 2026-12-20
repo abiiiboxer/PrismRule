@@ -1,15 +1,15 @@
 # NAME: AI
 # POLICY: 人工智能
 # BEHAVIOR: classical
-# UPDATED: 2026-12-20 04:10:49 UTC
+# UPDATED: 2026-12-20 04:38:36 UTC
 # DOMAIN: 159
 # DOMAIN-KEYWORD: 20
-# DOMAIN-SUFFIX: 399
+# DOMAIN-SUFFIX: 402
 # IP-ASN: 4
 # IP-CIDR: 5
 # IP-CIDR6: 2
 # PROCESS-NAME: 24
-# TOTAL: 613
+# TOTAL: 616
 payload:
   - DOMAIN,7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe
   - DOMAIN,agent.xfyun.cn
@@ -384,6 +384,7 @@ payload:
   - DOMAIN-SUFFIX,kimi.ai
   - DOMAIN-SUFFIX,kimi.com
   - DOMAIN-SUFFIX,kiro.dev
+  - DOMAIN-SUFFIX,kling.ai
   - DOMAIN-SUFFIX,labs.google
   - DOMAIN-SUFFIX,labs.google.com
   - DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
@@ -398,7 +399,9 @@ payload:
   - DOMAIN-SUFFIX,llamameta.net
   - DOMAIN-SUFFIX,lmarena.ai
   - DOMAIN-SUFFIX,lmstudio.ai
+  - DOMAIN-SUFFIX,lovable.app
   - DOMAIN-SUFFIX,lovable.dev
+  - DOMAIN-SUFFIX,lovableproject.com
   - DOMAIN-SUFFIX,lovart.ai
   - DOMAIN-SUFFIX,lpsnmedia.net
   - DOMAIN-SUFFIX,ls.apple.com
@@ -592,11 +595,11 @@ payload:
   - PROCESS-NAME,Antigravity
   - PROCESS-NAME,antigravity
   - PROCESS-NAME,Antigravity.exe
-  - PROCESS-NAME,augment
   - PROCESS-NAME,Augment
+  - PROCESS-NAME,augment
   - PROCESS-NAME,Augment.exe
-  - PROCESS-NAME,chatgpt
   - PROCESS-NAME,ChatGPT
+  - PROCESS-NAME,chatgpt
   - PROCESS-NAME,ChatGPT.exe
   - PROCESS-NAME,Claude
   - PROCESS-NAME,claude
@@ -607,11 +610,11 @@ payload:
   - PROCESS-NAME,codex.exe
   - PROCESS-NAME,Codex.exe
   - PROCESS-NAME,cowork-svc.exe
-  - PROCESS-NAME,Cursor
   - PROCESS-NAME,cursor
+  - PROCESS-NAME,Cursor
   - PROCESS-NAME,Cursor.exe
-  - PROCESS-NAME,Windsurf
   - PROCESS-NAME,windsurf
+  - PROCESS-NAME,Windsurf
   - PROCESS-NAME,Windsurf.exe
   - IP-ASN,14061,no-resolve
   - IP-ASN,20473,no-resolve
