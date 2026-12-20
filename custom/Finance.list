@@ -1,2 +1,7 @@
 # Finance 自定义规则 (策略组: 金融交易)
 # 在下方直接添加规则，提交后将自动同步至 Rule/Surge/Finance 和 Rule/Clash/Finance
+# 示例 (每行一条, 取消注释或按格式在下方添加):
+# DOMAIN-SUFFIX,example.com
+# DOMAIN,sub.example.com
+# DOMAIN-KEYWORD,keyword
+# IP-CIDR,1.2.3.4/32,no-resolve

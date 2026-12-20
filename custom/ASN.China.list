@@ -1,2 +1,4 @@
 # ASN.China 自定义规则 (策略组: DIRECT)
 # 在下方直接添加规则，提交后将自动同步至 Rule/Surge/ASN.China 和 Rule/Clash/ASN.China
+# 示例 (每行一条, 取消注释或按格式在下方添加):
+# IP-ASN,4134
