@@ -28,7 +28,11 @@ dns:
   proxy-server-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   direct-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   direct-nameserver-follow-policy: true
+  # 机场专属 DNS 示例 (按需取消注释并替换)
+  # proxy-server-nameserver-policy:
+  #   '+.airport.com': ['https://doh.airport.com/dns-query']
   nameserver-policy:
+    # 'doh.airport.com': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
     'geosite:cn,private': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
     'rule-set:DouYin,China,Direct,ChinaMax_Domain': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   fake-ip-filter: ['+.lan', '+.local', '+.localhost', '+.localdomain', '+.home.arpa', '+.direct', '+.test', '+.invalid', '+.example', '+.msftconnecttest.com', '+.msftncsi.com', 'detectportal.firefox.com', 'network-test.debian.org', '+.pool.ntp.org', '+.ntp.org.cn', '+.time.edu.cn', 'time.nist.gov', 'time1.cloud.tencent.com', 'time.*.com', 'time.*.gov', 'time.*.edu.cn', 'time.*.apple.com', 'time1.*.com', 'time2.*.com', 'ntp.*.com', 'ntp1.*.com', 'ntp2.*.com', 'stun.*', '+.stun.*.*', '+.stun.*.*.*', '+.stun.*.*.*.*', '+.stun.*.*.*.*.*', 'global.turn.twilio.com', 'global.stun.twilio.com', 'teredo.*.*', 'teredo.*.*.*', 'localhost.*.qq.com', 'localhost.*.weixin.qq.com', '+.push.apple.com', 'swscan.apple.com', 'swquery.apple.com', 'swdownload.apple.com', 'swcdn.apple.com', 'swdist.apple.com', 'mesu.apple.com', '+.nintendo.net', '+.xboxlive.com', '+.battlenet.com.cn', '+.logon.battle.net', '+.blzstatic.cn', 'xbox.*.microsoft.com', 'xbox.*.*.microsoft.com', '+.music.163.com', '+.126.net', '+.kuwo.cn', '+.y.qq.com', '+.music.tc.qq.com', '+.stream.qqmusic.qq.com', '+.music.migu.cn', 'musicapi.taihe.com', 'music.taihe.com', 'songsearch.kugou.com', 'trackercdn.kugou.com', 'api-jooxtt.sanook.com', 'api.joox.com', 'joox.com', '+.mcdn.bilivideo.cn', 'a.w.bilicdn1.com', 'api.bilibili.com', 'www.bilibili.com', 'www.douyu.com', 'activityapi.huya.com', 'activityapi.huya.com.w.cdngslb.com', '+.cmpassport.com', '+.wosms.cn', '+.jegotrip.com.cn', '+.icitymobile.mobi', '+.10099.com.cn', '+.microdone.cn', 'id6.me', 'open.e.189.cn', 'opencloud.wostore.cn', 'id.mail.wo.cn', 'mdn.open.wo.cn', 'hmrz.wo.cn', 'nishub1.10010.com', 'enrichgw.10010.com', '+.pingan.com.cn', '+.cmbchina.com']
