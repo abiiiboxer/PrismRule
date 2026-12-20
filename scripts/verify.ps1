@@ -64,8 +64,12 @@ $assertions = [ordered]@{
     'apple.com'             = '苹果服务'
     'xbox.com'              = '数字游戏'
     'github.com'            = '节点选择'
+    'pornhub.com'           = '节点选择'
     'outlook.com'           = '微软服务'
     'www.google.com'        = '谷歌服务'
+    'easynews.com'          = 'Usenet'
+    'myanonamouse.net'      = 'PT下载'
+    'taobao.com'            = '全球直连'
 }
 
 $conf = [IO.File]::ReadAllLines((Join-Path $root 'surge_rule.conf'), $utf8)

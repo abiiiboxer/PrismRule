@@ -29,8 +29,8 @@ jobs:
       - name: Clone reference repositories
         run: |
           mkdir -p ref
-          git clone --depth 1 https://github.com/Valiumlove/MultiClientProxyCore.git ref/MultiClientProxyCore
-          git clone --depth 1 https://github.com/SynlenceLab/SynlenceRule.git ref/SynlenceRule
+          git clone --depth 1 https://github.com/Valiumlove/MultiClientProxyCore.git ref/MultiClientProxyCore || echo "::warning::Failed to clone MultiClientProxyCore, continuing without it"
+          git clone --depth 1 https://github.com/SynlenceLab/SynlenceRule.git ref/SynlenceRule || echo "::warning::Failed to clone SynlenceRule, continuing without it"
 
       - name: Build Surge & Clash rulesets
         shell: pwsh

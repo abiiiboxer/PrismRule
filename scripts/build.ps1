@@ -104,10 +104,24 @@ for ($i = 0; $i -lt $lines.Count; $i++) {
 # ---------------------------------------------------------------- 2. download
 if (-not $NoDownload) {
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
-    foreach ($e in $entries) {
-        for ($try = 1; $try -le 3; $try++) {
-            try { Invoke-WebRequest -Uri $e.Url -OutFile $e.Cache -UseBasicParsing -TimeoutSec 60; break }
-            catch { if ($try -eq 3) { throw "下载失败: $($e.Url) $_" }; Start-Sleep 3 }
+    if ($PSVersionTable.PSVersion.Major -ge 7) {
+        $failed = $entries | ForEach-Object -Parallel {
+            $e = $_
+            for ($try = 1; $try -le 3; $try++) {
+                try { Invoke-WebRequest -Uri $e.Url -OutFile $e.Cache -TimeoutSec 60; return }
+                catch {
+                    if ($try -eq 3) { return "下载失败: $($e.Url) $_" }
+                    Start-Sleep 3
+                }
+            }
+        } -ThrottleLimit 16
+        if ($failed) { throw ($failed -join "`n") }
+    } else {
+        foreach ($e in $entries) {
+            for ($try = 1; $try -le 3; $try++) {
+                try { Invoke-WebRequest -Uri $e.Url -OutFile $e.Cache -UseBasicParsing -TimeoutSec 60; break }
+                catch { if ($try -eq 3) { throw "下载失败: $($e.Url) $_" }; Start-Sleep 3 }
+            }
         }
     }
 }
