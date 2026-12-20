@@ -129,6 +129,14 @@ function Parse-RuleLine([string]$t, [string]$entryType) {
     if ($type -in 'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD') { $val = $val.ToLower() }
     return [pscustomobject]@{ Type = $type; Val = $val; Text = $text; Key = "$type,$val" }
 }
+$validRuleTypes = @('DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD', 'DOMAIN-REGEX', 'IP-CIDR', 'IP-CIDR6', 'IP-ASN', 'GEOIP', 'USER-AGENT', 'URL-REGEX', 'PROCESS-NAME', 'DEST-PORT', 'SRC-IP', 'PROTOCOL', 'AND', 'OR', 'NOT')
+function Test-ValidCustomRule($pr, [string]$entryType) {
+    if (-not $pr -or -not $pr.Val) { return $false }
+    if ($entryType -eq 'DOMAIN-SET') {
+        return ($pr.Val -notmatch '[\s,]') -and ($pr.Val -match '\.')
+    }
+    return ($validRuleTypes -contains $pr.Type)
+}
 function Get-Rules($e) {
     $raw = [IO.File]::ReadAllLines($e.Cache, $utf8)
     $list = New-Object System.Collections.Generic.List[object]
@@ -251,7 +259,8 @@ foreach ($n in $tailAnchor) {
 }
 
 # ---------------------------------------------------------------- 5. merge (组内去重 + 参考库补充 + 大厂剔除子服务; 不补充的独立集原样保留)
-$subDetails = @{}
+$subDetails    = @{}
+$customSummary = New-Object System.Collections.Generic.List[object]
 foreach ($g in $ordered) {
     $o = @($g.Members | ForEach-Object { if ($_.Opts) { $_.Opts.Split(',') } } | Where-Object { $_ } | Select-Object -Unique)
     $g.Opts = ($o -join ',')
@@ -279,34 +288,44 @@ foreach ($g in $ordered) {
         }
     }
 
-    # 处理 custom/<Name>.list 收件箱指令 (+或直接写=新增, -开头=删除), 持久化后自动清空 custom/<Name>.list 恢复模板
+    # 处理 custom/<Name>.list 收件箱指令 (+或直接写=新增, -开头=删除), 持久化后自动清空有效指令并保留无效行告警
+    $removedFromAdd = New-Object 'System.Collections.Generic.HashSet[string]'
+    $inboxTouched   = $false
     if (Test-Path $customFile) {
-        $rawCustom = [IO.File]::ReadAllLines($customFile, $utf8)
-        $headerLines = New-Object System.Collections.Generic.List[string]
-        $cmdLines    = New-Object System.Collections.Generic.List[string]
+        $rawCustom    = [IO.File]::ReadAllLines($customFile, $utf8)
+        $headerLines  = New-Object System.Collections.Generic.List[string]
+        $cmdLines     = New-Object System.Collections.Generic.List[string]
+        $invalidLines = New-Object System.Collections.Generic.List[string]
         foreach ($rl in $rawCustom) {
             $t = $rl.Trim()
             if (-not $t -or $t.StartsWith('#') -or $t.StartsWith('//')) {
-                if ($cmdLines.Count -eq 0) { $headerLines.Add($rl) }
+                if ($cmdLines.Count -eq 0 -and -not $t.StartsWith('# [格式无效未生效]')) { $headerLines.Add($rl) }
             } else {
                 $cmdLines.Add($t)
             }
         }
         if ($cmdLines.Count -gt 0) {
+            $inboxTouched = $true
             foreach ($cmd in $cmdLines) {
-                if ($cmd.StartsWith('-')) {
-                    $inner = $cmd.Substring(1).Trim()
+                # 自动修正中文逗号/中文减号
+                $norm = $cmd.Replace([char]0xFF0C, ',').Replace([char]0xFF0D, '-')
+                if ($norm.StartsWith('-')) {
+                    $inner = $norm.Substring(1).Trim()
                     $pr = Parse-RuleLine $inner $g.Type
-                    if ($pr) {
-                        [void]$addMap.Remove($pr.Key)
+                    if (Test-ValidCustomRule $pr $g.Type) {
+                        if ($addMap.Remove($pr.Key)) { [void]$removedFromAdd.Add($pr.Key) }
                         $delMap[$pr.Key] = $inner
+                    } else {
+                        $invalidLines.Add("# [格式无效未生效] $cmd")
                     }
                 } else {
-                    $inner = if ($cmd.StartsWith('+')) { $cmd.Substring(1).Trim() } else { $cmd }
+                    $inner = if ($norm.StartsWith('+')) { $norm.Substring(1).Trim() } else { $norm }
                     $pr = Parse-RuleLine $inner $g.Type
-                    if ($pr) {
+                    if (Test-ValidCustomRule $pr $g.Type) {
                         [void]$delMap.Remove($pr.Key)
                         $addMap[$pr.Key] = $inner
+                    } else {
+                        $invalidLines.Add("# [格式无效未生效] $cmd")
                     }
                 }
             }
@@ -319,9 +338,12 @@ foreach ($g in $ordered) {
                 $dOut = @($delMap.Values | Sort-Object)
                 [IO.File]::WriteAllText($delFile, ($dOut -join "`n") + "`n", $utf8)
             } elseif (Test-Path $delFile) { Remove-Item $delFile -Force }
-            # 自动清空 custom/<Name>.list 中的指令行, 仅保留头部注释模板
-            $cleanHeader = ($headerLines -join "`n").TrimEnd()
-            [IO.File]::WriteAllText($customFile, $cleanHeader + "`n", $utf8)
+            # 自动清空 custom/<Name>.list 中的有效指令行, 保留头部注释模板与无效格式提示
+            $cleanParts = New-Object System.Collections.Generic.List[string]
+            foreach ($hl in $headerLines) { $cleanParts.Add($hl) }
+            foreach ($il in $invalidLines) { $cleanParts.Add($il) }
+            $cleanText = ($cleanParts -join "`n").TrimEnd()
+            [IO.File]::WriteAllText($customFile, $cleanText + "`n", $utf8)
         }
     }
 
@@ -351,13 +373,15 @@ foreach ($g in $ordered) {
         }
     }
 
-    $local   = New-Object 'System.Collections.Generic.HashSet[string]'
-    $out     = New-Object System.Collections.Generic.List[object]
-    $removed = New-Object System.Collections.Generic.List[string]
+    $local        = New-Object 'System.Collections.Generic.HashSet[string]'
+    $upstreamKeys = New-Object 'System.Collections.Generic.HashSet[string]'
+    $out          = New-Object System.Collections.Generic.List[object]
+    $removed      = New-Object System.Collections.Generic.List[string]
     # 先加载原始来源规则 (跳过被 custom 删除的规则)
     foreach ($e in $g.Members) {
         foreach ($r in $e.Rules) {
             $g.InCount++
+            [void]$upstreamKeys.Add($r.Key)
             if ($delMap.ContainsKey($r.Key)) { continue }
             if (-not $local.Add($r.Key)) { $g.DupCount++; continue }
             $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
@@ -378,6 +402,7 @@ foreach ($g in $ordered) {
                 foreach ($r in (Get-Rules $fake)) {
                     # 过滤参考库中损坏的裸 2 字母国家顶级域名 (如 MultiClientProxyCore/Google.list 中的 DOMAIN-SUFFIX,hk / co / sg)
                     if ($r.Type -eq 'DOMAIN-SUFFIX' -and $r.Val -match '^[a-z]{2}$') { continue }
+                    [void]$upstreamKeys.Add($r.Key)
                     if ($delMap.ContainsKey($r.Key)) { continue }
                     if (-not $local.Add($r.Key)) { continue }
                     $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
@@ -391,6 +416,19 @@ foreach ($g in $ordered) {
             }
         }
     }
+    # 若删除的是纯自定义规则 (上游/参考库原本就不存在), 则无需残留进 .del.list
+    if ($removedFromAdd.Count -gt 0 -and $delMap.Count -gt 0) {
+        $pruned = $false
+        foreach ($rk in @($removedFromAdd)) {
+            if (-not $upstreamKeys.Contains($rk) -and $delMap.Remove($rk)) { $pruned = $true }
+        }
+        if ($pruned) {
+            if ($delMap.Count -gt 0) {
+                $dOut = @($delMap.Values | Sort-Object)
+                [IO.File]::WriteAllText($delFile, ($dOut -join "`n") + "`n", $utf8)
+            } elseif (Test-Path $delFile) { Remove-Item $delFile -Force }
+        }
+    }
     # 最后合并持久化自定义新增规则 (优先级最高, 永不被剔除)
     if ($addMap.Count -gt 0) {
         foreach ($rawAdd in $addMap.Values) {
@@ -399,6 +437,15 @@ foreach ($g in $ordered) {
             $g.CustomCount++
             $out.Add($r)
         }
+    }
+    if ($addMap.Count -gt 0 -or $delMap.Count -gt 0) {
+        $customSummary.Add([pscustomobject]@{
+            Name    = $g.Name
+            Policy  = $g.Policy
+            Type    = $g.Type
+            Added   = @($addMap.Values | Sort-Object)
+            Deleted = @($delMap.Values | Sort-Object)
+        })
     }
     $g.Out = $out
     if ($removed.Count) { $subDetails[$g.Name] = $removed }
@@ -964,6 +1011,63 @@ foreach ($k in $subtractFrom.Keys) {
     [void]$rp.AppendLine("### $k (剔除 $($subtractFrom[$k] -join ', ') 共 $cnt 条)`n")
     if ($cnt) { foreach ($line in $subDetails[$k]) { [void]$rp.AppendLine("- ``$line``") }; [void]$rp.AppendLine('') }
     else { [void]$rp.AppendLine("无重叠。`n") }
+}
+[void]$rp.AppendLine("`n## 自定义规则汇总与跨组冲突检查`n")
+if ($customSummary.Count -eq 0) {
+    [void]$rp.AppendLine("当前无自定义增删记录。`n")
+} else {
+    foreach ($cs in $customSummary) {
+        [void]$rp.AppendLine("### $($cs.Name) ($($cs.Policy))`n")
+        if ($cs.Added.Count -gt 0) {
+            [void]$rp.AppendLine("- **已新增 ($($cs.Added.Count))**：" + (($cs.Added | ForEach-Object { "``$_``" }) -join '、'))
+        }
+        if ($cs.Deleted.Count -gt 0) {
+            [void]$rp.AppendLine("- **已删除 ($($cs.Deleted.Count))**：" + (($cs.Deleted | ForEach-Object { "``$_``" }) -join '、'))
+        }
+        [void]$rp.AppendLine('')
+    }
+    # 检查自定义新增规则是否被排在更前面的规则集提前命中
+    $earlierKeyOwner = New-Object 'System.Collections.Generic.Dictionary[string,string]'
+    $earlierSufOwner = New-Object 'System.Collections.Generic.Dictionary[string,string]'
+    $customMap = @{}
+    foreach ($cs in $customSummary) { $customMap[$cs.Name] = $cs }
+    $conflicts = New-Object System.Collections.Generic.List[string]
+    foreach ($g in $ordered) {
+        if ($customMap.ContainsKey($g.Name)) {
+            $cs = $customMap[$g.Name]
+            foreach ($rawAdd in $cs.Added) {
+                $pr = Parse-RuleLine $rawAdd $cs.Type
+                if (-not $pr) { continue }
+                $hitBy = $null
+                if ($earlierKeyOwner.ContainsKey($pr.Key)) {
+                    $hitBy = $earlierKeyOwner[$pr.Key]
+                } elseif ($pr.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') {
+                    $dom = $pr.Val
+                    while ($true) {
+                        if ($earlierSufOwner.ContainsKey($dom)) { $hitBy = $earlierSufOwner[$dom]; break }
+                        $dot = $dom.IndexOf('.')
+                        if ($dot -lt 0) { break }
+                        $dom = $dom.Substring($dot + 1)
+                    }
+                }
+                if ($hitBy) {
+                    $conflicts.Add("- **$($g.Name)** ($($g.Policy)) 新增的 ``$rawAdd`` 会被排在前面的 **$hitBy** 提前命中（如需生效，请在对应前置规则集的 ``custom/*.list`` 中用 ``-$rawAdd`` 删除）")
+                }
+            }
+        }
+        $ownerLabel = "$($g.Name) ($($g.Policy))"
+        foreach ($r in $g.Out) {
+            if (-not $earlierKeyOwner.ContainsKey($r.Key)) { $earlierKeyOwner[$r.Key] = $ownerLabel }
+            if ($r.Type -eq 'DOMAIN-SUFFIX' -and -not $earlierSufOwner.ContainsKey($r.Val)) { $earlierSufOwner[$r.Val] = $ownerLabel }
+        }
+    }
+    if ($conflicts.Count -gt 0) {
+        [void]$rp.AppendLine("### 跨组冲突提醒 ($($conflicts.Count) 条)`n")
+        foreach ($cf in $conflicts) { [void]$rp.AppendLine($cf) }
+        [void]$rp.AppendLine('')
+    } else {
+        [void]$rp.AppendLine("跨组冲突检查：无冲突。`n")
+    }
 }
 [IO.File]::WriteAllText((Join-Path $root 'REPORT.md'), $rp.ToString().Replace("`r`n", "`n"), $utf8)
 
