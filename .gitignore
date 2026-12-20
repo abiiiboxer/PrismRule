@@ -5,10 +5,10 @@ backup/
 rule.txt
 clash.yaml
 shellcrash.yaml
+surge.conf
 egern.yaml
 loon.yaml
 switch-ip.bat
-\[Proxy Group\].txt
 DIFF_REPORT.md
 scripts/download.ps1
 scripts/compare_refs.ps1

@@ -532,8 +532,14 @@ $ccfg = New-Object System.Text.StringBuilder
 [void]$ccfg.AppendLine("  proxy-server-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']")
 [void]$ccfg.AppendLine("  direct-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']")
 [void]$ccfg.AppendLine('  direct-nameserver-follow-policy: true')
-[void]$ccfg.AppendLine("  nameserver-policy: { 'geosite:cn,private': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query'], 'rule-set:DouYin,China,Direct,ChinaMax_Domain': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query'] }")
+[void]$ccfg.AppendLine('  nameserver-policy:')
+[void]$ccfg.AppendLine("    'geosite:cn,private': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']")
+[void]$ccfg.AppendLine("    'rule-set:DouYin,China,Direct,ChinaMax_Domain': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']")
 [void]$ccfg.AppendLine("  fake-ip-filter: [$clashFakeIpFilter]")
+[void]$ccfg.AppendLine('')
+[void]$ccfg.AppendLine("proxy-providers:")
+[void]$ccfg.AppendLine("  机场订阅: { type: http, url: '机场订阅链接', path: ./Proxies/Airport.yaml, interval: 3600, health-check: { enable: true, url: 'http://www.gstatic.com/generate_204', interval: 300 } }")
+[void]$ccfg.AppendLine('')
 [void]$ccfg.AppendLine("proxy-groups:")
 [void]$ccfg.AppendLine("  - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }")
 [void]$ccfg.AppendLine("  - { name: 自动选择, type: url-test, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }")
@@ -554,8 +560,7 @@ $ccfg = New-Object System.Text.StringBuilder
 [void]$ccfg.AppendLine("  - { name: 全球直连, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png }")
 [void]$ccfg.AppendLine("  - { name: 全球拦截, type: select, proxies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }")
 [void]$ccfg.AppendLine("  - { name: 漏网之鱼, type: select, proxies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png }")
-[void]$ccfg.AppendLine("proxy-providers:")
-[void]$ccfg.AppendLine("  机场订阅: { type: http, url: '机场订阅链接', path: ./Proxies/Airport.yaml, interval: 3600, health-check: { enable: true, url: 'http://www.gstatic.com/generate_204', interval: 300 } }")
+[void]$ccfg.AppendLine('')
 [void]$ccfg.AppendLine("rule-providers:")
 foreach ($g in ($ordered | Sort-Object Name)) {
     if ($g.External) {
@@ -566,6 +571,7 @@ foreach ($g in ($ordered | Sort-Object Name)) {
         [void]$ccfg.AppendLine("  $($g.Name): { type: http, behavior: $($st.Behavior), interval: 86400, url: '$cRawUrl', path: ./Rules/$($g.Name).yaml }")
     }
 }
+[void]$ccfg.AppendLine('')
 [void]$ccfg.AppendLine("rules:")
 foreach ($g in $ordered) {
     $cPol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT-DROP' } else { $g.Policy }
@@ -617,6 +623,7 @@ $cfg = New-Object System.Text.StringBuilder
 [void]$cfg.AppendLine('auto-suspend = false')
 [void]$cfg.AppendLine('proxy-restricted-to-lan = false')
 [void]$cfg.AppendLine('udp-policy-not-supported-behaviour = REJECT')
+[void]$cfg.AppendLine('')
 [void]$cfg.AppendLine('[Host]')
 [void]$cfg.AppendLine('doh.pub = server:119.29.29.29')
 [void]$cfg.AppendLine('dns.alidns.com = server:223.5.5.5')
@@ -628,6 +635,7 @@ $cfg = New-Object System.Text.StringBuilder
 [void]$cfg.AppendLine("DOMAIN-SET:$RepoRaw/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain.list = server:https://doh.pub/dns-query")
 [void]$cfg.AppendLine('*.cn = server:https://doh.pub/dns-query')
 [void]$cfg.AppendLine('*.xn--fiqs8s = server:https://doh.pub/dns-query')
+[void]$cfg.AppendLine('')
 [void]$cfg.AppendLine('[Proxy Group]')
 [void]$cfg.AppendLine('节点选择 = select, 自动选择, 机场订阅, DIRECT, include-other-group=机场订阅, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png')
 [void]$cfg.AppendLine('自动选择 = url-test, include-other-group=机场订阅, url=http://www.gstatic.com/generate_204, interval=300, tolerance=50, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png')
@@ -649,6 +657,7 @@ $cfg = New-Object System.Text.StringBuilder
 [void]$cfg.AppendLine('全球拦截 = select, REJECT, DIRECT, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png')
 [void]$cfg.AppendLine('漏网之鱼 = select, 节点选择, 全球直连, 自动选择, icon-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png')
 [void]$cfg.AppendLine('机场订阅 = smart, policy-path=机场订阅链接, update-interval=3600, no-alert=0, hidden=1')
+[void]$cfg.AppendLine('')
 [void]$cfg.AppendLine('[Rule]')
 foreach ($g in $ordered) {
     $url = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
@@ -677,6 +686,7 @@ $ecfg = New-Object System.Text.StringBuilder
 [void]$ecfg.AppendLine('include_cellular_services: false')
 [void]$ecfg.AppendLine('include_local_networks: false')
 [void]$ecfg.AppendLine("real_ip_domains: [$egernRealIp]")
+[void]$ecfg.AppendLine('')
 [void]$ecfg.AppendLine('dns:')
 [void]$ecfg.AppendLine('  bootstrap: [223.5.5.5, 119.29.29.29]')
 [void]$ecfg.AppendLine("  upstreams: { 国内DNS: ['quic://223.5.5.5:853', 'https://223.5.5.5/dns-query', 'https://doh.pub/dns-query'], 国外DNS: ['https://dns.google/dns-query', 'https://cloudflare-dns.com/dns-query'] }")
@@ -687,6 +697,7 @@ $ecfg = New-Object System.Text.StringBuilder
 [void]$ecfg.AppendLine("    - proxy_rule_set: { match: $RepoRaw/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain.list, value: 国内DNS, update_interval: 86400 }")
 [void]$ecfg.AppendLine("    - domain_wildcard: { match: '*', value: 国外DNS }")
 [void]$ecfg.AppendLine('  hosts: { localhost: 127.0.0.1 }')
+[void]$ecfg.AppendLine('')
 [void]$ecfg.AppendLine('policy_groups:')
 [void]$ecfg.AppendLine('- { select: { name: 节点选择, policies: [自动选择, 机场订阅, DIRECT], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png } }')
 [void]$ecfg.AppendLine('- { auto_test: { name: 自动选择, policies: [机场订阅], flatten: true, url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png } }')
@@ -708,6 +719,7 @@ $ecfg = New-Object System.Text.StringBuilder
 [void]$ecfg.AppendLine('- { select: { name: 全球拦截, policies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png } }')
 [void]$ecfg.AppendLine('- { select: { name: 漏网之鱼, policies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png } }')
 [void]$ecfg.AppendLine("- { external: { name: 机场订阅, type: select, urls: ['机场订阅链接'], update_interval: 3600, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png, hidden: true } }")
+[void]$ecfg.AppendLine('')
 [void]$ecfg.AppendLine('rules:')
 [void]$ecfg.AppendLine('- { ip_cidr: { match: 223.5.5.5/32, policy: DIRECT } }')
 [void]$ecfg.AppendLine('- { ip_cidr: { match: 119.29.29.29/32, policy: DIRECT } }')
@@ -743,6 +755,7 @@ $lcfg = New-Object System.Text.StringBuilder
 [void]$lcfg.AppendLine('test-timeout = 2')
 [void]$lcfg.AppendLine('interface-mode = auto')
 [void]$lcfg.AppendLine('switch-node-after-failure-times = 3')
+[void]$lcfg.AppendLine('')
 [void]$lcfg.AppendLine('[Host]')
 [void]$lcfg.AppendLine('*.taobao.com = server:223.5.5.5')
 [void]$lcfg.AppendLine('*.tmall.com = server:223.5.5.5')
@@ -764,6 +777,10 @@ $lcfg = New-Object System.Text.StringBuilder
 [void]$lcfg.AppendLine('mtalk.google.com = 108.177.125.188')
 [void]$lcfg.AppendLine('dl.google.com = server:119.29.29.29')
 [void]$lcfg.AppendLine('dl.l.google.com = server:119.29.29.29')
+[void]$lcfg.AppendLine('')
+[void]$lcfg.AppendLine('[Remote Proxy]')
+[void]$lcfg.AppendLine('机场订阅 = 机场订阅链接,udp=true,block-quic=true,fast-open=true,vmess-aead=false,skip-cert-verify=default,enabled=true,flexible-sni=true')
+[void]$lcfg.AppendLine('')
 [void]$lcfg.AppendLine('[Proxy Group]')
 [void]$lcfg.AppendLine('节点选择 = select,自动选择,机场订阅,DIRECT,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png')
 [void]$lcfg.AppendLine('自动选择 = url-test,机场订阅,url=http://www.gstatic.com/generate_204,interval=300,tolerance=50,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png')
@@ -784,8 +801,7 @@ $lcfg = New-Object System.Text.StringBuilder
 [void]$lcfg.AppendLine('全球直连 = select,DIRECT,REJECT,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png')
 [void]$lcfg.AppendLine('全球拦截 = select,REJECT,DIRECT,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png')
 [void]$lcfg.AppendLine('漏网之鱼 = select,节点选择,全球直连,自动选择,img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png')
-[void]$lcfg.AppendLine('[Remote Proxy]')
-[void]$lcfg.AppendLine('机场订阅 = 机场订阅链接,udp=true,block-quic=true,fast-open=true,vmess-aead=false,skip-cert-verify=default,enabled=true,flexible-sni=true')
+[void]$lcfg.AppendLine('')
 [void]$lcfg.AppendLine('[Remote Rule]')
 foreach ($g in $ordered) {
     $url  = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
@@ -793,6 +809,7 @@ foreach ($g in $ordered) {
     $extra = if ($g.Name -eq 'ASN.China') { ',no-resolve' } else { '' }
     [void]$lcfg.AppendLine("$url, policy=$lPol, tag=$($g.Name), enabled=true$extra")
 }
+[void]$lcfg.AppendLine('')
 [void]$lcfg.AppendLine('[Rule]')
 [void]$lcfg.AppendLine('GEOIP,CN,DIRECT')
 [void]$lcfg.AppendLine('FINAL,漏网之鱼')
