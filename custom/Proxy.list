@@ -5,3 +5,4 @@
 # DOMAIN,sub.example.com
 # DOMAIN-KEYWORD,keyword
 # IP-CIDR,1.2.3.4/32,no-resolve
+DOMAIN-SUFFIX,nodeseek.org
