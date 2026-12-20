@@ -5,6 +5,7 @@ backup/
 rule.txt
 clash.yaml
 shellcrash.yaml
+stash.yaml
 surge.conf
 egern.yaml
 loon.yaml

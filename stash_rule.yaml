@@ -10,10 +10,12 @@ hosts:
 dns:
   default-nameserver: [223.5.5.5, 119.29.29.29, system]
   nameserver: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query']
+  proxy-server-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   # 机场专属 DNS 示例 (按需取消注释并替换)
+  # proxy-server-nameserver-policy:
+  #   '+.airport.com': ['https://doh.airport.com/dns-query']
   nameserver-policy:
     # 'doh.airport.com': 223.5.5.5
-    # '+.airport.com': 'https://doh.airport.com/dns-query'
     '*.apple.com': system
     '*.icloud.com': system
     'geosite:cn': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
