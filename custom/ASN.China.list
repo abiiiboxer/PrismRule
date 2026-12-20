@@ -1,4 +1,5 @@
 # ASN.China 自定义规则 (策略组: DIRECT)
-# 在下方直接添加规则，提交后将自动同步至 Rule/Surge/ASN.China 和 Rule/Clash/ASN.China
+# 在下方直接添加规则，提交后将自动同步至 Rule/ 并清空本文件 (规则永久保留在 Rule/ 与 custom/.state/)
 # 示例 (每行一条, 取消注释或按格式在下方添加):
 # IP-ASN,4134
+# -IP-ASN,4134                 (前面加减号 = 删除规则, 支持删上游自带规则)

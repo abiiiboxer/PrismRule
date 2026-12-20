@@ -17,6 +17,7 @@ $cache   = Join-Path $root 'source'
 $outDir      = Join-Path $root 'Rule/Surge'
 $clashOutDir = Join-Path $root 'Rule/Clash'
 $customDir   = Join-Path $root 'custom'
+$stateDir    = Join-Path $customDir '.state'
 $utf8        = New-Object System.Text.UTF8Encoding($false)
 New-Item -ItemType Directory -Force $cache, $outDir, $clashOutDir | Out-Null
 
@@ -112,26 +113,30 @@ if (-not $NoDownload) {
 }
 
 # ---------------------------------------------------------------- 3. load rules
+function Parse-RuleLine([string]$t, [string]$entryType) {
+    $body = ($t -replace '\s*//.*$', '').Trim()
+    if (-not $body) { return $null }
+    if ($entryType -eq 'DOMAIN-SET') {
+        if ($body.StartsWith('.')) { $type = 'DOMAIN-SUFFIX'; $val = $body.Substring(1) } else { $type = 'DOMAIN'; $val = $body }
+        $text = "$type,$val"
+    } else {
+        $p = $body.Split(',')
+        $type = $p[0].Trim().ToUpper()
+        $val  = if ($p.Count -gt 1) { $p[1].Trim() } else { '' }
+        $text = $t
+        if ($type -in 'AND', 'OR', 'NOT') { $val = $body }
+    }
+    if ($type -in 'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD') { $val = $val.ToLower() }
+    return [pscustomobject]@{ Type = $type; Val = $val; Text = $text; Key = "$type,$val" }
+}
 function Get-Rules($e) {
     $raw = [IO.File]::ReadAllLines($e.Cache, $utf8)
     $list = New-Object System.Collections.Generic.List[object]
     foreach ($r in $raw) {
         $t = $r.Trim()
         if (-not $t -or $t.StartsWith('#') -or $t.StartsWith('//')) { continue }
-        $body = ($t -replace '\s*//.*$', '').Trim()
-        if (-not $body) { continue }
-        if ($e.Type -eq 'DOMAIN-SET') {
-            if ($body.StartsWith('.')) { $type = 'DOMAIN-SUFFIX'; $val = $body.Substring(1) } else { $type = 'DOMAIN'; $val = $body }
-            $text = "$type,$val"
-        } else {
-            $p = $body.Split(',')
-            $type = $p[0].Trim().ToUpper()
-            $val  = if ($p.Count -gt 1) { $p[1].Trim() } else { '' }
-            $text = $t
-            if ($type -in 'AND', 'OR', 'NOT') { $val = $body }
-        }
-        if ($type -in 'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD') { $val = $val.ToLower() }
-        $list.Add([pscustomobject]@{ Type = $type; Val = $val; Text = $text; Key = "$type,$val" })
+        $parsed = Parse-RuleLine $t $e.Type
+        if ($parsed) { $list.Add($parsed) }
     }
     return , $list
 }
@@ -176,17 +181,30 @@ foreach ($e in $entries) {
     [void]$groups[$gName].Members.Add($e)
 }
 
-# 扫描 custom/*.list: 如果出现尚未在 sources.txt 中定义的新文件名且含有效规则, 自动作为独立规则集生成目录
+# 扫描 custom/*.list 与 custom/.state/*.add.list: 发现尚未在 sources.txt 中定义的新纯手工独立规则集
 if (Test-Path $customDir) {
-    foreach ($cf in (Get-ChildItem $customDir -Filter *.list)) {
-        $cName = $cf.BaseName
+    $candNames = New-Object 'System.Collections.Generic.HashSet[string]'
+    foreach ($cf in (Get-ChildItem $customDir -Filter *.list -ErrorAction SilentlyContinue)) { [void]$candNames.Add($cf.BaseName) }
+    if (Test-Path $stateDir) {
+        foreach ($sf in (Get-ChildItem $stateDir -Filter *.add.list -ErrorAction SilentlyContinue)) {
+            [void]$candNames.Add(($sf.Name -replace '\.add\.list$', ''))
+        }
+    }
+    foreach ($cName in ($candNames | Sort-Object)) {
         if ($groups.ContainsKey($cName)) { continue }
-        $rawLines = [IO.File]::ReadAllLines($cf.FullName, $utf8)
-        $hasRule = @($rawLines | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith('#') -and -not $_.Trim().StartsWith('//') }).Count -gt 0
-        if (-not $hasRule) { continue }
+        $cfPath = Join-Path $customDir "$cName.list"
+        $sfPath = Join-Path $stateDir "$cName.add.list"
+        $hasInbox = (Test-Path $cfPath) -and (@([IO.File]::ReadAllLines($cfPath, $utf8) | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith('#') -and -not $_.Trim().StartsWith('//') }).Count -gt 0)
+        $hasState = (Test-Path $sfPath) -and (@([IO.File]::ReadAllLines($sfPath, $utf8) | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith('#') -and -not $_.Trim().StartsWith('//') }).Count -gt 0)
+        if (-not $hasInbox -and -not $hasState) { continue }
         $cPolicy = $cName
-        foreach ($rl in $rawLines) {
-            if ($rl -match '^#\s*POLICY:\s*(.+)$') { $cPolicy = $Matches[1].Trim(); break }
+        foreach ($pCheck in @($cfPath, $sfPath)) {
+            if (Test-Path $pCheck) {
+                foreach ($rl in [IO.File]::ReadAllLines($pCheck, $utf8)) {
+                    if ($rl -match '^#\s*POLICY:\s*(.+)$') { $cPolicy = $Matches[1].Trim(); break }
+                }
+            }
+            if ($cPolicy -ne $cName) { break }
         }
         $groups[$cName] = [pscustomobject]@{
             Name     = $cName
@@ -240,10 +258,77 @@ foreach ($g in $ordered) {
     $allowRef = ($noSupplement -notcontains $g.Name) -and (-not $g.External)
 
     $customFile = Join-Path $customDir "$($g.Name).list"
-    $hasCustom  = Test-Path $customFile
+    $addFile    = Join-Path $stateDir "$($g.Name).add.list"
+    $delFile    = Join-Path $stateDir "$($g.Name).del.list"
 
-    # 未合并、不从参考库补充且无自定义规则的独立规则集: 原样保留, 不删任何规则
-    if ($g.Members.Count -eq 1 -and -not $allowRef -and -not $hasCustom) {
+    # 加载持久化自定义状态 (custom/.state/<Name>.add.list / .del.list)
+    $addMap = New-Object 'System.Collections.Generic.Dictionary[string,string]'
+    $delMap = New-Object 'System.Collections.Generic.Dictionary[string,string]'
+    if (Test-Path $addFile) {
+        foreach ($rl in [IO.File]::ReadAllLines($addFile, $utf8)) {
+            $t = $rl.Trim(); if (-not $t -or $t.StartsWith('#') -or $t.StartsWith('//')) { continue }
+            $pr = Parse-RuleLine $t $g.Type
+            if ($pr -and -not $addMap.ContainsKey($pr.Key)) { $addMap[$pr.Key] = $t }
+        }
+    }
+    if (Test-Path $delFile) {
+        foreach ($rl in [IO.File]::ReadAllLines($delFile, $utf8)) {
+            $t = $rl.Trim(); if (-not $t -or $t.StartsWith('#') -or $t.StartsWith('//')) { continue }
+            $pr = Parse-RuleLine $t $g.Type
+            if ($pr -and -not $delMap.ContainsKey($pr.Key)) { $delMap[$pr.Key] = $t }
+        }
+    }
+
+    # 处理 custom/<Name>.list 收件箱指令 (+或直接写=新增, -开头=删除), 持久化后自动清空 custom/<Name>.list 恢复模板
+    if (Test-Path $customFile) {
+        $rawCustom = [IO.File]::ReadAllLines($customFile, $utf8)
+        $headerLines = New-Object System.Collections.Generic.List[string]
+        $cmdLines    = New-Object System.Collections.Generic.List[string]
+        foreach ($rl in $rawCustom) {
+            $t = $rl.Trim()
+            if (-not $t -or $t.StartsWith('#') -or $t.StartsWith('//')) {
+                if ($cmdLines.Count -eq 0) { $headerLines.Add($rl) }
+            } else {
+                $cmdLines.Add($t)
+            }
+        }
+        if ($cmdLines.Count -gt 0) {
+            foreach ($cmd in $cmdLines) {
+                if ($cmd.StartsWith('-')) {
+                    $inner = $cmd.Substring(1).Trim()
+                    $pr = Parse-RuleLine $inner $g.Type
+                    if ($pr) {
+                        [void]$addMap.Remove($pr.Key)
+                        $delMap[$pr.Key] = $inner
+                    }
+                } else {
+                    $inner = if ($cmd.StartsWith('+')) { $cmd.Substring(1).Trim() } else { $cmd }
+                    $pr = Parse-RuleLine $inner $g.Type
+                    if ($pr) {
+                        [void]$delMap.Remove($pr.Key)
+                        $addMap[$pr.Key] = $inner
+                    }
+                }
+            }
+            New-Item -ItemType Directory -Force $stateDir | Out-Null
+            if ($addMap.Count -gt 0) {
+                $aOut = @("# POLICY: $($g.Policy)") + @($addMap.Values | Sort-Object)
+                [IO.File]::WriteAllText($addFile, ($aOut -join "`n") + "`n", $utf8)
+            } elseif (Test-Path $addFile) { Remove-Item $addFile -Force }
+            if ($delMap.Count -gt 0) {
+                $dOut = @($delMap.Values | Sort-Object)
+                [IO.File]::WriteAllText($delFile, ($dOut -join "`n") + "`n", $utf8)
+            } elseif (Test-Path $delFile) { Remove-Item $delFile -Force }
+            # 自动清空 custom/<Name>.list 中的指令行, 仅保留头部注释模板
+            $cleanHeader = ($headerLines -join "`n").TrimEnd()
+            [IO.File]::WriteAllText($customFile, $cleanHeader + "`n", $utf8)
+        }
+    }
+
+    $hasCustomState = ($addMap.Count -gt 0) -or ($delMap.Count -gt 0)
+
+    # 未合并、不从参考库补充且无自定义增删状态的独立规则集: 原样保留, 不删任何规则
+    if ($g.Members.Count -eq 1 -and -not $allowRef -and -not $hasCustomState) {
         $e = $g.Members[0]
         $g.InCount = $e.Rules.Count
         $g.Out = $e.Rules
@@ -269,10 +354,11 @@ foreach ($g in $ordered) {
     $local   = New-Object 'System.Collections.Generic.HashSet[string]'
     $out     = New-Object System.Collections.Generic.List[object]
     $removed = New-Object System.Collections.Generic.List[string]
-    # 先加载原始来源规则
+    # 先加载原始来源规则 (跳过被 custom 删除的规则)
     foreach ($e in $g.Members) {
         foreach ($r in $e.Rules) {
             $g.InCount++
+            if ($delMap.ContainsKey($r.Key)) { continue }
             if (-not $local.Add($r.Key)) { $g.DupCount++; continue }
             $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
             if (-not $hitSub -and $r.Type -eq 'DOMAIN-KEYWORD' -and $subNames.Count) {
@@ -282,7 +368,7 @@ foreach ($g in $ordered) {
             $out.Add($r)
         }
     }
-    # 再补充参考库 (MCP + SynlenceRule) 中的新增规则
+    # 再补充参考库 (MCP + SynlenceRule) 中的新增规则 (跳过被 custom 删除的规则)
     if ($allowRef -and $refMaps.Count) {
         foreach ($e in $g.Members) {
             $sk = $e.Name.ToLower()
@@ -292,6 +378,7 @@ foreach ($g in $ordered) {
                 foreach ($r in (Get-Rules $fake)) {
                     # 过滤参考库中损坏的裸 2 字母国家顶级域名 (如 MultiClientProxyCore/Google.list 中的 DOMAIN-SUFFIX,hk / co / sg)
                     if ($r.Type -eq 'DOMAIN-SUFFIX' -and $r.Val -match '^[a-z]{2}$') { continue }
+                    if ($delMap.ContainsKey($r.Key)) { continue }
                     if (-not $local.Add($r.Key)) { continue }
                     $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
                     if (-not $hitSub -and $r.Type -eq 'DOMAIN-KEYWORD' -and $subNames.Count) {
@@ -304,11 +391,11 @@ foreach ($g in $ordered) {
             }
         }
     }
-    # 最后合并 custom/<Name>.list 中的手动自定义规则 (优先级最高, 永不被剔除)
-    if ($hasCustom) {
-        $fakeCustom = [pscustomobject]@{ Cache = $customFile; Type = $g.Type }
-        foreach ($r in (Get-Rules $fakeCustom)) {
-            if (-not $local.Add($r.Key)) { continue }
+    # 最后合并持久化自定义新增规则 (优先级最高, 永不被剔除)
+    if ($addMap.Count -gt 0) {
+        foreach ($rawAdd in $addMap.Values) {
+            $r = Parse-RuleLine $rawAdd $g.Type
+            if (-not $r -or -not $local.Add($r.Key)) { continue }
             $g.CustomCount++
             $out.Add($r)
         }
