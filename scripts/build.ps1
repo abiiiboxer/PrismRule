@@ -289,8 +289,6 @@ foreach ($g in $ordered) {
     }
 
     # 处理 custom/<Name>.list 收件箱指令 (+或直接写=新增, -开头=删除), 持久化后自动清空有效指令并保留无效行告警
-    $removedFromAdd = New-Object 'System.Collections.Generic.HashSet[string]'
-    $inboxTouched   = $false
     if (Test-Path $customFile) {
         $rawCustom    = [IO.File]::ReadAllLines($customFile, $utf8)
         $headerLines  = New-Object System.Collections.Generic.List[string]
@@ -305,7 +303,6 @@ foreach ($g in $ordered) {
             }
         }
         if ($cmdLines.Count -gt 0) {
-            $inboxTouched = $true
             foreach ($cmd in $cmdLines) {
                 # 自动修正中文逗号/中文减号
                 $norm = $cmd.Replace([char]0xFF0C, ',').Replace([char]0xFF0D, '-')
@@ -313,7 +310,7 @@ foreach ($g in $ordered) {
                     $inner = $norm.Substring(1).Trim()
                     $pr = Parse-RuleLine $inner $g.Type
                     if (Test-ValidCustomRule $pr $g.Type) {
-                        if ($addMap.Remove($pr.Key)) { [void]$removedFromAdd.Add($pr.Key) }
+                        [void]$addMap.Remove($pr.Key)
                         $delMap[$pr.Key] = $inner
                     } else {
                         $invalidLines.Add("# [格式无效未生效] $cmd")
@@ -373,15 +370,13 @@ foreach ($g in $ordered) {
         }
     }
 
-    $local        = New-Object 'System.Collections.Generic.HashSet[string]'
-    $upstreamKeys = New-Object 'System.Collections.Generic.HashSet[string]'
-    $out          = New-Object System.Collections.Generic.List[object]
-    $removed      = New-Object System.Collections.Generic.List[string]
+    $local   = New-Object 'System.Collections.Generic.HashSet[string]'
+    $out     = New-Object System.Collections.Generic.List[object]
+    $removed = New-Object System.Collections.Generic.List[string]
     # 先加载原始来源规则 (跳过被 custom 删除的规则)
     foreach ($e in $g.Members) {
         foreach ($r in $e.Rules) {
             $g.InCount++
-            [void]$upstreamKeys.Add($r.Key)
             if ($delMap.ContainsKey($r.Key)) { continue }
             if (-not $local.Add($r.Key)) { $g.DupCount++; continue }
             $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
@@ -402,7 +397,6 @@ foreach ($g in $ordered) {
                 foreach ($r in (Get-Rules $fake)) {
                     # 过滤参考库中损坏的裸 2 字母国家顶级域名 (如 MultiClientProxyCore/Google.list 中的 DOMAIN-SUFFIX,hk / co / sg)
                     if ($r.Type -eq 'DOMAIN-SUFFIX' -and $r.Val -match '^[a-z]{2}$') { continue }
-                    [void]$upstreamKeys.Add($r.Key)
                     if ($delMap.ContainsKey($r.Key)) { continue }
                     if (-not $local.Add($r.Key)) { continue }
                     $hitSub = $subKeys.Contains($r.Key) -or (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $subDoms.Contains($r.Val))
@@ -414,19 +408,6 @@ foreach ($g in $ordered) {
                     $out.Add($r)
                 }
             }
-        }
-    }
-    # 若删除的是纯自定义规则 (上游/参考库原本就不存在), 则无需残留进 .del.list
-    if ($removedFromAdd.Count -gt 0 -and $delMap.Count -gt 0) {
-        $pruned = $false
-        foreach ($rk in @($removedFromAdd)) {
-            if (-not $upstreamKeys.Contains($rk) -and $delMap.Remove($rk)) { $pruned = $true }
-        }
-        if ($pruned) {
-            if ($delMap.Count -gt 0) {
-                $dOut = @($delMap.Values | Sort-Object)
-                [IO.File]::WriteAllText($delFile, ($dOut -join "`n") + "`n", $utf8)
-            } elseif (Test-Path $delFile) { Remove-Item $delFile -Force }
         }
     }
     # 最后合并持久化自定义新增规则 (优先级最高, 永不被剔除)
