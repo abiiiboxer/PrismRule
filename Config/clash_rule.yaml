@@ -28,9 +28,9 @@ dns:
   proxy-server-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   direct-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   direct-nameserver-follow-policy: true
-  # 机场专属 DNS 示例 (按需取消注释并替换)
+  # 机场专属 DNS 示例 (按需取消注释并替换，支持多个备用 DoH)
   # proxy-server-nameserver-policy:
-  #   '+.airport.com': ['https://doh.airport.com/dns-query']
+  #   '+.airport.com': ['https://doh1.airport.com/dns-query', 'https://doh2.airport.com/dns-query']
   nameserver-policy:
     # 'doh.airport.com': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
     'geosite:cn,private': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
