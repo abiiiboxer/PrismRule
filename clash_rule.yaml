@@ -44,23 +44,34 @@ dns:
     'rule-set:DouYin,China,Direct,ChinaMax_Domain': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   fake-ip-filter: ['+.lan', '+.local', '+.localhost', '+.localdomain', '+.home.arpa', '+.direct', '+.test', '+.invalid', '+.example', '+.msftconnecttest.com', '+.msftncsi.com', 'detectportal.firefox.com', 'network-test.debian.org', '+.pool.ntp.org', '+.ntp.org.cn', '+.time.edu.cn', 'time.nist.gov', 'time1.cloud.tencent.com', 'time.*.com', 'time.*.gov', 'time.*.edu.cn', 'time.*.apple.com', 'time1.*.com', 'time2.*.com', 'ntp.*.com', 'ntp1.*.com', 'ntp2.*.com', 'stun.*', '+.stun.*.*', '+.stun.*.*.*', '+.stun.*.*.*.*', '+.stun.*.*.*.*.*', 'global.turn.twilio.com', 'global.stun.twilio.com', 'teredo.*.*', 'teredo.*.*.*', 'localhost.*.qq.com', 'localhost.*.weixin.qq.com', '+.push.apple.com', 'swscan.apple.com', 'swquery.apple.com', 'swdownload.apple.com', 'swcdn.apple.com', 'swdist.apple.com', 'mesu.apple.com', '+.nintendo.net', '+.xboxlive.com', '+.battlenet.com.cn', '+.logon.battle.net', '+.blzstatic.cn', 'xbox.*.microsoft.com', 'xbox.*.*.microsoft.com', '+.music.163.com', '+.126.net', '+.kuwo.cn', '+.y.qq.com', '+.music.tc.qq.com', '+.stream.qqmusic.qq.com', '+.music.migu.cn', 'musicapi.taihe.com', 'music.taihe.com', 'songsearch.kugou.com', 'trackercdn.kugou.com', 'api-jooxtt.sanook.com', 'api.joox.com', 'joox.com', '+.mcdn.bilivideo.cn', 'a.w.bilicdn1.com', 'api.bilibili.com', 'www.bilibili.com', 'www.douyu.com', 'activityapi.huya.com', 'activityapi.huya.com.w.cdngslb.com', '+.cmpassport.com', '+.wosms.cn', '+.jegotrip.com.cn', '+.icitymobile.mobi', '+.10099.com.cn', '+.microdone.cn', 'id6.me', 'open.e.189.cn', 'opencloud.wostore.cn', 'id.mail.wo.cn', 'mdn.open.wo.cn', 'hmrz.wo.cn', 'nishub1.10010.com', 'enrichgw.10010.com', '+.pingan.com.cn', '+.cmbchina.com']
 
+proxy-providers:
+  机场订阅:
+    type: http
+    url: '机场订阅链接'
+    path: ./Proxies/Airport.yaml
+    interval: 3600
+    health-check:
+      enable: true
+      url: 'http://www.gstatic.com/generate_204'
+      interval: 300
+
 proxy-groups:
-  - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }
-  - { name: 自动选择, type: url-test, include-all: true, url: 'http://www.gstatic.com/generate_204', interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }
-  - { name: 人工智能, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png }
-  - { name: 电报信息, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png }
-  - { name: 无损音乐, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png }
-  - { name: 油管视频, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png }
-  - { name: 环球影视, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png }
-  - { name: 国外抖音, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png }
-  - { name: 谷歌服务, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png }
-  - { name: 苹果服务, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png }
-  - { name: 微软服务, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png }
-  - { name: 金融交易, type: select, proxies: [节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png }
-  - { name: 测速软件, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png }
-  - { name: 数字游戏, type: select, proxies: [全球直连, 节点选择, 自动选择], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png }
-  - { name: Usenet, type: select, proxies: [节点选择, 全球直连], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }
-  - { name: PT下载, type: select, proxies: [节点选择, 全球直连], include-all: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }
+  - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }
+  - { name: 自动选择, type: url-test, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }
+  - { name: 人工智能, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png }
+  - { name: 电报信息, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png }
+  - { name: 无损音乐, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png }
+  - { name: 油管视频, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png }
+  - { name: 环球影视, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png }
+  - { name: 国外抖音, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png }
+  - { name: 谷歌服务, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png }
+  - { name: 苹果服务, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png }
+  - { name: 微软服务, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png }
+  - { name: 金融交易, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png }
+  - { name: 测速软件, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png }
+  - { name: 数字游戏, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png }
+  - { name: Usenet, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }
+  - { name: PT下载, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }
   - { name: 全球直连, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png }
   - { name: 全球拦截, type: select, proxies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }
   - { name: 漏网之鱼, type: select, proxies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png }

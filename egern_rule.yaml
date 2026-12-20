@@ -40,22 +40,23 @@ dns:
     localhost: 127.0.0.1
 
 policy_groups:
-- { select: { name: 节点选择, policies: [自动选择, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png } }
-- { auto_test: { name: 自动选择, policies: [], url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png } }
-- { select: { name: 人工智能, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png } }
-- { select: { name: 电报信息, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png } }
-- { select: { name: 无损音乐, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png } }
-- { select: { name: 油管视频, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png } }
-- { select: { name: 环球影视, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png } }
-- { select: { name: 国外抖音, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png } }
-- { select: { name: 谷歌服务, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png } }
-- { select: { name: 苹果服务, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png } }
-- { select: { name: 微软服务, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png } }
-- { select: { name: 金融交易, policies: [节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png } }
-- { select: { name: 测速软件, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png } }
-- { select: { name: 数字游戏, policies: [全球直连, 节点选择, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png } }
-- { select: { name: Usenet, policies: [节点选择, 全球直连], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }
-- { select: { name: PT下载, policies: [节点选择, 全球直连], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }
+- { external: { name: 机场订阅, urls: ['机场订阅链接'], hidden: true } }
+- { select: { name: 节点选择, policies: [自动选择, 机场订阅, DIRECT], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png } }
+- { auto_test: { name: 自动选择, policies: [机场订阅], flatten: true, url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png } }
+- { select: { name: 人工智能, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png } }
+- { select: { name: 电报信息, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png } }
+- { select: { name: 无损音乐, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png } }
+- { select: { name: 油管视频, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png } }
+- { select: { name: 环球影视, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png } }
+- { select: { name: 国外抖音, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png } }
+- { select: { name: 谷歌服务, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png } }
+- { select: { name: 苹果服务, policies: [全球直连, 节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png } }
+- { select: { name: 微软服务, policies: [全球直连, 节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png } }
+- { select: { name: 金融交易, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png } }
+- { select: { name: 测速软件, policies: [全球直连, 节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png } }
+- { select: { name: 数字游戏, policies: [全球直连, 节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png } }
+- { select: { name: Usenet, policies: [节点选择, 全球直连, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }
+- { select: { name: PT下载, policies: [节点选择, 全球直连, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }
 - { select: { name: 全球直连, policies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png } }
 - { select: { name: 全球拦截, policies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png } }
 - { select: { name: 漏网之鱼, policies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png } }
