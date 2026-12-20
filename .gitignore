@@ -1,4 +1,5 @@
 # Local caches, reference clones, backups, and temporary scratch files
+Local/
 source/
 ref/
 backup/
