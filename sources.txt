@@ -148,6 +148,7 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/S
 RULE-SET,https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/XiaoMi/XiaoMi.list,全球直连,"update-interval=86400"
 RULE-SET,https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/ByteDance/ByteDance.list,全球直连,extended-matching,"update-interval=86400"
 RULE-SET,https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/Usenet/Usenet.list,Usenet,"update-interval=86400"
+# 软路由/旁路由指定局域网设备直连示例 (本机使用保持注释，旁路由按需取消注释并修改 IP)
 # SRC-IP,192.168.1.131/32,DIRECT
 # SRC-IP,192.168.1.132/32,DIRECT
 # SRC-IP,192.168.1.189/32,DIRECT
