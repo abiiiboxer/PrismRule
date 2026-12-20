@@ -26,7 +26,7 @@ proxy-providers:
 
 proxy-groups:
   - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }
-  - { name: 自动选择, type: url-test, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }
+  - { name: 自动选择, type: smart, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, lazy: false, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }
   - { name: PT下载, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }
   - { name: Usenet, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Qure.png }
   - { name: 人工智能, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png }

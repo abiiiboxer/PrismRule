@@ -4,7 +4,7 @@
 
 - 原 154 个零散规则集按策略组合并精简为 **23** 个（全部 23 个均由本库托管并跟随上游自动更新）。
 - 三大厂规则（Apple / Microsoft / Google）已自动剔除已拆分的子服务规则（AppleMusic、AppleTV、YouTube、Gemini、Copilot、GitHub、Xbox）。
-- 完整配置模板（位于 [Config/](./Config)）：Surge 见 [surge_rule.conf](./Config/surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./Config/clash_rule.yaml)，Stash 见 [stash_rule.yaml](./Config/stash_rule.yaml)，Egern 见 [egern_rule.yaml](./Config/egern_rule.yaml)，Loon 见 [loon_rule.conf](./Config/loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。
+- 完整配置模板（位于 [Config/](./Config)）：Surge 见 [surge_rule.conf](./Config/surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./Config/clash_rule.yaml)，Mihomo Smart / FlClash 见 [smartclash_rule.yaml](./Config/smartclash_rule.yaml)，Stash 见 [stash_rule.yaml](./Config/stash_rule.yaml)，Egern 见 [egern_rule.yaml](./Config/egern_rule.yaml)，Loon 见 [loon_rule.conf](./Config/loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。
 
 ## 规则集目录
 

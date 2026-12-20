@@ -718,7 +718,15 @@ foreach ($g in $ordered) {
 }
 [void]$ccfg.AppendLine("  - GEOIP,CN,DIRECT")
 [void]$ccfg.AppendLine("  - MATCH,漏网之鱼")
-[IO.File]::WriteAllText((Join-Path $configDir 'clash_rule.yaml'), $ccfg.ToString().Replace("`r`n", "`n"), $utf8)
+$clashText = $ccfg.ToString().Replace("`r`n", "`n")
+[IO.File]::WriteAllText((Join-Path $configDir 'clash_rule.yaml'), $clashText, $utf8)
+
+# 写入 Config/smartclash_rule.yaml (Mihomo Smart / FlClash 专用模板: 启用 LightGBM + smart 策略组)
+$smartText = $clashText
+$smartText = $smartText.Replace("ipv6: true`ntcp-concurrent: true", "ipv6: true`nlgbm-auto-update: true`nlgbm-update-interval: 72`nlgbm-url: `"https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin`"`ntcp-concurrent: true")
+$smartText = $smartText.Replace('profile: { store-selected: true, store-fake-ip: true }', 'profile: { store-selected: true, store-fake-ip: true, smart-collector-size: 100 }')
+$smartText = $smartText.Replace("type: url-test, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, tolerance: 50,", "type: smart, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, lazy: false, uselightgbm: true, collectdata: false,")
+[IO.File]::WriteAllText((Join-Path $configDir 'smartclash_rule.yaml'), $smartText, $utf8)
 
 # ---------------------------------------------------------------- 6.5 write stash_rule.yaml (完整通用 Stash 官方规范模板)
 $stcfg = New-Object System.Text.StringBuilder
@@ -750,7 +758,7 @@ $stcfg = New-Object System.Text.StringBuilder
 [void]$stcfg.AppendLine('')
 [void]$stcfg.AppendLine('proxy-groups:')
 [void]$stcfg.AppendLine("  - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }")
-[void]$stcfg.AppendLine("  - { name: 自动选择, type: url-test, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }")
+[void]$stcfg.AppendLine("  - { name: 自动选择, type: smart, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, lazy: false, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }")
 [void]$stcfg.AppendLine("  - { name: PT下载, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }")
 [void]$stcfg.AppendLine("  - { name: Usenet, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Qure.png }")
 [void]$stcfg.AppendLine("  - { name: 人工智能, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png }")
@@ -1040,7 +1048,7 @@ $extCount    = @($ordered | Where-Object External).Count
 $countDesc   = if ($extCount -gt 0) { "本库托管 $hostedCount 个 + 外部直链 $extCount 个" } else { "全部 $hostedCount 个均由本库托管并跟随上游自动更新" }
 [void]$rootRm.AppendLine("- 原 $($entries.Count) 个零散规则集按策略组合并精简为 **$($ordered.Count)** 个（$countDesc）。")
 [void]$rootRm.AppendLine("- 三大厂规则（`Apple` / `Microsoft` / `Google`）已自动剔除已拆分的子服务规则（`AppleMusic`、`AppleTV`、`YouTube`、`Gemini`、`Copilot`、`GitHub`、`Xbox`）。")
-[void]$rootRm.AppendLine("- 完整配置模板（位于 [Config/](./Config)）：Surge 见 [surge_rule.conf](./Config/surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./Config/clash_rule.yaml)，Stash 见 [stash_rule.yaml](./Config/stash_rule.yaml)，Egern 见 [egern_rule.yaml](./Config/egern_rule.yaml)，Loon 见 [loon_rule.conf](./Config/loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。`n")
+[void]$rootRm.AppendLine("- 完整配置模板（位于 [Config/](./Config)）：Surge 见 [surge_rule.conf](./Config/surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./Config/clash_rule.yaml)，Mihomo Smart / FlClash 见 [smartclash_rule.yaml](./Config/smartclash_rule.yaml)，Stash 见 [stash_rule.yaml](./Config/stash_rule.yaml)，Egern 见 [egern_rule.yaml](./Config/egern_rule.yaml)，Loon 见 [loon_rule.conf](./Config/loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。`n")
 [void]$rootRm.AppendLine("## 规则集目录`n")
 [void]$rootRm.AppendLine('| 规则集 | 策略组 | Surge | Clash / Mihomo |')
 [void]$rootRm.AppendLine('|---|---|---|---|')

@@ -1,0 +1,119 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+ipv6: true
+lgbm-auto-update: true
+lgbm-update-interval: 72
+lgbm-url: "https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin"
+tcp-concurrent: true
+keep-alive-interval: 30
+keep-alive-idle: 600
+find-process-mode: strict
+geodata-mode: true
+geodata-loader: memconservative
+geosite-matcher: succinct
+profile: { store-selected: true, store-fake-ip: true, smart-collector-size: 100 }
+sniffer: { enable: true, force-dns-mapping: true, parse-pure-ip: true, override-destination: false, sniff: { HTTP: { ports: [80, 8080-8880], override-destination: true }, TLS: { ports: [443, 8443] }, QUIC: { ports: [443, 8443] } }, skip-domain: ['+.push.apple.com', 'Mijia Cloud'] }
+dns:
+  enable: true
+  ipv6: true
+  listen: '0.0.0.0:1053'
+  prefer-h3: false
+  respect-rules: false
+  use-hosts: true
+  use-system-hosts: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  cache-algorithm: arc
+  default-nameserver: [223.5.5.5, 119.29.29.29, 182.254.116.116, 114.114.114.114]
+  nameserver: ['https://cloudflare-dns.com/dns-query#节点选择', 'https://dns.google/dns-query#节点选择']
+  proxy-server-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
+  direct-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
+  direct-nameserver-follow-policy: true
+  # 机场专属 DNS 示例 (按需取消注释并替换，支持多个备用 DoH)
+  # proxy-server-nameserver-policy:
+  #   '+.airport.com': ['https://doh1.airport.com/dns-query', 'https://doh2.airport.com/dns-query']
+  nameserver-policy:
+    # 'doh.airport.com': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
+    'geosite:cn,private': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
+    'rule-set:DouYin,China,Direct,ChinaMax_Domain': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
+  fake-ip-filter: ['+.lan', '+.local', '+.localhost', '+.localdomain', '+.home.arpa', '+.direct', '+.test', '+.invalid', '+.example', '+.msftconnecttest.com', '+.msftncsi.com', 'detectportal.firefox.com', 'network-test.debian.org', '+.pool.ntp.org', '+.ntp.org.cn', '+.time.edu.cn', 'time.nist.gov', 'time1.cloud.tencent.com', 'time.*.com', 'time.*.gov', 'time.*.edu.cn', 'time.*.apple.com', 'time1.*.com', 'time2.*.com', 'ntp.*.com', 'ntp1.*.com', 'ntp2.*.com', 'stun.*', '+.stun.*.*', '+.stun.*.*.*', '+.stun.*.*.*.*', '+.stun.*.*.*.*.*', 'global.turn.twilio.com', 'global.stun.twilio.com', 'teredo.*.*', 'teredo.*.*.*', 'localhost.*.qq.com', 'localhost.*.weixin.qq.com', '+.push.apple.com', 'swscan.apple.com', 'swquery.apple.com', 'swdownload.apple.com', 'swcdn.apple.com', 'swdist.apple.com', 'mesu.apple.com', '+.nintendo.net', '+.xboxlive.com', '+.battlenet.com.cn', '+.logon.battle.net', '+.blzstatic.cn', 'xbox.*.microsoft.com', 'xbox.*.*.microsoft.com', '+.music.163.com', '+.126.net', '+.kuwo.cn', '+.y.qq.com', '+.music.tc.qq.com', '+.stream.qqmusic.qq.com', '+.music.migu.cn', 'musicapi.taihe.com', 'music.taihe.com', 'songsearch.kugou.com', 'trackercdn.kugou.com', 'api-jooxtt.sanook.com', 'api.joox.com', 'joox.com', '+.mcdn.bilivideo.cn', 'a.w.bilicdn1.com', 'api.bilibili.com', 'www.bilibili.com', 'www.douyu.com', 'activityapi.huya.com', 'activityapi.huya.com.w.cdngslb.com', '+.cmpassport.com', '+.wosms.cn', '+.jegotrip.com.cn', '+.icitymobile.mobi', '+.10099.com.cn', '+.microdone.cn', 'id6.me', 'open.e.189.cn', 'opencloud.wostore.cn', 'id.mail.wo.cn', 'mdn.open.wo.cn', 'hmrz.wo.cn', 'nishub1.10010.com', 'enrichgw.10010.com', '+.pingan.com.cn', '+.cmbchina.com']
+
+proxy-providers:
+  机场订阅: { type: http, url: '机场订阅链接', path: ./Proxies/Airport.yaml, interval: 3600, health-check: { enable: true, url: 'http://www.gstatic.com/generate_204', interval: 300 } }
+
+proxy-groups:
+  - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }
+  - { name: 自动选择, type: smart, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, lazy: false, uselightgbm: true, collectdata: false, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }
+  - { name: PT下载, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }
+  - { name: Usenet, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Qure.png }
+  - { name: 人工智能, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png }
+  - { name: 电报信息, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png }
+  - { name: 无损音乐, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png }
+  - { name: 油管视频, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png }
+  - { name: 环球影视, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix.png }
+  - { name: 国外抖音, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok.png }
+  - { name: 谷歌服务, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png }
+  - { name: 苹果服务, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png }
+  - { name: 微软服务, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png }
+  - { name: 金融交易, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/PayPal.png }
+  - { name: 测速软件, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png }
+  - { name: 数字游戏, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png }
+  - { name: 全球直连, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png }
+  - { name: 全球拦截, type: select, proxies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }
+  - { name: 漏网之鱼, type: select, proxies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png }
+
+rule-providers:
+  AI: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/AI/AI.yaml', path: ./Rules/AI.yaml }
+  Apple: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Apple/Apple.yaml', path: ./Rules/Apple.yaml }
+  ASN.China: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ASN.China/ASN.China.yaml', path: ./Rules/ASN.China.yaml }
+  Block: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Block/Block.yaml', path: ./Rules/Block.yaml }
+  China: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/China/China.yaml', path: ./Rules/China.yaml }
+  ChinaMax_Domain: { type: http, behavior: domain, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ChinaMax_Domain/ChinaMax_Domain.yaml', path: ./Rules/ChinaMax_Domain.yaml }
+  Direct: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Direct/Direct.yaml', path: ./Rules/Direct.yaml }
+  DouYin: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/DouYin/DouYin.yaml', path: ./Rules/DouYin.yaml }
+  Finance: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Finance/Finance.yaml', path: ./Rules/Finance.yaml }
+  Game: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Game/Game.yaml', path: ./Rules/Game.yaml }
+  GlobalMedia: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/GlobalMedia/GlobalMedia.yaml', path: ./Rules/GlobalMedia.yaml }
+  Google: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Google/Google.yaml', path: ./Rules/Google.yaml }
+  Microsoft: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml', path: ./Rules/Microsoft.yaml }
+  Music: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Music/Music.yaml', path: ./Rules/Music.yaml }
+  Porn: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Porn/Porn.yaml', path: ./Rules/Porn.yaml }
+  PrivateTracker: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/PrivateTracker/PrivateTracker.yaml', path: ./Rules/PrivateTracker.yaml }
+  Proxy: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Proxy/Proxy.yaml', path: ./Rules/Proxy.yaml }
+  Reject: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Reject/Reject.yaml', path: ./Rules/Reject.yaml }
+  Speedtest: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Speedtest/Speedtest.yaml', path: ./Rules/Speedtest.yaml }
+  Telegram: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml', path: ./Rules/Telegram.yaml }
+  TikTok: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml', path: ./Rules/TikTok.yaml }
+  Usenet: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Usenet/Usenet.yaml', path: ./Rules/Usenet.yaml }
+  YouTube: { type: http, behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/YouTube/YouTube.yaml', path: ./Rules/YouTube.yaml }
+
+rules:
+  - RULE-SET,Reject,REJECT-DROP
+  - RULE-SET,DouYin,DIRECT
+  - RULE-SET,Block,全球拦截
+  - RULE-SET,AI,人工智能
+  - RULE-SET,Proxy,节点选择
+  - RULE-SET,Porn,节点选择
+  - RULE-SET,GlobalMedia,环球影视
+  - RULE-SET,Music,无损音乐
+  - RULE-SET,Telegram,电报信息
+  - RULE-SET,YouTube,油管视频
+  - RULE-SET,Google,谷歌服务
+  - RULE-SET,TikTok,国外抖音
+  - RULE-SET,Finance,金融交易
+  - RULE-SET,Apple,苹果服务
+  - RULE-SET,Microsoft,微软服务
+  - RULE-SET,Speedtest,测速软件
+  - RULE-SET,Game,数字游戏
+  - RULE-SET,Usenet,Usenet
+  - RULE-SET,PrivateTracker,PT下载
+  - RULE-SET,Direct,全球直连
+  - RULE-SET,China,全球直连
+  - RULE-SET,ChinaMax_Domain,全球直连
+  - GEOSITE,private,全球直连
+  - GEOSITE,cn,全球直连
+  - RULE-SET,ASN.China,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,漏网之鱼
