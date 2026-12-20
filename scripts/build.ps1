@@ -718,12 +718,10 @@ foreach ($g in $ordered) {
 [void]$ccfg.AppendLine("  - MATCH,漏网之鱼")
 [IO.File]::WriteAllText((Join-Path $root 'clash_rule.yaml'), $ccfg.ToString().Replace("`r`n", "`n"), $utf8)
 
-# ---------------------------------------------------------------- 6.5 write stash_rule.yaml (完整通用 Stash 模板)
+# ---------------------------------------------------------------- 6.5 write stash_rule.yaml (完整通用 Stash 官方规范模板)
 $stcfg = New-Object System.Text.StringBuilder
-[void]$stcfg.AppendLine('allow-lan: true')
 [void]$stcfg.AppendLine('mode: rule')
 [void]$stcfg.AppendLine('log-level: info')
-[void]$stcfg.AppendLine('ipv6: true')
 [void]$stcfg.AppendLine('')
 [void]$stcfg.AppendLine('hosts:')
 [void]$stcfg.AppendLine('  localhost: 127.0.0.1')
@@ -731,22 +729,17 @@ $stcfg = New-Object System.Text.StringBuilder
 [void]$stcfg.AppendLine('  # node.airport.com: real.airport.com')
 [void]$stcfg.AppendLine('')
 [void]$stcfg.AppendLine('dns:')
-[void]$stcfg.AppendLine('  enable: true')
-[void]$stcfg.AppendLine('  ipv6: true')
-[void]$stcfg.AppendLine("  listen: '0.0.0.0:1053'")
-[void]$stcfg.AppendLine('  use-hosts: true')
-[void]$stcfg.AppendLine('  enhanced-mode: fake-ip')
-[void]$stcfg.AppendLine('  fake-ip-range: 198.18.0.1/16')
-[void]$stcfg.AppendLine('  default-nameserver: [223.5.5.5, 119.29.29.29, 182.254.116.116, 114.114.114.114]')
-[void]$stcfg.AppendLine("  nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']")
+[void]$stcfg.AppendLine('  default-nameserver: [223.5.5.5, 119.29.29.29, system]')
+[void]$stcfg.AppendLine("  nameserver: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query']")
 [void]$stcfg.AppendLine('  # 机场专属 DNS 示例 (按需取消注释并替换)')
-[void]$stcfg.AppendLine('  # nameserver-policy:')
-[void]$stcfg.AppendLine("  #   'doh.airport.com': 223.5.5.5")
-[void]$stcfg.AppendLine("  #   '+.airport.com': 'https://doh.airport.com/dns-query'")
+[void]$stcfg.AppendLine('  nameserver-policy:')
+[void]$stcfg.AppendLine("    # 'doh.airport.com': 223.5.5.5")
+[void]$stcfg.AppendLine("    # '+.airport.com': 'https://doh.airport.com/dns-query'")
+[void]$stcfg.AppendLine("    'geosite:cn': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']")
 [void]$stcfg.AppendLine("  fake-ip-filter: [$clashFakeIpFilter]")
 [void]$stcfg.AppendLine('')
 [void]$stcfg.AppendLine('proxy-providers:')
-[void]$stcfg.AppendLine("  机场订阅: { type: http, url: '机场订阅链接', interval: 3600 }")
+[void]$stcfg.AppendLine("  机场订阅: { url: '机场订阅链接', interval: 3600 }")
 [void]$stcfg.AppendLine('')
 [void]$stcfg.AppendLine('proxy-groups:')
 [void]$stcfg.AppendLine("  - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }")
@@ -772,11 +765,11 @@ $stcfg = New-Object System.Text.StringBuilder
 [void]$stcfg.AppendLine('rule-providers:')
 foreach ($g in ($ordered | Sort-Object Name)) {
     if ($g.External) {
-        [void]$stcfg.AppendLine("  $($g.Name): { behavior: classical, format: text, interval: 86400, url: '$($g.Members[0].Url)' }")
+        [void]$stcfg.AppendLine("  $($g.Name): { behavior: classical, interval: 86400, url: '$($g.Members[0].Url)' }")
     } else {
         $st = $clashStats[$g.Name]
         $cRawUrl = "$RepoRaw/Rule/Clash/$($g.Name)/$($g.Name).yaml"
-        [void]$stcfg.AppendLine("  $($g.Name): { behavior: $($st.Behavior), format: yaml, interval: 86400, url: '$cRawUrl' }")
+        [void]$stcfg.AppendLine("  $($g.Name): { behavior: $($st.Behavior), interval: 86400, url: '$cRawUrl' }")
     }
 }
 [void]$stcfg.AppendLine('')

@@ -1,7 +1,5 @@
-allow-lan: true
 mode: rule
 log-level: info
-ipv6: true
 
 hosts:
   localhost: 127.0.0.1
@@ -9,22 +7,17 @@ hosts:
   # node.airport.com: real.airport.com
 
 dns:
-  enable: true
-  ipv6: true
-  listen: '0.0.0.0:1053'
-  use-hosts: true
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
-  default-nameserver: [223.5.5.5, 119.29.29.29, 182.254.116.116, 114.114.114.114]
-  nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
+  default-nameserver: [223.5.5.5, 119.29.29.29, system]
+  nameserver: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query']
   # 机场专属 DNS 示例 (按需取消注释并替换)
-  # nameserver-policy:
-  #   'doh.airport.com': 223.5.5.5
-  #   '+.airport.com': 'https://doh.airport.com/dns-query'
+  nameserver-policy:
+    # 'doh.airport.com': 223.5.5.5
+    # '+.airport.com': 'https://doh.airport.com/dns-query'
+    'geosite:cn': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   fake-ip-filter: ['+.lan', '+.local', '+.localhost', '+.localdomain', '+.home.arpa', '+.direct', '+.test', '+.invalid', '+.example', '+.msftconnecttest.com', '+.msftncsi.com', 'detectportal.firefox.com', 'network-test.debian.org', '+.pool.ntp.org', '+.ntp.org.cn', '+.time.edu.cn', 'time.nist.gov', 'time1.cloud.tencent.com', 'time.*.com', 'time.*.gov', 'time.*.edu.cn', 'time.*.apple.com', 'time1.*.com', 'time2.*.com', 'ntp.*.com', 'ntp1.*.com', 'ntp2.*.com', 'stun.*', '+.stun.*.*', '+.stun.*.*.*', '+.stun.*.*.*.*', '+.stun.*.*.*.*.*', 'global.turn.twilio.com', 'global.stun.twilio.com', 'teredo.*.*', 'teredo.*.*.*', 'localhost.*.qq.com', 'localhost.*.weixin.qq.com', '+.push.apple.com', 'swscan.apple.com', 'swquery.apple.com', 'swdownload.apple.com', 'swcdn.apple.com', 'swdist.apple.com', 'mesu.apple.com', '+.nintendo.net', '+.xboxlive.com', '+.battlenet.com.cn', '+.logon.battle.net', '+.blzstatic.cn', 'xbox.*.microsoft.com', 'xbox.*.*.microsoft.com', '+.music.163.com', '+.126.net', '+.kuwo.cn', '+.y.qq.com', '+.music.tc.qq.com', '+.stream.qqmusic.qq.com', '+.music.migu.cn', 'musicapi.taihe.com', 'music.taihe.com', 'songsearch.kugou.com', 'trackercdn.kugou.com', 'api-jooxtt.sanook.com', 'api.joox.com', 'joox.com', '+.mcdn.bilivideo.cn', 'a.w.bilicdn1.com', 'api.bilibili.com', 'www.bilibili.com', 'www.douyu.com', 'activityapi.huya.com', 'activityapi.huya.com.w.cdngslb.com', '+.cmpassport.com', '+.wosms.cn', '+.jegotrip.com.cn', '+.icitymobile.mobi', '+.10099.com.cn', '+.microdone.cn', 'id6.me', 'open.e.189.cn', 'opencloud.wostore.cn', 'id.mail.wo.cn', 'mdn.open.wo.cn', 'hmrz.wo.cn', 'nishub1.10010.com', 'enrichgw.10010.com', '+.pingan.com.cn', '+.cmbchina.com']
 
 proxy-providers:
-  机场订阅: { type: http, url: '机场订阅链接', interval: 3600 }
+  机场订阅: { url: '机场订阅链接', interval: 3600 }
 
 proxy-groups:
   - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }
@@ -48,29 +41,29 @@ proxy-groups:
   - { name: 漏网之鱼, type: select, proxies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png }
 
 rule-providers:
-  AI: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/AI/AI.yaml' }
-  Apple: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Apple/Apple.yaml' }
-  ASN.China: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ASN.China/ASN.China.yaml' }
-  Block: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Block/Block.yaml' }
-  China: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/China/China.yaml' }
-  ChinaMax_Domain: { behavior: domain, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ChinaMax_Domain/ChinaMax_Domain.yaml' }
-  Direct: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Direct/Direct.yaml' }
-  DouYin: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/DouYin/DouYin.yaml' }
-  Finance: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Finance/Finance.yaml' }
-  Game: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Game/Game.yaml' }
-  GlobalMedia: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/GlobalMedia/GlobalMedia.yaml' }
-  Google: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Google/Google.yaml' }
-  Microsoft: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml' }
-  Music: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Music/Music.yaml' }
-  Porn: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Porn/Porn.yaml' }
-  PrivateTracker: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/PrivateTracker/PrivateTracker.yaml' }
-  Proxy: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Proxy/Proxy.yaml' }
-  Reject: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Reject/Reject.yaml' }
-  Speedtest: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Speedtest/Speedtest.yaml' }
-  Telegram: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml' }
-  TikTok: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml' }
-  Usenet: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Usenet/Usenet.yaml' }
-  YouTube: { behavior: classical, format: yaml, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/YouTube/YouTube.yaml' }
+  AI: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/AI/AI.yaml' }
+  Apple: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Apple/Apple.yaml' }
+  ASN.China: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ASN.China/ASN.China.yaml' }
+  Block: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Block/Block.yaml' }
+  China: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/China/China.yaml' }
+  ChinaMax_Domain: { behavior: domain, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ChinaMax_Domain/ChinaMax_Domain.yaml' }
+  Direct: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Direct/Direct.yaml' }
+  DouYin: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/DouYin/DouYin.yaml' }
+  Finance: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Finance/Finance.yaml' }
+  Game: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Game/Game.yaml' }
+  GlobalMedia: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/GlobalMedia/GlobalMedia.yaml' }
+  Google: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Google/Google.yaml' }
+  Microsoft: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml' }
+  Music: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Music/Music.yaml' }
+  Porn: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Porn/Porn.yaml' }
+  PrivateTracker: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/PrivateTracker/PrivateTracker.yaml' }
+  Proxy: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Proxy/Proxy.yaml' }
+  Reject: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Reject/Reject.yaml' }
+  Speedtest: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Speedtest/Speedtest.yaml' }
+  Telegram: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Telegram/Telegram.yaml' }
+  TikTok: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/TikTok/TikTok.yaml' }
+  Usenet: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Usenet/Usenet.yaml' }
+  YouTube: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/YouTube/YouTube.yaml' }
 
 rules:
   - RULE-SET,Reject,REJECT-DROP
