@@ -1,8 +1,8 @@
 # Proxy
 
 - **策略组**：`节点选择`
-- **规则总数**：1130 条
-- **更新时间**：2026-12-19 15:22:15 UTC
+- **规则总数**：1131 条
+- **更新时间**：2026-12-20 03:36:59 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Proxy/Proxy.list
 
 ## Surge 配置
@@ -17,10 +17,10 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Pro
 |---|---:|
 | DOMAIN | 13 |
 | DOMAIN-KEYWORD | 13 |
-| DOMAIN-SUFFIX | 1063 |
+| DOMAIN-SUFFIX | 1064 |
 | IP-ASN | 1 |
 | IP-CIDR | 40 |
-| **TOTAL** | **1130** |
+| **TOTAL** | **1131** |
 
 ## 来源列表
 

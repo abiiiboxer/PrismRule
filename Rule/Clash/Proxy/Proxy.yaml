@@ -1,13 +1,13 @@
 # NAME: Proxy
 # POLICY: 节点选择
 # BEHAVIOR: classical
-# UPDATED: 2026-12-19 15:22:15 UTC
+# UPDATED: 2026-12-20 03:36:59 UTC
 # DOMAIN: 13
 # DOMAIN-KEYWORD: 13
-# DOMAIN-SUFFIX: 1063
+# DOMAIN-SUFFIX: 1064
 # IP-ASN: 1
 # IP-CIDR: 40
-# TOTAL: 1130
+# TOTAL: 1131
 payload:
   - DOMAIN,account.roon.app
   - DOMAIN,bits.roonlabs.net
@@ -760,6 +760,7 @@ payload:
   - DOMAIN-SUFFIX,nextstop.com
   - DOMAIN-SUFFIX,nnr.moe
   - DOMAIN-SUFFIX,nodeseek.com
+  - DOMAIN-SUFFIX,nodeseek.org
   - DOMAIN-SUFFIX,npm.community
   - DOMAIN-SUFFIX,npmjs.com
   - DOMAIN-SUFFIX,npmjs.org

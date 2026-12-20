@@ -2,7 +2,7 @@
 
 - **策略组**：`全球直连`
 - **规则总数**：120 条
-- **更新时间**：2026-12-19 15:22:15 UTC
+- **更新时间**：2026-12-20 03:36:59 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Direct/Direct.list
 
 ## Surge 配置

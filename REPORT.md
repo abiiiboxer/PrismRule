@@ -1,6 +1,6 @@
 # 合并报告
 
-生成时间: 2026-12-19 15:22:15 UTC
+生成时间: 2026-12-20 03:36:59 UTC
 
 原规则集: 154 个 → 合并后: 23 个（全部 23 个均由本库托管并跟随上游自动更新）
 
@@ -10,7 +10,7 @@
 | DouYin | DIRECT | 1 | 34 | 0 | +77 | -0 | **111** |
 | Block (未合并) | 全球拦截 | 1 | 137 | 0 | +0 | -0 | **137** |
 | AI | 人工智能 | 5 | 272 | 63 | +406 | -0 | **615** |
-| Proxy | 节点选择 | 14 | 1138 | 8 | +0 | -0 | **1130** |
+| Proxy | 节点选择 | 14 | 1138 | 8 | +0 | -0 | **1131** |
 | Porn | 节点选择 | 1 | 72 | 1 | +6477 | -0 | **6548** |
 | GlobalMedia | 环球影视 | 30 | 2190 | 98 | +573 | -0 | **2665** |
 | Music | 无损音乐 | 6 | 88 | 1 | +18 | -0 | **105** |
@@ -45,128 +45,6 @@
 - **China** (全球直连): TencentLoLMobile, GameDownloadCN, 12306, KugouKuwo, Alibaba_Domain, Baidu, BaiDuTieBa, iQIYI, LeTV, MOOMusic, NetEaseMusic, NetEase, TencentVideo, Tencent, Youku, WeTV, ABC, CCTV, DingTalk, Hupu, AliPay, DouBan, GaoDe, JingDong, MeiTuan, Sina, SMZDM, Weibo, BiliBili, WeChat, ChinaMedia, Pinduoduo, XiaoMi, ByteDance
 
 ## 从大厂合集中剔除的子服务规则
-
-### Apple (剔除 AppleMusic, AppleTV 共 29 条)
-
-- `USER-AGENT,Music*`
-- `USER-AGENT,AppleTV*`
-- `USER-AGENT,com.apple.tv*`
-- `PROCESS-NAME,Music`
-- `PROCESS-NAME,TV`
-- `DOMAIN-SUFFIX,applemusic.berlin`
-- `DOMAIN-SUFFIX,applemusic.co`
-- `DOMAIN-SUFFIX,applemusic.com.au`
-- `DOMAIN-SUFFIX,applemusic.hamburg`
-- `DOMAIN-SUFFIX,applemusic.wang`
-- `DOMAIN-SUFFIX,applemusicconnect.com`
-- `DOMAIN-SUFFIX,applemusicfestival.com`
-- `DOMAIN-SUFFIX,musickit.net`
-- `DOMAIN-SUFFIX,wwwapplemusic.com`
-- `DOMAIN-SUFFIX,applemusic.com`
-- `DOMAIN-SUFFIX,aod.itunes.apple.com`
-- `DOMAIN-SUFFIX,audio-ssl.itunes.apple.com`
-- `DOMAIN-SUFFIX,audio.itunes.apple.com`
-- `DOMAIN-SUFFIX,blobstore.apple.com`
-- `DOMAIN-SUFFIX,hls-amt.itunes.apple.com`
-- `DOMAIN-SUFFIX,hls.itunes.apple.com`
-- `DOMAIN-SUFFIX,mvod.itunes.apple.com`
-- `DOMAIN-SUFFIX,play-edge.itunes.apple.com`
-- `DOMAIN-SUFFIX,streamingaudio.itunes.apple.com`
-- `DOMAIN-SUFFIX,tv.apple.com`
-- `DOMAIN,np-edge.itunes.apple.com`
-- `DOMAIN,play-edge.itunes.apple.com`
-- `DOMAIN,tv.applemusic.com`
-- `DOMAIN,uts-api.itunes.apple.com`
-
-### Microsoft (剔除 Copilot, GitHub, Xbox 共 87 条)
-
-- `DOMAIN-SUFFIX,beth.games`
-- `DOMAIN-SUFFIX,bethesda.net`
-- `DOMAIN-SUFFIX,bethesdagamestudios.com`
-- `DOMAIN-SUFFIX,bethsoft.com`
-- `DOMAIN-SUFFIX,callersbane.com`
-- `DOMAIN-SUFFIX,doom.com`
-- `DOMAIN-SUFFIX,elderscrolls.com`
-- `DOMAIN-SUFFIX,forzamotorsport.net`
-- `DOMAIN-SUFFIX,forzaracingchampionship.com`
-- `DOMAIN-SUFFIX,forzarc.com`
-- `DOMAIN-SUFFIX,gamepass.com`
-- `DOMAIN-SUFFIX,img-prod-cms-rt-microsoft-com.akamaized.net`
-- `DOMAIN-SUFFIX,minecraft.net`
-- `DOMAIN-SUFFIX,minecraftshop.com`
-- `DOMAIN-SUFFIX,mojang.com`
-- `DOMAIN-SUFFIX,msgamestudios.com`
-- `DOMAIN-SUFFIX,orithegame.com`
-- `DOMAIN-SUFFIX,renovacionxboxlive.com`
-- `DOMAIN-SUFFIX,tellmewhygame.com`
-- `DOMAIN-SUFFIX,xbox.co`
-- `DOMAIN-SUFFIX,xbox.com`
-- `DOMAIN-SUFFIX,xbox.eu`
-- `DOMAIN-SUFFIX,xbox.org`
-- `DOMAIN-SUFFIX,xbox360.co`
-- `DOMAIN-SUFFIX,xbox360.com`
-- `DOMAIN-SUFFIX,xbox360.eu`
-- `DOMAIN-SUFFIX,xbox360.org`
-- `DOMAIN-SUFFIX,xboxab.com`
-- `DOMAIN-SUFFIX,xboxgamepass.com`
-- `DOMAIN-SUFFIX,xboxgamestudios.com`
-- `DOMAIN-SUFFIX,xboxlive.cn`
-- `DOMAIN-SUFFIX,xboxlive.com`
-- `DOMAIN-SUFFIX,xboxone.co`
-- `DOMAIN-SUFFIX,xboxone.com`
-- `DOMAIN-SUFFIX,xboxone.eu`
-- `DOMAIN-SUFFIX,xboxplayanywhere.com`
-- `DOMAIN-SUFFIX,xboxservices.com`
-- `DOMAIN-SUFFIX,xboxstudios.com`
-- `DOMAIN-SUFFIX,xbx.lv`
-- `DOMAIN,github-api.arkoselabs.com`
-- `DOMAIN,github-cloud.s3.amazonaws.com`
-- `DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com`
-- `DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com`
-- `DOMAIN,github-production-repository-image-32fea6.s3.amazonaws.com`
-- `DOMAIN,github-production-upload-manifest-file-7fdce7.s3.amazonaws.com`
-- `DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com`
-- `DOMAIN-SUFFIX,atom.io`
-- `DOMAIN-SUFFIX,dependabot.com`
-- `DOMAIN-SUFFIX,forza.net`
-- `DOMAIN-SUFFIX,gh.io`
-- `DOMAIN-SUFFIX,ghcr.io`
-- `DOMAIN-SUFFIX,ghe.com`
-- `DOMAIN-SUFFIX,git.io`
-- `DOMAIN-SUFFIX,github.ai`
-- `DOMAIN-SUFFIX,github.blog`
-- `DOMAIN-SUFFIX,github.career`
-- `DOMAIN-SUFFIX,github.com`
-- `DOMAIN-SUFFIX,github.community`
-- `DOMAIN-SUFFIX,github.dev`
-- `DOMAIN-SUFFIX,github.io`
-- `DOMAIN-SUFFIX,githubapp.com`
-- `DOMAIN-SUFFIX,githubassets.com`
-- `DOMAIN-SUFFIX,githubcopilot.com`
-- `DOMAIN-SUFFIX,githubhackathon.com`
-- `DOMAIN-SUFFIX,githubnext.com`
-- `DOMAIN-SUFFIX,githubpreview.dev`
-- `DOMAIN-SUFFIX,githubstatus.com`
-- `DOMAIN-SUFFIX,githubsupport.com`
-- `DOMAIN-SUFFIX,githubuniverse.com`
-- `DOMAIN-SUFFIX,githubusercontent.com`
-- `DOMAIN-SUFFIX,minecraft-services.net`
-- `DOMAIN-SUFFIX,minecraftservices.com`
-- `DOMAIN-SUFFIX,myoctocat.com`
-- `DOMAIN-SUFFIX,npm.community`
-- `DOMAIN-SUFFIX,npmjs.com`
-- `DOMAIN-SUFFIX,npmjs.org`
-- `DOMAIN-SUFFIX,octocaptcha.com`
-- `DOMAIN-SUFFIX,opensource.guide`
-- `DOMAIN-SUFFIX,repo.new`
-- `DOMAIN-SUFFIX,thegithubshop.com`
-- `DOMAIN-SUFFIX,xbox`
-- `DOMAIN-KEYWORD,xbox`
-- `DOMAIN-KEYWORD,xbox360`
-- `DOMAIN-KEYWORD,xboxlive`
-- `DOMAIN-KEYWORD,xboxone`
-- `DOMAIN,location.microsoft.com`
-- `DOMAIN-SUFFIX,copilot.microsoft.com`
 
 ### Google (剔除 YouTube, YouTubeMusic, Gemini 共 181 条)
 
@@ -351,4 +229,126 @@
 - `DOMAIN-SUFFIX,youtube.uy`
 - `DOMAIN-SUFFIX,youtube.vn`
 - `DOMAIN-SUFFIX,youtubego.com.br`
+
+### Apple (剔除 AppleMusic, AppleTV 共 29 条)
+
+- `USER-AGENT,Music*`
+- `USER-AGENT,AppleTV*`
+- `USER-AGENT,com.apple.tv*`
+- `PROCESS-NAME,Music`
+- `PROCESS-NAME,TV`
+- `DOMAIN-SUFFIX,applemusic.berlin`
+- `DOMAIN-SUFFIX,applemusic.co`
+- `DOMAIN-SUFFIX,applemusic.com.au`
+- `DOMAIN-SUFFIX,applemusic.hamburg`
+- `DOMAIN-SUFFIX,applemusic.wang`
+- `DOMAIN-SUFFIX,applemusicconnect.com`
+- `DOMAIN-SUFFIX,applemusicfestival.com`
+- `DOMAIN-SUFFIX,musickit.net`
+- `DOMAIN-SUFFIX,wwwapplemusic.com`
+- `DOMAIN-SUFFIX,applemusic.com`
+- `DOMAIN-SUFFIX,aod.itunes.apple.com`
+- `DOMAIN-SUFFIX,audio-ssl.itunes.apple.com`
+- `DOMAIN-SUFFIX,audio.itunes.apple.com`
+- `DOMAIN-SUFFIX,blobstore.apple.com`
+- `DOMAIN-SUFFIX,hls-amt.itunes.apple.com`
+- `DOMAIN-SUFFIX,hls.itunes.apple.com`
+- `DOMAIN-SUFFIX,mvod.itunes.apple.com`
+- `DOMAIN-SUFFIX,play-edge.itunes.apple.com`
+- `DOMAIN-SUFFIX,streamingaudio.itunes.apple.com`
+- `DOMAIN-SUFFIX,tv.apple.com`
+- `DOMAIN,np-edge.itunes.apple.com`
+- `DOMAIN,play-edge.itunes.apple.com`
+- `DOMAIN,tv.applemusic.com`
+- `DOMAIN,uts-api.itunes.apple.com`
+
+### Microsoft (剔除 Copilot, GitHub, Xbox 共 87 条)
+
+- `DOMAIN-SUFFIX,beth.games`
+- `DOMAIN-SUFFIX,bethesda.net`
+- `DOMAIN-SUFFIX,bethesdagamestudios.com`
+- `DOMAIN-SUFFIX,bethsoft.com`
+- `DOMAIN-SUFFIX,callersbane.com`
+- `DOMAIN-SUFFIX,doom.com`
+- `DOMAIN-SUFFIX,elderscrolls.com`
+- `DOMAIN-SUFFIX,forzamotorsport.net`
+- `DOMAIN-SUFFIX,forzaracingchampionship.com`
+- `DOMAIN-SUFFIX,forzarc.com`
+- `DOMAIN-SUFFIX,gamepass.com`
+- `DOMAIN-SUFFIX,img-prod-cms-rt-microsoft-com.akamaized.net`
+- `DOMAIN-SUFFIX,minecraft.net`
+- `DOMAIN-SUFFIX,minecraftshop.com`
+- `DOMAIN-SUFFIX,mojang.com`
+- `DOMAIN-SUFFIX,msgamestudios.com`
+- `DOMAIN-SUFFIX,orithegame.com`
+- `DOMAIN-SUFFIX,renovacionxboxlive.com`
+- `DOMAIN-SUFFIX,tellmewhygame.com`
+- `DOMAIN-SUFFIX,xbox.co`
+- `DOMAIN-SUFFIX,xbox.com`
+- `DOMAIN-SUFFIX,xbox.eu`
+- `DOMAIN-SUFFIX,xbox.org`
+- `DOMAIN-SUFFIX,xbox360.co`
+- `DOMAIN-SUFFIX,xbox360.com`
+- `DOMAIN-SUFFIX,xbox360.eu`
+- `DOMAIN-SUFFIX,xbox360.org`
+- `DOMAIN-SUFFIX,xboxab.com`
+- `DOMAIN-SUFFIX,xboxgamepass.com`
+- `DOMAIN-SUFFIX,xboxgamestudios.com`
+- `DOMAIN-SUFFIX,xboxlive.cn`
+- `DOMAIN-SUFFIX,xboxlive.com`
+- `DOMAIN-SUFFIX,xboxone.co`
+- `DOMAIN-SUFFIX,xboxone.com`
+- `DOMAIN-SUFFIX,xboxone.eu`
+- `DOMAIN-SUFFIX,xboxplayanywhere.com`
+- `DOMAIN-SUFFIX,xboxservices.com`
+- `DOMAIN-SUFFIX,xboxstudios.com`
+- `DOMAIN-SUFFIX,xbx.lv`
+- `DOMAIN,github-api.arkoselabs.com`
+- `DOMAIN,github-cloud.s3.amazonaws.com`
+- `DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com`
+- `DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com`
+- `DOMAIN,github-production-repository-image-32fea6.s3.amazonaws.com`
+- `DOMAIN,github-production-upload-manifest-file-7fdce7.s3.amazonaws.com`
+- `DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com`
+- `DOMAIN-SUFFIX,atom.io`
+- `DOMAIN-SUFFIX,dependabot.com`
+- `DOMAIN-SUFFIX,forza.net`
+- `DOMAIN-SUFFIX,gh.io`
+- `DOMAIN-SUFFIX,ghcr.io`
+- `DOMAIN-SUFFIX,ghe.com`
+- `DOMAIN-SUFFIX,git.io`
+- `DOMAIN-SUFFIX,github.ai`
+- `DOMAIN-SUFFIX,github.blog`
+- `DOMAIN-SUFFIX,github.career`
+- `DOMAIN-SUFFIX,github.com`
+- `DOMAIN-SUFFIX,github.community`
+- `DOMAIN-SUFFIX,github.dev`
+- `DOMAIN-SUFFIX,github.io`
+- `DOMAIN-SUFFIX,githubapp.com`
+- `DOMAIN-SUFFIX,githubassets.com`
+- `DOMAIN-SUFFIX,githubcopilot.com`
+- `DOMAIN-SUFFIX,githubhackathon.com`
+- `DOMAIN-SUFFIX,githubnext.com`
+- `DOMAIN-SUFFIX,githubpreview.dev`
+- `DOMAIN-SUFFIX,githubstatus.com`
+- `DOMAIN-SUFFIX,githubsupport.com`
+- `DOMAIN-SUFFIX,githubuniverse.com`
+- `DOMAIN-SUFFIX,githubusercontent.com`
+- `DOMAIN-SUFFIX,minecraft-services.net`
+- `DOMAIN-SUFFIX,minecraftservices.com`
+- `DOMAIN-SUFFIX,myoctocat.com`
+- `DOMAIN-SUFFIX,npm.community`
+- `DOMAIN-SUFFIX,npmjs.com`
+- `DOMAIN-SUFFIX,npmjs.org`
+- `DOMAIN-SUFFIX,octocaptcha.com`
+- `DOMAIN-SUFFIX,opensource.guide`
+- `DOMAIN-SUFFIX,repo.new`
+- `DOMAIN-SUFFIX,thegithubshop.com`
+- `DOMAIN-SUFFIX,xbox`
+- `DOMAIN-KEYWORD,xbox`
+- `DOMAIN-KEYWORD,xbox360`
+- `DOMAIN-KEYWORD,xboxlive`
+- `DOMAIN-KEYWORD,xboxone`
+- `DOMAIN,location.microsoft.com`
+- `DOMAIN-SUFFIX,copilot.microsoft.com`
 

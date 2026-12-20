@@ -3,7 +3,7 @@
 - **策略组**：`Usenet`
 - **Behavior**：`classical`
 - **规则总数**：10 条
-- **更新时间**：2026-12-19 15:22:15 UTC
+- **更新时间**：2026-12-20 03:36:59 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Usenet/Usenet.yaml
 
 ## Clash / Mihomo 配置
