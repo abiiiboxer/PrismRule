@@ -1,6 +1,18 @@
 mode: rule
 log-level: info
 
+http:
+  force-http-engine: ['*:80']
+  mitm: ['g.cn', '*.google.cn']
+  url-rewrite:
+    - ^https?://(www\.)?g\.cn https://www.google.com 302
+    - ^https?://(www\.)?google\.cn https://www.google.com 302
+
+# 如需屏蔽 QUIC (UDP 443) 强制回退 HTTP/2，可取消下方与 rules 中 SCRIPT,quic 的注释
+# script:
+#   shortcuts:
+#     quic: network == 'udp' and (dst_port == 443 or dst_port == 4483 or dst_port == 9305)
+
 hosts:
   localhost: 127.0.0.1
   # 机场或自定义域名映射示例 (按需取消注释并替换)
@@ -13,6 +25,8 @@ dns:
   nameserver-policy:
     # 'doh.airport.com': 223.5.5.5
     # '+.airport.com': 'https://doh.airport.com/dns-query'
+    '*.apple.com': system
+    '*.icloud.com': system
     'geosite:cn': ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   fake-ip-filter: ['+.lan', '+.local', '+.localhost', '+.localdomain', '+.home.arpa', '+.direct', '+.test', '+.invalid', '+.example', '+.msftconnecttest.com', '+.msftncsi.com', 'detectportal.firefox.com', 'network-test.debian.org', '+.pool.ntp.org', '+.ntp.org.cn', '+.time.edu.cn', 'time.nist.gov', 'time1.cloud.tencent.com', 'time.*.com', 'time.*.gov', 'time.*.edu.cn', 'time.*.apple.com', 'time1.*.com', 'time2.*.com', 'ntp.*.com', 'ntp1.*.com', 'ntp2.*.com', 'stun.*', '+.stun.*.*', '+.stun.*.*.*', '+.stun.*.*.*.*', '+.stun.*.*.*.*.*', 'global.turn.twilio.com', 'global.stun.twilio.com', 'teredo.*.*', 'teredo.*.*.*', 'localhost.*.qq.com', 'localhost.*.weixin.qq.com', '+.push.apple.com', 'swscan.apple.com', 'swquery.apple.com', 'swdownload.apple.com', 'swcdn.apple.com', 'swdist.apple.com', 'mesu.apple.com', '+.nintendo.net', '+.xboxlive.com', '+.battlenet.com.cn', '+.logon.battle.net', '+.blzstatic.cn', 'xbox.*.microsoft.com', 'xbox.*.*.microsoft.com', '+.music.163.com', '+.126.net', '+.kuwo.cn', '+.y.qq.com', '+.music.tc.qq.com', '+.stream.qqmusic.qq.com', '+.music.migu.cn', 'musicapi.taihe.com', 'music.taihe.com', 'songsearch.kugou.com', 'trackercdn.kugou.com', 'api-jooxtt.sanook.com', 'api.joox.com', 'joox.com', '+.mcdn.bilivideo.cn', 'a.w.bilicdn1.com', 'api.bilibili.com', 'www.bilibili.com', 'www.douyu.com', 'activityapi.huya.com', 'activityapi.huya.com.w.cdngslb.com', '+.cmpassport.com', '+.wosms.cn', '+.jegotrip.com.cn', '+.icitymobile.mobi', '+.10099.com.cn', '+.microdone.cn', 'id6.me', 'open.e.189.cn', 'opencloud.wostore.cn', 'id.mail.wo.cn', 'mdn.open.wo.cn', 'hmrz.wo.cn', 'nishub1.10010.com', 'enrichgw.10010.com', '+.pingan.com.cn', '+.cmbchina.com']
 
@@ -66,6 +80,7 @@ rule-providers:
   YouTube: { behavior: classical, interval: 86400, url: 'https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/YouTube/YouTube.yaml' }
 
 rules:
+  # - SCRIPT,quic,REJECT,no-track
   - RULE-SET,Reject,REJECT-DROP
   - RULE-SET,DouYin,DIRECT
   - RULE-SET,Block,全球拦截
