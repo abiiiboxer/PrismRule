@@ -2,7 +2,7 @@
 
 - **策略组**：`微软服务`
 - **规则总数**：1047 条
-- **更新时间**：2026-12-20 03:36:59 UTC
+- **更新时间**：2026-12-20 04:10:49 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Microsoft/Microsoft.list
 
 ## Surge 配置

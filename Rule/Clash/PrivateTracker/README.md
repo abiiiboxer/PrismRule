@@ -2,8 +2,8 @@
 
 - **策略组**：`PT下载`
 - **Behavior**：`classical`
-- **规则总数**：542 条
-- **更新时间**：2026-12-20 03:36:59 UTC
+- **规则总数**：544 条
+- **更新时间**：2026-12-20 04:10:49 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/PrivateTracker/PrivateTracker.yaml
 
 ## Clash / Mihomo 配置
@@ -27,6 +27,6 @@ rules:
 |---|---:|
 | DOMAIN | 146 |
 | DOMAIN-KEYWORD | 3 |
-| DOMAIN-SUFFIX | 393 |
-| **TOTAL** | **542** |
+| DOMAIN-SUFFIX | 395 |
+| **TOTAL** | **544** |
 

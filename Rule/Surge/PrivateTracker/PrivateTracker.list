@@ -1,10 +1,10 @@
 # NAME: PrivateTracker
 # POLICY: PT下载
-# UPDATED: 2026-12-20 03:36:59 UTC
+# UPDATED: 2026-12-20 04:10:49 UTC
 # DOMAIN: 146
 # DOMAIN-KEYWORD: 3
-# DOMAIN-SUFFIX: 393
-# TOTAL: 542
+# DOMAIN-SUFFIX: 395
+# TOTAL: 544
 # SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/PrivateTracker/PrivateTracker.list
 DOMAIN,1337.abcvg.info
 DOMAIN,1c.premierzal.ru
@@ -169,11 +169,13 @@ DOMAIN-SUFFIX,acid-lounge.org.uk
 DOMAIN-SUFFIX,aftershock-tracker.eu
 DOMAIN-SUFFIX,agsvpt.cn
 DOMAIN-SUFFIX,agsvpt.com
+DOMAIN-SUFFIX,agsvpt.com
 DOMAIN-SUFFIX,agsvpt.trackers.work
 DOMAIN-SUFFIX,aidoru-online.me
 DOMAIN-SUFFIX,aither.cc
 DOMAIN-SUFFIX,alpharatio.cc
 DOMAIN-SUFFIX,animebytes.tv
+DOMAIN-SUFFIX,animetorrents.me
 DOMAIN-SUFFIX,animetorrents.me
 DOMAIN-SUFFIX,animetracker.cc
 DOMAIN-SUFFIX,anthelion.me

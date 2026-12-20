@@ -2,8 +2,8 @@
 
 - **策略组**：`Usenet`
 - **Behavior**：`classical`
-- **规则总数**：10 条
-- **更新时间**：2026-12-20 03:36:59 UTC
+- **规则总数**：11 条
+- **更新时间**：2026-12-20 04:10:49 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Usenet/Usenet.yaml
 
 ## Clash / Mihomo 配置
@@ -26,6 +26,6 @@ rules:
 | 类型 | 数量 |
 |---|---:|
 | DOMAIN-KEYWORD | 2 |
-| DOMAIN-SUFFIX | 8 |
-| **TOTAL** | **10** |
+| DOMAIN-SUFFIX | 9 |
+| **TOTAL** | **11** |
 

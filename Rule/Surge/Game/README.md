@@ -2,7 +2,7 @@
 
 - **策略组**：`数字游戏`
 - **规则总数**：1527 条
-- **更新时间**：2026-12-20 03:36:59 UTC
+- **更新时间**：2026-12-20 04:10:49 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Game/Game.list
 
 ## Surge 配置
