@@ -2,8 +2,8 @@
 
 - **策略组**：`金融交易`
 - **Behavior**：`classical`
-- **规则总数**：800 条
-- **更新时间**：2026-12-20 04:38:36 UTC
+- **规则总数**：798 条
+- **更新时间**：2026-12-22 02:08:50 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Finance/Finance.yaml
 
 ## Clash / Mihomo 配置
@@ -27,9 +27,9 @@ rules:
 |---|---:|
 | DOMAIN | 11 |
 | DOMAIN-KEYWORD | 68 |
-| DOMAIN-SUFFIX | 718 |
+| DOMAIN-SUFFIX | 716 |
 | PROCESS-NAME | 3 |
-| **TOTAL** | **800** |
+| **TOTAL** | **798** |
 
 > 已自动过滤 Clash/Mihomo rule-provider 不支持的 Surge 专属规则（USER-AGENT / URL-REGEX / 复合 OR）共 **1** 条。
 

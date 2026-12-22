@@ -1,12 +1,12 @@
 # NAME: Finance
 # POLICY: 金融交易
 # BEHAVIOR: classical
-# UPDATED: 2026-12-20 04:38:36 UTC
+# UPDATED: 2026-12-22 02:08:50 UTC
 # DOMAIN: 11
 # DOMAIN-KEYWORD: 68
-# DOMAIN-SUFFIX: 718
+# DOMAIN-SUFFIX: 716
 # PROCESS-NAME: 3
-# TOTAL: 800
+# TOTAL: 798
 payload:
   - DOMAIN,ans-stats.decent.land
   - DOMAIN,bybit-exchange.github.io
@@ -202,7 +202,6 @@ payload:
   - DOMAIN-SUFFIX,chippay.com
   - DOMAIN-SUFFIX,circle.com
   - DOMAIN-SUFFIX,clearpool.finance
-  - DOMAIN-SUFFIX,cloudbet.com
   - DOMAIN-SUFFIX,cmcap.io
   - DOMAIN-SUFFIX,coin.dance
   - DOMAIN-SUFFIX,coinalyze.net
@@ -711,7 +710,6 @@ payload:
   - DOMAIN-SUFFIX,wiseid.com
   - DOMAIN-SUFFIX,wisekey.com
   - DOMAIN-SUFFIX,wisekey.com.hk
-  - DOMAIN-SUFFIX,wmtransfer.com
   - DOMAIN-SUFFIX,wsot2022.com
   - DOMAIN-SUFFIX,www-paypal.info
   - DOMAIN-SUFFIX,www-paypal.us

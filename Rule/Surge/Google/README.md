@@ -1,8 +1,8 @@
 # Google
 
 - **策略组**：`谷歌服务`
-- **规则总数**：833 条
-- **更新时间**：2026-12-20 04:38:36 UTC
+- **规则总数**：851 条
+- **更新时间**：2026-12-22 02:08:50 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list
 
 ## Surge 配置
@@ -16,13 +16,13 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Goo
 | 类型 | 数量 |
 |---|---:|
 | DOMAIN | 28 |
-| DOMAIN-KEYWORD | 7 |
-| DOMAIN-SUFFIX | 758 |
+| DOMAIN-KEYWORD | 8 |
+| DOMAIN-SUFFIX | 775 |
 | IP-CIDR | 28 |
 | PROCESS-NAME | 8 |
 | URL-REGEX | 1 |
 | USER-AGENT | 3 |
-| **TOTAL** | **833** |
+| **TOTAL** | **851** |
 
 ## 来源列表
 
@@ -33,6 +33,6 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Goo
 - [GoogleFCM](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/GoogleFCM/GoogleFCM.list)
 - [GoogleEarth](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/GoogleEarth/GoogleEarth.list)
 
-> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **72** 条规则。
+> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **90** 条规则。
 
 > 已剔除拆分至其他策略组的子服务规则（YouTube / YouTubeMusic / Gemini）共 **181** 条。

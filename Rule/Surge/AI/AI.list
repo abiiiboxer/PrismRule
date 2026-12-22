@@ -1,16 +1,16 @@
 # NAME: AI
 # POLICY: 人工智能
-# UPDATED: 2026-12-20 04:38:36 UTC
-# DOMAIN: 159
+# UPDATED: 2026-12-22 02:08:50 UTC
+# DOMAIN: 193
 # DOMAIN-KEYWORD: 20
-# DOMAIN-SUFFIX: 402
+# DOMAIN-SUFFIX: 410
 # IP-ASN: 4
 # IP-CIDR: 5
 # IP-CIDR6: 2
 # OR: 1
 # PROCESS-NAME: 24
 # URL-REGEX: 1
-# TOTAL: 618
+# TOTAL: 660
 # SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Claude/Claude.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
@@ -18,6 +18,7 @@
 # SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/AI/AI.list
 DOMAIN,7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe
 DOMAIN,agent.xfyun.cn
+DOMAIN,ai-gateway.vercel.sh
 DOMAIN,ai.developer.meta.com
 DOMAIN,ai.google.dev
 DOMAIN,ai.youdao.com
@@ -38,13 +39,17 @@ DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.google
 DOMAIN,antigravity.googleapis.com
 DOMAIN,antigravity.static.usercontent.goog
+DOMAIN,api-inference.modelscope.ai
 DOMAIN,api-siri-prod.apple.com
 DOMAIN,api.cloudflare.com
 DOMAIN,api.github.com
 DOMAIN,api.hunyuan.cloud.tencent.com
+DOMAIN,api.inferera.com
 DOMAIN,api.jetbrains.ai
+DOMAIN,api.kimi.ai
 DOMAIN,api.minimax.io
 DOMAIN,api.minimaxi.com
+DOMAIN,api.modelarts-maas.com
 DOMAIN,api.msn.com
 DOMAIN,api.statsig.com
 DOMAIN,api.together.xyz
@@ -59,11 +64,16 @@ DOMAIN,autopush-cloudcode-pa.googleapis.com
 DOMAIN,aws-language-servers.us-east-1.amazonaws.com
 DOMAIN,aws-toolkit-language-servers.amazonaws.com
 DOMAIN,bailian.console.aliyun.com
+DOMAIN,bing-shopping.microsoft-falcon.io
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN,build.nvidia.com
 DOMAIN,cdn.growthbook.io
 DOMAIN,cdn.usefathom.com
+DOMAIN,cdn.workos.com
+DOMAIN,challenges.cloudflare.com
 DOMAIN,chat.openai.com.cdn.cloudflare.net
+DOMAIN,client-api.arkoselabs.com
 DOMAIN,client-telemetry.us-east-1.amazonaws.com
 DOMAIN,cloudaicompanion.googleapis.com
 DOMAIN,cloudcode-pa.googleapis.com
@@ -73,6 +83,7 @@ DOMAIN,cognito-identity.us-east-1.amazonaws.com
 DOMAIN,console.xfyun.cn
 DOMAIN,content-push.googleapis.com
 DOMAIN,copilot-proxy.githubusercontent.com
+DOMAIN,copilot-reports.github.com
 DOMAIN,copilot-telemetry-service.githubusercontent.com
 DOMAIN,copilot-telemetry.githubusercontent.com
 DOMAIN,copilot-workspace.githubnext.com
@@ -80,12 +91,17 @@ DOMAIN,copilot.microsoft.com
 DOMAIN,copilotprodattachments.blob.core.windows.net
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
+DOMAIN,dashscope-intl.aliyuncs.com
 DOMAIN,dashscope.aliyuncs.com
+DOMAIN,default.exp-tas.com
 DOMAIN,developer.meta.com
+DOMAIN,edgeservices.bing.com
 DOMAIN,ernie.baidu.com
 DOMAIN,feedback-pa.googleapis.com
 DOMAIN,firebaselogging-pa.googleapis.com
 DOMAIN,footprints-pa.googleapis.com
+DOMAIN,forwarder.workos.com
+DOMAIN,frontend-apps-multi-region.workos.com
 DOMAIN,gateway.ai.cloudflare.com
 DOMAIN,gateway.bingviz.microsoft.net
 DOMAIN,gateway.bingviz.microsoftapp.net
@@ -100,8 +116,11 @@ DOMAIN,http-intake.logs.us5.datadoghq.com
 DOMAIN,hunyuan.tencentcloudapi.com
 DOMAIN,idetoolkits-hostedfiles.amazonaws.com
 DOMAIN,idetoolkits.amazonwebservices.com
+DOMAIN,images.workoscdn.com
 DOMAIN,imagine.meta.com
 DOMAIN,in.appcenter.ms
+DOMAIN,integrate.api.nvidia.com
+DOMAIN,js.stripe.com
 DOMAIN,jules.google.com
 DOMAIN,lh3.googleusercontent.com
 DOMAIN,lh5.googleusercontent.com
@@ -139,12 +158,19 @@ DOMAIN,openaiassets.blob.core.windows.net
 DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,openapi.youdao.com
+DOMAIN,origin-tracker.githubusercontent.com
 DOMAIN,people.googleapis.com
 DOMAIN,play.googleapis.com
 DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN,pplx-res.cloudinary.com
 DOMAIN,proactivebackend-pa.googleapis.com
+DOMAIN,production-copilot-host-austriaeast.webpubsub.azure.com
+DOMAIN,production-copilot-host-centralus-02.webpubsub.azure.com
+DOMAIN,production-copilot-host-centralus.webpubsub.azure.com
+DOMAIN,production-copilot-host-eastasia.webpubsub.azure.com
 DOMAIN,production-copilot-host-westus.webpubsub.azure.com
+DOMAIN,production-copilot-host-westus3.webpubsub.azure.com
+DOMAIN,production-copilot-host.webpubsub.azure.com
 DOMAIN,production-openaicom-storage.azureedge.net
 DOMAIN,production.museai.com
 DOMAIN,q-developer-integration.us-east-1.api.aws
@@ -158,6 +184,7 @@ DOMAIN,self.events.data.microsoft.com
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,services.bingapis.com
 DOMAIN,serviceusage.googleapis.com
+DOMAIN,setup.workos.com
 DOMAIN,sora-cdn.oaistatic.com
 DOMAIN,spark-api-open.xf-yun.com
 DOMAIN,spark-api.xf-yun.com
@@ -166,15 +193,23 @@ DOMAIN,sso.xfyun.cn
 DOMAIN,static.cloudflareinsights.com
 DOMAIN,storage.googleapis.com
 DOMAIN,sydney.bing.com
+DOMAIN,token-plan.ap-southeast-1.maas.aliyuncs.com
+DOMAIN,token-plan.cn-beijing.maas.aliyuncs.com
+DOMAIN,token-plan.maas.qianwenaiapi.com
+DOMAIN,token-plan.maas.qwencloudapi.com
+DOMAIN,tokenhub-intl.tencentmaas.com
+DOMAIN,tokenhub.tencentmaas.com
 DOMAIN,tokenplan.youdao.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN,workos.imgix.net
 DOMAIN,wrtn-asset-library.s3.ap-northeast-2.amazonaws.com
 DOMAIN,wrtn-image-ai-character.s3.ap-northeast-2.amazonaws.com
 DOMAIN,www.bing.com
 DOMAIN,xingchen-api.xf-yun.com
 DOMAIN,xinghuo.xfyun.cn
 DOMAIN,yiyan.baidu.com
+DOMAIN-SUFFIX,302.ai
 DOMAIN-SUFFIX,abtestvm-sg.bytedance.com
 DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,ai.azure.com
@@ -186,6 +221,7 @@ DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com
 DOMAIN-SUFFIX,aidemos.meta.com
+DOMAIN-SUFFIX,aihubmix.com
 DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
 DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,algolia.net
@@ -404,6 +440,9 @@ DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,lmarena.ai
 DOMAIN-SUFFIX,lmstudio.ai
+DOMAIN-SUFFIX,longcat.ai
+DOMAIN-SUFFIX,longcat.chat
+DOMAIN-SUFFIX,longcat.com
 DOMAIN-SUFFIX,lovable.app
 DOMAIN-SUFFIX,lovable.dev
 DOMAIN-SUFFIX,lovableproject.com
@@ -431,6 +470,8 @@ DOMAIN-SUFFIX,metaaiusercontent.com
 DOMAIN-SUFFIX,metaaivm.com
 DOMAIN-SUFFIX,miaibox.com
 DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,mimo.mi.com
+DOMAIN-SUFFIX,mimo.xiaomi.com
 DOMAIN-SUFFIX,minimax.io
 DOMAIN-SUFFIX,mistral.ai
 DOMAIN-SUFFIX,modelcontextprotocol.com
@@ -556,6 +597,7 @@ DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,v0.app
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,vibes.ai
+DOMAIN-SUFFIX,voyageai.com
 DOMAIN-SUFFIX,whatsapp.com
 DOMAIN-SUFFIX,whatsapp.net
 DOMAIN-SUFFIX,windsurf.build
@@ -604,11 +646,11 @@ PROCESS-NAME,Antigravity.exe
 PROCESS-NAME,Augment
 PROCESS-NAME,augment
 PROCESS-NAME,Augment.exe
-PROCESS-NAME,ChatGPT
 PROCESS-NAME,chatgpt
+PROCESS-NAME,ChatGPT
 PROCESS-NAME,ChatGPT.exe
-PROCESS-NAME,Claude
 PROCESS-NAME,claude
+PROCESS-NAME,Claude
 PROCESS-NAME,claude.exe
 PROCESS-NAME,Claude.exe
 PROCESS-NAME,codex
@@ -619,8 +661,8 @@ PROCESS-NAME,cowork-svc.exe
 PROCESS-NAME,cursor
 PROCESS-NAME,Cursor
 PROCESS-NAME,Cursor.exe
-PROCESS-NAME,windsurf
 PROCESS-NAME,Windsurf
+PROCESS-NAME,windsurf
 PROCESS-NAME,Windsurf.exe
 URL-REGEX,^https?://chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com(?::\d+)?(?:/|$)
 IP-ASN,14061,no-resolve

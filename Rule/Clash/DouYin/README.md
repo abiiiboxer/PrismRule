@@ -3,7 +3,7 @@
 - **策略组**：`DIRECT`
 - **Behavior**：`classical`
 - **规则总数**：111 条
-- **更新时间**：2026-12-20 04:38:36 UTC
+- **更新时间**：2026-12-22 02:08:50 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/DouYin/DouYin.yaml
 
 ## Clash / Mihomo 配置

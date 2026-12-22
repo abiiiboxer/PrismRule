@@ -1,13 +1,13 @@
 # NAME: Google
 # POLICY: 谷歌服务
 # BEHAVIOR: classical
-# UPDATED: 2026-12-20 04:38:36 UTC
+# UPDATED: 2026-12-22 02:08:50 UTC
 # DOMAIN: 28
-# DOMAIN-KEYWORD: 7
-# DOMAIN-SUFFIX: 758
+# DOMAIN-KEYWORD: 8
+# DOMAIN-SUFFIX: 775
 # IP-CIDR: 28
 # PROCESS-NAME: 8
-# TOTAL: 829
+# TOTAL: 847
 payload:
   - DOMAIN,alt1-mtalk.google.com
   - DOMAIN,alt1.mobile-gtalk.l.google.com
@@ -86,6 +86,8 @@ payload:
   - DOMAIN-SUFFIX,asp-cc.com
   - DOMAIN-SUFFIX,autodraw.com
   - DOMAIN-SUFFIX,avail.googleflights.net
+  - DOMAIN-SUFFIX,azabu-u.ac.jp
+  - DOMAIN-SUFFIX,badad.googleplex.com
   - DOMAIN-SUFFIX,bandpage.com
   - DOMAIN-SUFFIX,baselinestudy.com
   - DOMAIN-SUFFIX,baselinestudy.org
@@ -181,7 +183,6 @@ payload:
   - DOMAIN-SUFFIX,bumptop.org
   - DOMAIN-SUFFIX,bumptunes.com
   - DOMAIN-SUFFIX,c.gle
-  - DOMAIN-SUFFIX,calicolabs.com
   - DOMAIN-SUFFIX,campuslondon.com
   - DOMAIN-SUFFIX,capitalg.com
   - DOMAIN-SUFFIX,certificate-transparency.dev
@@ -213,6 +214,7 @@ payload:
   - DOMAIN-SUFFIX,coova.com
   - DOMAIN-SUFFIX,coova.net
   - DOMAIN-SUFFIX,coova.org
+  - DOMAIN-SUFFIX,couchcoaster.jp
   - DOMAIN-SUFFIX,crashlytics.com
   - DOMAIN-SUFFIX,crbug.com
   - DOMAIN-SUFFIX,creativelab5.com
@@ -231,6 +233,7 @@ payload:
   - DOMAIN-SUFFIX,debug.com
   - DOMAIN-SUFFIX,debugproject.com
   - DOMAIN-SUFFIX,deja.com
+  - DOMAIN-SUFFIX,delivery.dmkt-sp.jp
   - DOMAIN-SUFFIX,deps.dev
   - DOMAIN-SUFFIX,deps.info
   - DOMAIN-SUFFIX,devsitetest.how
@@ -241,13 +244,23 @@ payload:
   - DOMAIN-SUFFIX,docs.google.com
   - DOMAIN-SUFFIX,docs.new
   - DOMAIN-SUFFIX,doubleclick-cn.net
+  - DOMAIN-SUFFIX,doubleclick-net.com
   - DOMAIN-SUFFIX,doubleclick.cn
   - DOMAIN-SUFFIX,doubleclick.com
   - DOMAIN-SUFFIX,doubleclick.ne.jp
   - DOMAIN-SUFFIX,doubleclick.net
+  - DOMAIN-SUFFIX,doubleclick1.xyz
+  - DOMAIN-SUFFIX,doubleclick2.xyz
+  - DOMAIN-SUFFIX,doubleclick3.xyz
+  - DOMAIN-SUFFIX,doubleclick4.xyz
+  - DOMAIN-SUFFIX,doubleclick5.xyz
+  - DOMAIN-SUFFIX,doubleclick6.xyz
+  - DOMAIN-SUFFIX,doubleclickbygoogle.com
+  - DOMAIN-SUFFIX,doubleclicks.me
   - DOMAIN-SUFFIX,drive.google.com
   - DOMAIN-SUFFIX,earth-pa.clients6.google.com
   - DOMAIN-SUFFIX,earth.google.com
+  - DOMAIN-SUFFIX,ehg-youtube.hitbox.com
   - DOMAIN-SUFFIX,episodic.com
   - DOMAIN-SUFFIX,fastlane.ci
   - DOMAIN-SUFFIX,fastlane.tools
@@ -284,7 +297,6 @@ payload:
   - DOMAIN-SUFFIX,getbumptop.com
   - DOMAIN-SUFFIX,getmdl.io
   - DOMAIN-SUFFIX,getoutline.org
-  - DOMAIN-SUFFIX,gfiber.com
   - DOMAIN-SUFFIX,ggoogle.com
   - DOMAIN-SUFFIX,gipscorp.com
   - DOMAIN-SUFFIX,gkecnapps.cn
@@ -520,6 +532,7 @@ payload:
   - DOMAIN-SUFFIX,googleadservices.com
   - DOMAIN-SUFFIX,googleadsserving.cn
   - DOMAIN-SUFFIX,googleanalytics.com
+  - DOMAIN-SUFFIX,googleapi.club
   - DOMAIN-SUFFIX,googleapis-cn.com
   - DOMAIN-SUFFIX,googleapis.cn
   - DOMAIN-SUFFIX,googleapis.com
@@ -553,6 +566,7 @@ payload:
   - DOMAIN-SUFFIX,googleplay.com
   - DOMAIN-SUFFIX,googleplus.com
   - DOMAIN-SUFFIX,googlescholar.com
+  - DOMAIN-SUFFIX,googleseo.life
   - DOMAIN-SUFFIX,googlesource.com
   - DOMAIN-SUFFIX,googlestore.com
   - DOMAIN-SUFFIX,googlesverige.com
@@ -606,7 +620,6 @@ payload:
   - DOMAIN-SUFFIX,idx.dev
   - DOMAIN-SUFFIX,igoogle.com
   - DOMAIN-SUFFIX,impermium.com
-  - DOMAIN-SUFFIX,isomorphiclabs.com
   - DOMAIN-SUFFIX,itasoftware.com
   - DOMAIN-SUFFIX,j2objc.org
   - DOMAIN-SUFFIX,jibemobile.com
@@ -633,6 +646,7 @@ payload:
   - DOMAIN-SUFFIX,khmdb.googleapis.com
   - DOMAIN-SUFFIX,lanternal.com
   - DOMAIN-SUFFIX,like.com
+  - DOMAIN-SUFFIX,m-78.jp
   - DOMAIN-SUFFIX,madewithcode.com
   - DOMAIN-SUFFIX,material.io
   - DOMAIN-SUFFIX,mdialog.com
@@ -646,6 +660,8 @@ payload:
   - DOMAIN-SUFFIX,neverware.com
   - DOMAIN-SUFFIX,new.day
   - DOMAIN-SUFFIX,nexus
+  - DOMAIN-SUFFIX,nichibenren.or.jp
+  - DOMAIN-SUFFIX,nicorette.co.kr
   - DOMAIN-SUFFIX,nomulus.foo
   - DOMAIN-SUFFIX,oasisfeng.com
   - DOMAIN-SUFFIX,oauthz.com
@@ -714,6 +730,7 @@ payload:
   - DOMAIN-SUFFIX,slides.new
   - DOMAIN-SUFFIX,snapseed.com
   - DOMAIN-SUFFIX,solveforx.com
+  - DOMAIN-SUFFIX,ssl-youtube.2cnt.net
   - DOMAIN-SUFFIX,stadia.dev
   - DOMAIN-SUFFIX,staging-controlbe.floonet.goog
   - DOMAIN-SUFFIX,staging-databe.floonet.goog
@@ -760,14 +777,12 @@ payload:
   - DOMAIN-SUFFIX,web.dev
   - DOMAIN-SUFFIX,webappfieldguide.com
   - DOMAIN-SUFFIX,webmproject.org
-  - DOMAIN-SUFFIX,webpass.net
   - DOMAIN-SUFFIX,webpkgcache.com
   - DOMAIN-SUFFIX,webrtc.org
   - DOMAIN-SUFFIX,weltweitwachsen.de
   - DOMAIN-SUFFIX,whatbrowser.org
   - DOMAIN-SUFFIX,whats.new
   - DOMAIN-SUFFIX,widevine.com
-  - DOMAIN-SUFFIX,wing.com
   - DOMAIN-SUFFIX,withgoogle.com
   - DOMAIN-SUFFIX,womenwill.com
   - DOMAIN-SUFFIX,womenwill.com.br
@@ -789,6 +804,8 @@ payload:
   - DOMAIN-SUFFIX,xn--p8j9a0d9c9a.xn--q9jyb4c
   - DOMAIN-SUFFIX,xn--qcka1pmc
   - DOMAIN-SUFFIX,xplr.co
+  - DOMAIN-SUFFIX,youtube.112.2o7.net
+  - DOMAIN-SUFFIX,youtube.2cnt.net
   - DOMAIN-SUFFIX,zukunftswerkstatt.de
   - DOMAIN-SUFFIX,zynamics.com
   - DOMAIN-SUFFIX,はじめよう.みんな
@@ -799,6 +816,7 @@ payload:
   - DOMAIN-KEYWORD,blogspot
   - DOMAIN-KEYWORD,gmail
   - DOMAIN-KEYWORD,google
+  - DOMAIN-KEYWORD,googleads
   - DOMAIN-KEYWORD,googlesource
   - DOMAIN-KEYWORD,pa.google
   - DOMAIN-KEYWORD,recaptcha

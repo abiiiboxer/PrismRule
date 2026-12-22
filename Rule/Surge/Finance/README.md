@@ -1,8 +1,8 @@
 # Finance
 
 - **策略组**：`金融交易`
-- **规则总数**：801 条
-- **更新时间**：2026-12-20 04:38:36 UTC
+- **规则总数**：799 条
+- **更新时间**：2026-12-22 02:08:50 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Finance/Finance.list
 
 ## Surge 配置
@@ -17,14 +17,14 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Fin
 |---|---:|
 | DOMAIN | 11 |
 | DOMAIN-KEYWORD | 68 |
-| DOMAIN-SUFFIX | 718 |
+| DOMAIN-SUFFIX | 716 |
 | PROCESS-NAME | 3 |
 | USER-AGENT | 1 |
-| **TOTAL** | **801** |
+| **TOTAL** | **799** |
 
 ## 来源列表
 
 - [PayPal](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/PayPal/PayPal.list)
 - [Crypto](https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/Crypto/Crypto.list)
 
-> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **144** 条规则。
+> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **142** 条规则。
