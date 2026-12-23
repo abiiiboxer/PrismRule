@@ -1,3 +1,159 @@
 # 规则变更日志
 
 记录每次自动更新与手动增删的具体规则变动（北京时间 UTC+8，仅保留最近 60 次记录）。
+
+## 2026-12-23 22:49 (UTC+8)
+
+### AI (人工智能) [+8 / -324]
+
+- `+ DOMAIN-SUFFIX,happyhorse.com`
+- `+ DOMAIN-SUFFIX,happywan.com`
+- `+ DOMAIN-SUFFIX,magnific.ai`
+- `+ DOMAIN-SUFFIX,notegpt.jp`
+- `+ DOMAIN-SUFFIX,senseavatar.ai`
+- `+ DOMAIN,clawhub.com`
+- `+ DOMAIN,mirror-cn.clawhub.com`
+- `+ DOMAIN,www.clawhub.com`
+- `- DOMAIN-SUFFIX,abtestvm-sg.bytedance.com`
+- `- DOMAIN-SUFFIX,antafu.com`
+- `- DOMAIN-SUFFIX,antaq.com`
+- `- DOMAIN-SUFFIX,anthropic.com.cn`
+- `- DOMAIN-SUFFIX,aorizon.cn`
+- `- DOMAIN-SUFFIX,ap-northeast-1.maas.aliyuncs.com`
+- `- DOMAIN-SUFFIX,ap-southeast-1.maas.aliyuncs.com`
+- `- DOMAIN-SUFFIX,api-building.fun`
+- `- DOMAIN-SUFFIX,apps.mzstatic.com`
+- `- DOMAIN-SUFFIX,askdiandian.com`
+- `- DOMAIN-SUFFIX,baichuan-ai.com`
+- `- DOMAIN-SUFFIX,bigmodel.cn`
+- `- DOMAIN-SUFFIX,building.fun`
+- `- DOMAIN-SUFFIX,butterfly-static.cn`
+- `- DOMAIN-SUFFIX,butterflyai.cn`
+- `- DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com`
+- `- DOMAIN-SUFFIX,byteoversea.com`
+- `- DOMAIN-SUFFIX,chatglm.cn`
+- `- DOMAIN-SUFFIX,chatterfly.cn`
+- `- DOMAIN-SUFFIX,cici.com`
+- `- DOMAIN-SUFFIX,ciciai.com`
+- `- DOMAIN-SUFFIX,ciciaicdn.com`
+- `- DOMAIN-SUFFIX,clawhub-mirror.com`
+- `- DOMAIN-SUFFIX,cn-beijing.maas.aliyuncs.com`
+- `- DOMAIN-SUFFIX,cn-hongkong.maas.aliyuncs.com`
+- `- DOMAIN-SUFFIX,codebuddy.ai`
+- `- DOMAIN-SUFFIX,codebuddy.cn`
+- `- DOMAIN-SUFFIX,coze-dns-01.com`
+- `- DOMAIN-SUFFIX,coze.cn`
+- `- DOMAIN-SUFFIX,coze.com`
+- `- DOMAIN-SUFFIX,coze.email`
+- `- DOMAIN-SUFFIX,coze.site`
+- `- DOMAIN-SUFFIX,cozeapp.net`
+- `- DOMAIN-SUFFIX,cozebaas.cn`
+- `- DOMAIN-SUFFIX,cozebuild.com`
+- `- DOMAIN-SUFFIX,cozecdn.com`
+- `- DOMAIN-SUFFIX,cozedeploy.com`
+- `- DOMAIN-SUFFIX,cozefn.cn`
+- `- DOMAIN-SUFFIX,cozeide.cn`
+- `- DOMAIN-SUFFIX,cozesdk.com`
+- `- DOMAIN-SUFFIX,cozetest.cn`
+- `- DOMAIN-SUFFIX,cozetest2.cn`
+- `- DOMAIN-SUFFIX,cozetest3.cn`
+- `- DOMAIN-SUFFIX,cueme.cn`
+- `- DOMAIN-SUFFIX,dbbuilding.fun`
+- `- DOMAIN-SUFFIX,deepseek.com`
+- `- DOMAIN-SUFFIX,deepseeksvc.com`
+- `- DOMAIN-SUFFIX,dola.com`
+- `- DOMAIN-SUFFIX,doubao-dev.com`
+- `- DOMAIN-SUFFIX,doubao.com`
+- *... 其余删除 274 条省略（完整记录见对应 Git Commit）*
+
+### Proxy (节点选择) [+0 / -3]
+
+- `- DOMAIN-SUFFIX,lastfm.cn`
+- `- DOMAIN-SUFFIX,ubuntu.org.cn`
+- `- DOMAIN-SUFFIX,wanfangdata.com.cn`
+
+### GlobalMedia (环球影视) [+0 / -50]
+
+- `- DOMAIN-SUFFIX,a2z.org.cn`
+- `- DOMAIN-SUFFIX,aboutamazon.cn`
+- `- DOMAIN-SUFFIX,alexafund.cn`
+- `- DOMAIN-SUFFIX,alexafund.com.cn`
+- `- DOMAIN-SUFFIX,amazon.cn`
+- `- DOMAIN-SUFFIX,amazonaws.cn`
+- `- DOMAIN-SUFFIX,amazonaws.com.cn`
+- `- DOMAIN-SUFFIX,amazonbusiness.cn`
+- `- DOMAIN-SUFFIX,amazonbusiness.com.cn`
+- `- DOMAIN-SUFFIX,amazonchoice.cn`
+- `- DOMAIN-SUFFIX,amazonchoice.com.cn`
+- `- DOMAIN-SUFFIX,amazonchoices.cn`
+- `- DOMAIN-SUFFIX,amazonchoices.com.cn`
+- `- DOMAIN-SUFFIX,amazoninspire.cn`
+- `- DOMAIN-SUFFIX,amazoninspire.com.cn`
+- `- DOMAIN-SUFFIX,amazonlaunchpad.cn`
+- `- DOMAIN-SUFFIX,amazonlaunchpad.com.cn`
+- `- DOMAIN-SUFFIX,amazonlending.com.cn`
+- `- DOMAIN-SUFFIX,amazonnow.cn`
+- `- DOMAIN-SUFFIX,amazonnow.com.cn`
+- `- DOMAIN-SUFFIX,amazonprimevideo.cn`
+- `- DOMAIN-SUFFIX,amazonprimevideo.com.cn`
+- `- DOMAIN-SUFFIX,amazonwebservices.cn`
+- `- DOMAIN-SUFFIX,amazonwebservices.com.cn`
+- `- DOMAIN-SUFFIX,amazonworkdocs.cn`
+- `- DOMAIN-SUFFIX,amazonworkdocs.com.cn`
+- `- DOMAIN-SUFFIX,amzndns-cn.cn`
+- `- DOMAIN-SUFFIX,asfiovnxocqpcry.com.cn`
+- `- DOMAIN-SUFFIX,assoc-amazon.cn`
+- `- DOMAIN-SUFFIX,aws-border.cn`
+- `- DOMAIN-SUFFIX,aws-icp-domain-manager.cn`
+- `- DOMAIN-SUFFIX,awsapps.cn`
+- `- DOMAIN-SUFFIX,awsapps.com.cn`
+- `- DOMAIN-SUFFIX,awsstatic.cn`
+- `- DOMAIN-SUFFIX,cloudfront-test.cn`
+- `- DOMAIN-SUFFIX,cloudfront.cn`
+- `- DOMAIN-SUFFIX,kindle.cn`
+- `- DOMAIN-SUFFIX,kindleoasis.cn`
+- `- DOMAIN-SUFFIX,kindleoasis.com.cn`
+- `- DOMAIN-SUFFIX,nwcdcloud.cn`
+- `- DOMAIN-SUFFIX,nwcdcloud.com.cn`
+- `- DOMAIN-SUFFIX,nwcddns.cn`
+- `- DOMAIN-SUFFIX,nwcdinfosec.cn`
+- `- DOMAIN-SUFFIX,primeday.cn`
+- `- DOMAIN-SUFFIX,primeday.com.cn`
+- `- DOMAIN-SUFFIX,route53.cn`
+- `- DOMAIN-SUFFIX,sagemaker.com.cn`
+- `- DOMAIN-SUFFIX,tvbc.com.cn`
+- `- DOMAIN-SUFFIX,yamaxun.cn`
+- `- DOMAIN-SUFFIX,z.cn`
+
+### YouTube (油管视频) [+0 / -1]
+
+- `- DOMAIN-SUFFIX,ggpht.cn`
+
+### Google (谷歌服务) [+0 / -9]
+
+- `- DOMAIN-SUFFIX,doubleclick.cn`
+- `- DOMAIN-SUFFIX,g.cn`
+- `- DOMAIN-SUFFIX,gkecnapps.cn`
+- `- DOMAIN-SUFFIX,google.cn`
+- `- DOMAIN-SUFFIX,googleadsserving.cn`
+- `- DOMAIN-SUFFIX,googleapis.cn`
+- `- DOMAIN-SUFFIX,googlecnapps.cn`
+- `- DOMAIN-SUFFIX,gstatic.cn`
+- `- DOMAIN-SUFFIX,gstaticcnapps.cn`
+
+### Finance (金融交易) [+0 / -14]
+
+- `- DOMAIN-SUFFIX,anfutong.cn`
+- `- DOMAIN-SUFFIX,anfutong.com.cn`
+- `- DOMAIN-SUFFIX,beibao.cn`
+- `- DOMAIN-SUFFIX,beibao.com.cn`
+- `- DOMAIN-SUFFIX,ethereum.cn`
+- `- DOMAIN-SUFFIX,paypal.com.cn`
+- `- DOMAIN-SUFFIX,paypal.net.cn`
+- `- DOMAIN-SUFFIX,paypal.org.cn`
+- `- DOMAIN-SUFFIX,paypalcommunity.cn`
+- `- DOMAIN-SUFFIX,paypalhere.cn`
+- `- DOMAIN-SUFFIX,paypalhere.com.cn`
+- `- DOMAIN-SUFFIX,xn--bnq297cix3a.cn`
+- `- DOMAIN-SUFFIX,xoom.net.cn`
+- `- DOMAIN-SUFFIX,易付通.cn`

@@ -2,8 +2,8 @@
 
 - **策略组**：`环球影视`
 - **Behavior**：`classical`
-- **规则总数**：2640 条
-- **更新时间**：2026-12-23 00:28:52 UTC
+- **规则总数**：2590 条
+- **更新时间**：2026-12-23 14:49:30 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/GlobalMedia/GlobalMedia.yaml
 
 ## Clash / Mihomo 配置
@@ -27,12 +27,12 @@ rules:
 |---|---:|
 | DOMAIN | 74 |
 | DOMAIN-KEYWORD | 13 |
-| DOMAIN-SUFFIX | 922 |
+| DOMAIN-SUFFIX | 872 |
 | DOMAIN-WILDCARD | 6 |
 | IP-CIDR | 1415 |
 | IP-CIDR6 | 199 |
 | PROCESS-NAME | 11 |
-| **TOTAL** | **2640** |
+| **TOTAL** | **2590** |
 
 > 已自动过滤 Clash/Mihomo rule-provider 不支持的 Surge 专属规则（USER-AGENT / URL-REGEX / 复合 OR）共 **25** 条。
 

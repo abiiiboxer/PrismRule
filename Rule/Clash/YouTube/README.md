@@ -2,8 +2,8 @@
 
 - **策略组**：`油管视频`
 - **Behavior**：`classical`
-- **规则总数**：189 条
-- **更新时间**：2026-12-23 00:28:52 UTC
+- **规则总数**：188 条
+- **更新时间**：2026-12-23 14:49:30 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/YouTube/YouTube.yaml
 
 ## Clash / Mihomo 配置
@@ -27,11 +27,11 @@ rules:
 |---|---:|
 | DOMAIN | 2 |
 | DOMAIN-KEYWORD | 1 |
-| DOMAIN-SUFFIX | 180 |
+| DOMAIN-SUFFIX | 179 |
 | DOMAIN-WILDCARD | 3 |
 | IP-CIDR | 2 |
 | IP-CIDR6 | 1 |
-| **TOTAL** | **189** |
+| **TOTAL** | **188** |
 
 > 已自动过滤 Clash/Mihomo rule-provider 不支持的 Surge 专属规则（USER-AGENT / URL-REGEX / 复合 OR）共 **7** 条。
 

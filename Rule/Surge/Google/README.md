@@ -1,8 +1,8 @@
 # Google
 
 - **策略组**：`谷歌服务`
-- **规则总数**：851 条
-- **更新时间**：2026-12-23 00:28:52 UTC
+- **规则总数**：842 条
+- **更新时间**：2026-12-23 14:49:30 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list
 
 ## Surge 配置
@@ -17,12 +17,12 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Goo
 |---|---:|
 | DOMAIN | 28 |
 | DOMAIN-KEYWORD | 8 |
-| DOMAIN-SUFFIX | 775 |
+| DOMAIN-SUFFIX | 766 |
 | IP-CIDR | 28 |
 | PROCESS-NAME | 8 |
 | URL-REGEX | 1 |
 | USER-AGENT | 3 |
-| **TOTAL** | **851** |
+| **TOTAL** | **842** |
 
 ## 来源列表
 

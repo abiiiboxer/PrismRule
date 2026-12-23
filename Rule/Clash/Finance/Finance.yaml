@@ -1,12 +1,12 @@
 # NAME: Finance
 # POLICY: 金融交易
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 00:28:52 UTC
+# UPDATED: 2026-12-23 14:49:30 UTC
 # DOMAIN: 11
 # DOMAIN-KEYWORD: 68
-# DOMAIN-SUFFIX: 716
+# DOMAIN-SUFFIX: 702
 # PROCESS-NAME: 3
-# TOTAL: 798
+# TOTAL: 784
 payload:
   - DOMAIN,ans-stats.decent.land
   - DOMAIN,bybit-exchange.github.io
@@ -40,9 +40,7 @@ payload:
   - DOMAIN-SUFFIX,airdrop.sns.id
   - DOMAIN-SUFFIX,alphafi.xyz
   - DOMAIN-SUFFIX,altcoinsbox.com
-  - DOMAIN-SUFFIX,anfutong.cn
   - DOMAIN-SUFFIX,anfutong.com
-  - DOMAIN-SUFFIX,anfutong.com.cn
   - DOMAIN-SUFFIX,ao-testnet.xyz
   - DOMAIN-SUFFIX,appsflayer.com
   - DOMAIN-SUFFIX,apy999.com
@@ -56,9 +54,7 @@ payload:
   - DOMAIN-SUFFIX,b2d8207c-e08a-45cd-bc97-268da85016d2-addfd325e6e3.cdn.forter.com
   - DOMAIN-SUFFIX,base.org
   - DOMAIN-SUFFIX,bb-os.com
-  - DOMAIN-SUFFIX,beibao.cn
   - DOMAIN-SUFFIX,beibao.com
-  - DOMAIN-SUFFIX,beibao.com.cn
   - DOMAIN-SUFFIX,bestchange.com
   - DOMAIN-SUFFIX,bestchange.net
   - DOMAIN-SUFFIX,bestchange.ru
@@ -277,7 +273,6 @@ payload:
   - DOMAIN-SUFFIX,eospark.com
   - DOMAIN-SUFFIX,eostracker.io
   - DOMAIN-SUFFIX,ethereum-magicians.org
-  - DOMAIN-SUFFIX,ethereum.cn
   - DOMAIN-SUFFIX,ethereum.foundation
   - DOMAIN-SUFFIX,ethereum.org
   - DOMAIN-SUFFIX,ethereum.stackexchange.com
@@ -543,21 +538,17 @@ payload:
   - DOMAIN-SUFFIX,paypal-viewpoints.net
   - DOMAIN-SUFFIX,paypal.ca
   - DOMAIN-SUFFIX,paypal.com
-  - DOMAIN-SUFFIX,paypal.com.cn
   - DOMAIN-SUFFIX,paypal.com.hk
   - DOMAIN-SUFFIX,paypal.com.sg
   - DOMAIN-SUFFIX,paypal.hk
   - DOMAIN-SUFFIX,paypal.info
   - DOMAIN-SUFFIX,paypal.jp
   - DOMAIN-SUFFIX,paypal.me
-  - DOMAIN-SUFFIX,paypal.net.cn
-  - DOMAIN-SUFFIX,paypal.org.cn
   - DOMAIN-SUFFIX,paypal.so
   - DOMAIN-SUFFIX,paypal.us
   - DOMAIN-SUFFIX,paypalbeacon.com
   - DOMAIN-SUFFIX,paypalbenefits.com
   - DOMAIN-SUFFIX,paypalbrasil.com
-  - DOMAIN-SUFFIX,paypalcommunity.cn
   - DOMAIN-SUFFIX,paypalcommunity.com
   - DOMAIN-SUFFIX,paypalcommunity.net
   - DOMAIN-SUFFIX,paypalcommunity.org
@@ -565,9 +556,7 @@ payload:
   - DOMAIN-SUFFIX,paypalcredit.com
   - DOMAIN-SUFFIX,paypalcreditcard.com
   - DOMAIN-SUFFIX,paypalgivingfund.org
-  - DOMAIN-SUFFIX,paypalhere.cn
   - DOMAIN-SUFFIX,paypalhere.com
-  - DOMAIN-SUFFIX,paypalhere.com.cn
   - DOMAIN-SUFFIX,paypalhere.info
   - DOMAIN-SUFFIX,paypalhere.net
   - DOMAIN-SUFFIX,paypalhere.org
@@ -719,11 +708,9 @@ payload:
   - DOMAIN-SUFFIX,XAl.space
   - DOMAIN-SUFFIX,xhpjc6-cdn-settings.appsflyersdk.com
   - DOMAIN-SUFFIX,xlayer.tech
-  - DOMAIN-SUFFIX,xn--bnq297cix3a.cn
   - DOMAIN-SUFFIX,xoom-experience.com
   - DOMAIN-SUFFIX,xoom.com
   - DOMAIN-SUFFIX,xoom.io
-  - DOMAIN-SUFFIX,xoom.net.cn
   - DOMAIN-SUFFIX,xoom.us
   - DOMAIN-SUFFIX,xoomcom.com
   - DOMAIN-SUFFIX,zapper.fi
@@ -734,7 +721,6 @@ payload:
   - DOMAIN-SUFFIX,zklighter.elliot.ai
   - DOMAIN-SUFFIX,zkscan.io
   - DOMAIN-SUFFIX,zksync.io
-  - DOMAIN-SUFFIX,易付通.cn
   - DOMAIN-KEYWORD,arweave
   - DOMAIN-KEYWORD,binance
   - DOMAIN-KEYWORD,bitcoin

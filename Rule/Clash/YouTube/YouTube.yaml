@@ -1,18 +1,17 @@
 # NAME: YouTube
 # POLICY: 油管视频
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 00:28:52 UTC
+# UPDATED: 2026-12-23 14:49:30 UTC
 # DOMAIN: 2
 # DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 180
+# DOMAIN-SUFFIX: 179
 # DOMAIN-WILDCARD: 3
 # IP-CIDR: 2
 # IP-CIDR6: 1
-# TOTAL: 189
+# TOTAL: 188
 payload:
   - DOMAIN,music.youtube.com
   - DOMAIN,yt3.googleusercontent.com
-  - DOMAIN-SUFFIX,ggpht.cn
   - DOMAIN-SUFFIX,ggpht.com
   - DOMAIN-SUFFIX,googlevideo.com
   - DOMAIN-SUFFIX,gvt1.com

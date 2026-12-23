@@ -1,8 +1,8 @@
 # Finance
 
 - **策略组**：`金融交易`
-- **规则总数**：799 条
-- **更新时间**：2026-12-23 00:28:52 UTC
+- **规则总数**：785 条
+- **更新时间**：2026-12-23 14:49:30 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Finance/Finance.list
 
 ## Surge 配置
@@ -17,10 +17,10 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Fin
 |---|---:|
 | DOMAIN | 11 |
 | DOMAIN-KEYWORD | 68 |
-| DOMAIN-SUFFIX | 716 |
+| DOMAIN-SUFFIX | 702 |
 | PROCESS-NAME | 3 |
 | USER-AGENT | 1 |
-| **TOTAL** | **799** |
+| **TOTAL** | **785** |
 
 ## 来源列表
 

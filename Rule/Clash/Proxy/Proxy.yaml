@@ -1,13 +1,13 @@
 # NAME: Proxy
 # POLICY: 节点选择
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 00:28:52 UTC
+# UPDATED: 2026-12-23 14:49:30 UTC
 # DOMAIN: 13
 # DOMAIN-KEYWORD: 13
-# DOMAIN-SUFFIX: 1064
+# DOMAIN-SUFFIX: 1061
 # IP-ASN: 1
 # IP-CIDR: 40
-# TOTAL: 1131
+# TOTAL: 1128
 payload:
   - DOMAIN,account.roon.app
   - DOMAIN,bits.roonlabs.net
@@ -699,7 +699,6 @@ payload:
   - DOMAIN-SUFFIX,kuke.com
   - DOMAIN-SUFFIX,kwcnn.tk
   - DOMAIN-SUFFIX,last.fm
-  - DOMAIN-SUFFIX,lastfm.cn
   - DOMAIN-SUFFIX,lastfm.de
   - DOMAIN-SUFFIX,lastfm.es
   - DOMAIN-SUFFIX,lastfm.eu
@@ -985,7 +984,6 @@ payload:
   - DOMAIN-SUFFIX,ubuntu.lv
   - DOMAIN-SUFFIX,ubuntu.net
   - DOMAIN-SUFFIX,ubuntu.or.kr
-  - DOMAIN-SUFFIX,ubuntu.org.cn
   - DOMAIN-SUFFIX,ubuntu.pl
   - DOMAIN-SUFFIX,ubuntu.ro
   - DOMAIN-SUFFIX,ubuntu.ru
@@ -1021,7 +1019,6 @@ payload:
   - DOMAIN-SUFFIX,w.wiki
   - DOMAIN-SUFFIX,wa.me
   - DOMAIN-SUFFIX,wanfangdata.com
-  - DOMAIN-SUFFIX,wanfangdata.com.cn
   - DOMAIN-SUFFIX,watchanimeattheoffice.com
   - DOMAIN-SUFFIX,web-instagram.net
   - DOMAIN-SUFFIX,webofknowledge.com

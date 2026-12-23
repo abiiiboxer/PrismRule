@@ -1,8 +1,8 @@
 # GlobalMedia
 
 - **策略组**：`环球影视`
-- **规则总数**：2665 条
-- **更新时间**：2026-12-23 00:28:52 UTC
+- **规则总数**：2615 条
+- **更新时间**：2026-12-23 14:49:30 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/GlobalMedia/GlobalMedia.list
 
 ## Surge 配置
@@ -17,14 +17,14 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Glo
 |---|---:|
 | DOMAIN | 74 |
 | DOMAIN-KEYWORD | 13 |
-| DOMAIN-SUFFIX | 922 |
+| DOMAIN-SUFFIX | 872 |
 | DOMAIN-WILDCARD | 6 |
 | IP-CIDR | 1415 |
 | IP-CIDR6 | 199 |
 | PROCESS-NAME | 11 |
 | URL-REGEX | 2 |
 | USER-AGENT | 23 |
-| **TOTAL** | **2665** |
+| **TOTAL** | **2615** |
 
 ## 来源列表
 
