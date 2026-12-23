@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'Custom/**'
+      - 'Scripts/build.ps1'
       - 'sources.txt'
   schedule:
     # 每天北京时间 04:17 (UTC 20:17, 避开整点高峰) 自动更新

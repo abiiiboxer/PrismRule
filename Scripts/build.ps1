@@ -446,6 +446,58 @@ foreach ($g in $ordered) {
     if ($removed.Count) { $subDetails[$g.Name] = $removed }
 }
 
+# ---------------------------------------------------------------- 5.5 过滤纯代理规则集中混入的国内域名 (手动 Custom 新增规则不受限制)
+$cnDomSet = New-Object 'System.Collections.Generic.HashSet[string]'
+$cnSufSet = New-Object 'System.Collections.Generic.HashSet[string]'
+foreach ($cnName in @('China', 'DouYin', 'ChinaMax_Domain')) {
+    if (-not $groups.ContainsKey($cnName)) { continue }
+    foreach ($r in $groups[$cnName].Out) {
+        if ($r.Type -eq 'DOMAIN') { [void]$cnDomSet.Add($r.Val) }
+        elseif ($r.Type -eq 'DOMAIN-SUFFIX') { [void]$cnSufSet.Add($r.Val) }
+    }
+}
+$manualKeyMap = @{}
+foreach ($cs in $customSummary) {
+    $ks = New-Object 'System.Collections.Generic.HashSet[string]'
+    foreach ($rawAdd in $cs.Added) {
+        $pr = Parse-RuleLine $rawAdd $cs.Type
+        if ($pr) { [void]$ks.Add($pr.Key) }
+    }
+    $manualKeyMap[$cs.Name] = $ks
+}
+$stripCnFull = @('AI')
+$stripCnTld  = @('Proxy', 'Google', 'GlobalMedia', 'Music', 'Telegram', 'YouTube', 'Finance')
+foreach ($g in $ordered) {
+    $modeFull = $stripCnFull -contains $g.Name
+    $modeTld  = $stripCnTld -contains $g.Name
+    if (-not $modeFull -and -not $modeTld) { continue }
+    $mKeys = if ($manualKeyMap.ContainsKey($g.Name)) { $manualKeyMap[$g.Name] } else { $null }
+    $kept = New-Object System.Collections.Generic.List[object]
+    foreach ($r in $g.Out) {
+        if ($mKeys -and $mKeys.Contains($r.Key)) { $kept.Add($r); continue }
+        if ($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') {
+            $d = $r.Val
+            $isCn = ($d -match '\.(cn|xn--fiqs8s)$')
+            if (-not $isCn -and $modeFull) {
+                if ($cnDomSet.Contains($d)) {
+                    $isCn = $true
+                } else {
+                    $x = $d
+                    while ($x) {
+                        if ($cnSufSet.Contains($x)) { $isCn = $true; break }
+                        $dot = $x.IndexOf('.')
+                        if ($dot -lt 0) { break }
+                        $x = $x.Substring($dot + 1)
+                    }
+                }
+            }
+            if ($isCn) { continue }
+        }
+        $kept.Add($r)
+    }
+    $g.Out = $kept
+}
+
 # ---------------------------------------------------------------- 6. write rule/Surge/<Name>/<Name>.list + README.md
 # 仅在内容真正变化(忽略纯时间戳行)时才写入文件, 避免未变动的规则集被刷新时间戳污染 git diff
 function Write-IfChanged([string]$path, [string]$newText) {

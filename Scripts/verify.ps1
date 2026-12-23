@@ -44,8 +44,8 @@ foreach ($name in $expected) {
     $ErrorActionPreference = $oldEap
     if ($gitCode -eq 0 -and $prev) {
         $prevCount = @($prev | Where-Object { $_ -and -not $_.StartsWith('#') }).Count
-        if ($prevCount -ge 20 -and $sCount -lt [math]::Floor($prevCount * 0.7)) {
-            $errors.Add("规则集 $name 条数异常暴跌: $prevCount -> $sCount (跌幅超过 30%)")
+        if ($prevCount -ge 20 -and $sCount -lt [math]::Floor($prevCount * 0.6)) {
+            $errors.Add("规则集 $name 条数异常暴跌: $prevCount -> $sCount (跌幅超过 40%)")
         }
     }
 }
