@@ -447,9 +447,28 @@ foreach ($g in $ordered) {
 }
 
 # ---------------------------------------------------------------- 6. write rule/Surge/<Name>/<Name>.list + README.md
-Get-ChildItem $outDir -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
-$stamp = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss') + ' UTC'
+# 仅在内容真正变化(忽略纯时间戳行)时才写入文件, 避免未变动的规则集被刷新时间戳污染 git diff
+function Write-IfChanged([string]$path, [string]$newText) {
+    $normNew = $newText.Replace("`r`n", "`n")
+    if (Test-Path $path) {
+        $normOld = [IO.File]::ReadAllText($path, $utf8).Replace("`r`n", "`n")
+        $stripOld = ([regex]::Replace($normOld, '(?m)^(# UPDATED:|生成时间:|- \*\*更新时间\*\*：).*$', ''))
+        $stripNew = ([regex]::Replace($normNew, '(?m)^(# UPDATED:|生成时间:|- \*\*更新时间\*\*：).*$', ''))
+        if ($stripOld -eq $stripNew) { return $false }
+    }
+    [IO.File]::WriteAllText($path, $normNew, $utf8)
+    return $true
+}
+
+$hostedNames = New-Object 'System.Collections.Generic.HashSet[string]'
+foreach ($g in $ordered) { if (-not $g.External) { [void]$hostedNames.Add($g.Name) } }
+foreach ($d in (Get-ChildItem $outDir -Directory -ErrorAction SilentlyContinue)) {
+    if (-not $hostedNames.Contains($d.Name)) { Remove-Item $d.FullName -Recurse -Force }
+}
+$stamp   = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss') + ' UTC'
+$stampCN = (Get-Date).ToUniversalTime().AddHours(8).ToString('yyyy-MM-dd HH:mm') + ' (UTC+8)'
 $repoBlob = ($RepoRaw -replace '^https://raw\.githubusercontent\.com/([^/]+/[^/]+)/(.+)$', 'https://github.com/$1/tree/$2')
+$changelogEntries = New-Object System.Collections.Generic.List[object]
 foreach ($g in $ordered) {
     if ($g.External) { continue }   # 外部仓库保持原链接, 不复制到本库
     $isDS = ($g.Type -eq 'DOMAIN-SET')
@@ -469,14 +488,43 @@ foreach ($g in $ordered) {
     foreach ($tk in ($typeCounts.Keys | Sort-Object)) { [void]$sb.AppendLine("# ${tk}: $($typeCounts[$tk])") }
     [void]$sb.AppendLine("# TOTAL: $($g.Out.Count)")
     foreach ($e in $g.Members) { [void]$sb.AppendLine("# SOURCE: $($e.Url)") }
+    $newRuleLines = New-Object System.Collections.Generic.List[string]
     if ($isDS) {
-        foreach ($r in $g.Out) { if ($r.Type -eq 'DOMAIN-SUFFIX') { [void]$sb.AppendLine('.' + $r.Val) } else { [void]$sb.AppendLine($r.Val) } }
+        foreach ($r in $g.Out) {
+            $rlOut = if ($r.Type -eq 'DOMAIN-SUFFIX') { '.' + $r.Val } else { $r.Val }
+            $newRuleLines.Add($rlOut)
+            [void]$sb.AppendLine($rlOut)
+        }
     } else {
         $typeOrd = @{ 'DOMAIN' = 0; 'DOMAIN-SUFFIX' = 1; 'DOMAIN-KEYWORD' = 2; 'DOMAIN-WILDCARD' = 3 }
         $sorted = $g.Out | Sort-Object @{ e = { if ($typeOrd.ContainsKey($_.Type)) { $typeOrd[$_.Type] } elseif ($_.Type -match '^IP') { 9 } else { 5 } } }, @{ e = { $_.Type } }, @{ e = { $_.Text } }
-        foreach ($r in $sorted) { [void]$sb.AppendLine($r.Text) }
+        foreach ($r in $sorted) {
+            $newRuleLines.Add($r.Text)
+            [void]$sb.AppendLine($r.Text)
+        }
     }
-    [IO.File]::WriteAllText((Join-Path $gDir "$($g.Name).list"), $sb.ToString().Replace("`r`n", "`n"), $utf8)
+    $sListPath = Join-Path $gDir "$($g.Name).list"
+    # 记录本次规则增删明细 (与磁盘旧文件对比)
+    $oldSet = New-Object 'System.Collections.Generic.HashSet[string]'
+    if (Test-Path $sListPath) {
+        foreach ($ol in [IO.File]::ReadAllLines($sListPath, $utf8)) {
+            $ot = $ol.Trim()
+            if ($ot -and -not $ot.StartsWith('#')) { [void]$oldSet.Add($ot) }
+        }
+    }
+    $newSet = New-Object 'System.Collections.Generic.HashSet[string]'
+    foreach ($nl in $newRuleLines) { [void]$newSet.Add($nl) }
+    $addedRules   = @($newSet | Where-Object { -not $oldSet.Contains($_) } | Sort-Object)
+    $removedRules = @($oldSet | Where-Object { -not $newSet.Contains($_) } | Sort-Object)
+    if ($addedRules.Count -gt 0 -or $removedRules.Count -gt 0) {
+        $changelogEntries.Add([pscustomobject]@{
+            Name    = $g.Name
+            Policy  = $g.Policy
+            Added   = $addedRules
+            Removed = $removedRules
+        })
+    }
+    [void](Write-IfChanged $sListPath $sb.ToString())
 
     # 每个规则集目录的 README.md
     $rawUrl = "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list"
@@ -505,11 +553,13 @@ foreach ($g in $ordered) {
     if ($g.SubCount -gt 0 -and $subtractFrom.ContainsKey($g.Name)) {
         [void]$rm.AppendLine("`n> 已剔除拆分至其他策略组的子服务规则（$($subtractFrom[$g.Name] -join ' / ')）共 **$($g.SubCount)** 条。")
     }
-    [IO.File]::WriteAllText((Join-Path $gDir 'README.md'), $rm.ToString().Replace("`r`n", "`n"), $utf8)
+    [void](Write-IfChanged (Join-Path $gDir 'README.md') $rm.ToString())
 }
 
 # ---------------------------------------------------------------- 6.5 write Rule/Clash/<Name>/<Name>.yaml + README.md & clash_rule.yaml
-Get-ChildItem $clashOutDir -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+foreach ($d in (Get-ChildItem $clashOutDir -Directory -ErrorAction SilentlyContinue)) {
+    if (-not $hostedNames.Contains($d.Name)) { Remove-Item $d.FullName -Recurse -Force }
+}
 $clashSupported = @('DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'DOMAIN-WILDCARD', 'IP-CIDR', 'IP-CIDR6', 'IP-ASN', 'PROCESS-NAME', 'DST-PORT')
 $clashStats = @{}
 
@@ -571,7 +621,7 @@ foreach ($g in $ordered) {
     foreach ($cr in $cRules) {
         [void]$ysb.AppendLine((Format-YamlItem $cr.Text))
     }
-    [IO.File]::WriteAllText((Join-Path $cDir "$($g.Name).yaml"), $ysb.ToString().Replace("`r`n", "`n"), $utf8)
+    [void](Write-IfChanged (Join-Path $cDir "$($g.Name).yaml") $ysb.ToString())
 
     # 写入 Clash 目录 README.md
     $cRawUrl = "$RepoRaw/Rule/Clash/$($g.Name)/$($g.Name).yaml"
@@ -604,7 +654,7 @@ foreach ($g in $ordered) {
     if ($skipped -gt 0) {
         [void]$crm.AppendLine("> 已自动过滤 Clash/Mihomo rule-provider 不支持的 Surge 专属规则（`USER-AGENT` / `URL-REGEX` / 复合 `OR`）共 **$skipped** 条。`n")
     }
-    [IO.File]::WriteAllText((Join-Path $cDir 'README.md'), $crm.ToString().Replace("`r`n", "`n"), $utf8)
+    [void](Write-IfChanged (Join-Path $cDir 'README.md') $crm.ToString())
 }
 
 # 通用 Fake-IP 跳过 / Real-IP 域名列表 (不含任何机场或私有域名, 供 Clash / Surge / Egern / Loon 模板共用)
@@ -1048,7 +1098,7 @@ $extCount    = @($ordered | Where-Object External).Count
 $countDesc   = if ($extCount -gt 0) { "本库托管 $hostedCount 个 + 外部直链 $extCount 个" } else { "全部 $hostedCount 个均由本库托管并跟随上游自动更新" }
 [void]$rootRm.AppendLine("- 原 $($entries.Count) 个零散规则集按策略组合并精简为 **$($ordered.Count)** 个（$countDesc）。")
 [void]$rootRm.AppendLine("- 三大厂规则（`Apple` / `Microsoft` / `Google`）已自动剔除已拆分的子服务规则（`AppleMusic`、`AppleTV`、`YouTube`、`Gemini`、`Copilot`、`GitHub`、`Xbox`）。")
-[void]$rootRm.AppendLine("- 完整配置模板（位于 [Config/](./Config)）：Surge 见 [surge_rule.conf](./Config/surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./Config/clash_rule.yaml)，Mihomo Smart / FlClash 见 [smartclash_rule.yaml](./Config/smartclash_rule.yaml)，Stash 见 [stash_rule.yaml](./Config/stash_rule.yaml)，Egern 见 [egern_rule.yaml](./Config/egern_rule.yaml)，Loon 见 [loon_rule.conf](./Config/loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)。`n")
+[void]$rootRm.AppendLine("- 完整配置模板（位于 [Config/](./Config)）：Surge 见 [surge_rule.conf](./Config/surge_rule.conf)，Clash / Mihomo 见 [clash_rule.yaml](./Config/clash_rule.yaml)，Mihomo Smart / FlClash 见 [smartclash_rule.yaml](./Config/smartclash_rule.yaml)，Stash 见 [stash_rule.yaml](./Config/stash_rule.yaml)，Egern 见 [egern_rule.yaml](./Config/egern_rule.yaml)，Loon 见 [loon_rule.conf](./Config/loon_rule.conf)，合并明细见 [REPORT.md](./REPORT.md)，自动增删记录见 [CHANGELOG.md](./CHANGELOG.md)。`n")
 [void]$rootRm.AppendLine("## 规则集目录`n")
 [void]$rootRm.AppendLine('| 规则集 | 策略组 | Surge | Clash / Mihomo |')
 [void]$rootRm.AppendLine('|---|---|---|---|')
@@ -1144,6 +1194,41 @@ if ($customSummary.Count -eq 0) {
         [void]$rp.AppendLine("跨组冲突检查：无冲突。`n")
     }
 }
-[IO.File]::WriteAllText((Join-Path $root 'REPORT.md'), $rp.ToString().Replace("`r`n", "`n"), $utf8)
+[void](Write-IfChanged (Join-Path $root 'REPORT.md') $rp.ToString())
+
+# ---------------------------------------------------------------- 8.5 update CHANGELOG.md (按时间倒序追加本次规则增删记录, 仅保留最近 60 次)
+if ($changelogEntries.Count -gt 0) {
+    $clPath = Join-Path $root 'CHANGELOG.md'
+    $clHeader = "# 规则变更日志`n`n记录每次自动更新与手动增删的具体规则变动（北京时间 UTC+8，仅保留最近 60 次记录）。`n"
+    $newBlock = New-Object System.Text.StringBuilder
+    [void]$newBlock.AppendLine("## $stampCN`n")
+    $maxShow = 50
+    foreach ($ce in $changelogEntries) {
+        [void]$newBlock.AppendLine("### $($ce.Name) ($($ce.Policy)) [+$($ce.Added.Count) / -$($ce.Removed.Count)]`n")
+        if ($ce.Added.Count -gt 0) {
+            $showAdd = if ($ce.Added.Count -gt $maxShow) { $ce.Added[0..($maxShow - 1)] } else { $ce.Added }
+            foreach ($a in $showAdd) { [void]$newBlock.AppendLine("- ``+ $a``") }
+            if ($ce.Added.Count -gt $maxShow) { [void]$newBlock.AppendLine("- *... 其余新增 $($ce.Added.Count - $maxShow) 条省略（完整记录见对应 Git Commit）*") }
+        }
+        if ($ce.Removed.Count -gt 0) {
+            $showRem = if ($ce.Removed.Count -gt $maxShow) { $ce.Removed[0..($maxShow - 1)] } else { $ce.Removed }
+            foreach ($rmItem in $showRem) { [void]$newBlock.AppendLine("- ``- $rmItem``") }
+            if ($ce.Removed.Count -gt $maxShow) { [void]$newBlock.AppendLine("- *... 其余删除 $($ce.Removed.Count - $maxShow) 条省略（完整记录见对应 Git Commit）*") }
+        }
+        [void]$newBlock.AppendLine('')
+    }
+    $existingBlocks = @()
+    if (Test-Path $clPath) {
+        $oldCl = [IO.File]::ReadAllText($clPath, $utf8).Replace("`r`n", "`n")
+        $mIdx = $oldCl.IndexOf("`n## ")
+        if ($mIdx -ge 0) {
+            $body = $oldCl.Substring($mIdx + 1).Trim()
+            $existingBlocks = [regex]::Split($body, '(?m)(?=^## )') | Where-Object { $_.Trim() }
+        }
+    }
+    $allBlocks = @($newBlock.ToString().TrimEnd()) + @($existingBlocks | Select-Object -First 59)
+    $finalCl = $clHeader + "`n" + ($allBlocks -join "`n`n") + "`n"
+    [IO.File]::WriteAllText($clPath, $finalCl, $utf8)
+}
 
 Write-Output ("OK: entries={0} -> groups={1} (hosted={2})" -f $entries.Count, $ordered.Count, (@($ordered | Where-Object { -not $_.External }).Count))
