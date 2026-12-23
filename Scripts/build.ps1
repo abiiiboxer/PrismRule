@@ -498,51 +498,67 @@ foreach ($g in $ordered) {
     $g.Out = $kept
 }
 
-# ---------------------------------------------------------------- 5.6 AI 规则集二层判别: 国内 DoH (AliDNS) + 中国大陆 IP 段自动识别国内站
-if (-not $NoDownload -and $groups.ContainsKey('AI')) {
-    $cnIpFile = Join-Path $cache 'china_ip_list.txt'
-    $cnIpOk   = $false
-    foreach ($cnIpUrl in @(
-        'https://raw.githubusercontent.com/17mon/china_ip_list/master/china_ip_list.txt',
-        'https://raw.githubusercontent.com/Hackl0us/GeoIP2-CN/release/CN-ip-cidr.txt'
-    )) {
-        try {
-            Invoke-WebRequest -Uri $cnIpUrl -OutFile $cnIpFile -UseBasicParsing -TimeoutSec 30
-            if ((Test-Path $cnIpFile) -and (Get-Item $cnIpFile).Length -gt 1024) { $cnIpOk = $true; break }
-        } catch {}
+# ---------------------------------------------------------------- 5.6 AI 规则集二层判别: 国内 DoH (AliDNS/DNSPod) + 中国大陆 IP 段自动识别国内站, 并持久化缓存至 Custom/.state/AI.cn_cache.list 防止反复抖动
+if ($groups.ContainsKey('AI')) {
+    $aiGroup   = $groups['AI']
+    $aiManual  = if ($manualKeyMap.ContainsKey('AI')) { $manualKeyMap['AI'] } else { $null }
+    $cnCacheFile = Join-Path $stateDir 'AI.cn_cache.list'
+    $cnDetected  = New-Object 'System.Collections.Generic.HashSet[string]'
+    if (Test-Path $cnCacheFile) {
+        foreach ($cl in [IO.File]::ReadAllLines($cnCacheFile, $utf8)) {
+            $ct = $cl.Trim().ToLower()
+            if ($ct -and -not $ct.StartsWith('#')) { [void]$cnDetected.Add($ct) }
+        }
     }
-    if ($cnIpOk) {
-        # 解析 CN IPv4 CIDR 为有序区间数组, 二分查找 O(log N)
-        $ranges = New-Object System.Collections.Generic.List[object]
-        foreach ($cl in [IO.File]::ReadAllLines($cnIpFile, $utf8)) {
-            $t = $cl.Trim()
-            if ($t -match '^(\d+\.\d+\.\d+\.\d+)/(\d+)$') {
-                $b = ([Net.IPAddress]::Parse($Matches[1])).GetAddressBytes()
-                [Array]::Reverse($b)
-                $ipNum    = [int64][BitConverter]::ToUInt32($b, 0)
-                $bits     = [int]$Matches[2]
-                $hostMask = if ($bits -eq 32) { [int64]0 } else { ([int64]1 -shl (32 - $bits)) - 1 }
-                $mask     = [int64]4294967295 -bxor $hostMask
-                $start    = $ipNum -band $mask
-                $end      = $start -bor $hostMask
-                $ranges.Add([pscustomobject]@{ S = $start; E = $end })
+    # 若用户通过 Custom/AI.list 手动新增了某域名, 则将其从自动国内缓存中移除 (手动优先)
+    $cacheChanged = $false
+    if ($aiManual) {
+        foreach ($r in $aiGroup.Out) {
+            if ($aiManual.Contains($r.Key) -and ($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $cnDetected.Remove($r.Val)) {
+                $cacheChanged = $true
             }
         }
-        $sortedRanges = @($ranges | Sort-Object S)
-        $starts = [int64[]]($sortedRanges | ForEach-Object S)
-        $ends   = [int64[]]($sortedRanges | ForEach-Object E)
-
-        $aiGroup = $groups['AI']
-        $aiManual = if ($manualKeyMap.ContainsKey('AI')) { $manualKeyMap['AI'] } else { $null }
-        $candDoms = New-Object 'System.Collections.Generic.HashSet[string]'
-        foreach ($r in $aiGroup.Out) {
-            if ($aiManual -and $aiManual.Contains($r.Key)) { continue }
-            if ($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') { [void]$candDoms.Add($r.Val) }
+    }
+    if (-not $NoDownload) {
+        $cnIpFile = Join-Path $cache 'china_ip_list.txt'
+        $cnIpOk   = $false
+        foreach ($cnIpUrl in @(
+            'https://raw.githubusercontent.com/17mon/china_ip_list/master/china_ip_list.txt',
+            'https://raw.githubusercontent.com/Hackl0us/GeoIP2-CN/release/CN-ip-cidr.txt'
+        )) {
+            try {
+                Invoke-WebRequest -Uri $cnIpUrl -OutFile $cnIpFile -UseBasicParsing -TimeoutSec 30
+                if ((Test-Path $cnIpFile) -and (Get-Item $cnIpFile).Length -gt 1024) { $cnIpOk = $true; break }
+            } catch {}
         }
+        if ($cnIpOk) {
+            # 解析 CN IPv4 CIDR 为有序区间数组, 二分查找 O(log N)
+            $ranges = New-Object System.Collections.Generic.List[object]
+            foreach ($cl in [IO.File]::ReadAllLines($cnIpFile, $utf8)) {
+                $t = $cl.Trim()
+                if ($t -match '^(\d+\.\d+\.\d+\.\d+)/(\d+)$') {
+                    $b = ([Net.IPAddress]::Parse($Matches[1])).GetAddressBytes()
+                    [Array]::Reverse($b)
+                    $ipNum    = [int64][BitConverter]::ToUInt32($b, 0)
+                    $bits     = [int]$Matches[2]
+                    $hostMask = if ($bits -eq 32) { [int64]0 } else { ([int64]1 -shl (32 - $bits)) - 1 }
+                    $mask     = [int64]4294967295 -bxor $hostMask
+                    $start    = $ipNum -band $mask
+                    $end      = $start -bor $hostMask
+                    $ranges.Add([pscustomobject]@{ S = $start; E = $end })
+                }
+            }
+            $sortedRanges = @($ranges | Sort-Object S)
+            $starts = [int64[]]($sortedRanges | ForEach-Object S)
+            $ends   = [int64[]]($sortedRanges | ForEach-Object E)
 
-        $cnDetected = New-Object 'System.Collections.Generic.HashSet[string]'
-        if ($candDoms.Count -gt 0) {
-            if ($PSVersionTable.PSVersion.Major -ge 7) {
+            $candDoms = New-Object 'System.Collections.Generic.HashSet[string]'
+            foreach ($r in $aiGroup.Out) {
+                if ($aiManual -and $aiManual.Contains($r.Key)) { continue }
+                if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and -not $cnDetected.Contains($r.Val)) { [void]$candDoms.Add($r.Val) }
+            }
+
+            if ($candDoms.Count -gt 0 -and $PSVersionTable.PSVersion.Major -ge 7) {
                 $hits = @($candDoms) | ForEach-Object -Parallel {
                     $dom = $_
                     $sArr = $using:starts
@@ -578,20 +594,27 @@ if (-not $NoDownload -and $groups.ContainsKey('AI')) {
                     }
                     if ($allCn) { return $dom }
                 } -ThrottleLimit 8
-                foreach ($h in $hits) { if ($h) { [void]$cnDetected.Add($h) } }
+                foreach ($h in $hits) { if ($h -and $cnDetected.Add($h)) { $cacheChanged = $true } }
             }
         }
-
+    }
+    if ($cacheChanged) {
+        New-Item -ItemType Directory -Force $stateDir | Out-Null
         if ($cnDetected.Count -gt 0) {
-            $kept2 = New-Object System.Collections.Generic.List[object]
-            foreach ($r in $aiGroup.Out) {
-                if ($aiManual -and $aiManual.Contains($r.Key)) { $kept2.Add($r); continue }
-                if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $cnDetected.Contains($r.Val)) { continue }
-                $kept2.Add($r)
-            }
-            $aiGroup.Out = $kept2
-            Write-Host ("AI GeoIP-CN DoH filter stripped {0} domestic domains." -f $cnDetected.Count)
+            $cOut = @('# 自动识别为中国大陆 IP 的 AI 域名缓存 (永久跳过, 避免重复查询与抖动; 如需恢复请在 Custom/AI.list 手动添加)') + @($cnDetected | Sort-Object)
+            [IO.File]::WriteAllText($cnCacheFile, ($cOut -join "`n") + "`n", $utf8)
+        } elseif (Test-Path $cnCacheFile) { Remove-Item $cnCacheFile -Force }
+    }
+    if ($cnDetected.Count -gt 0) {
+        $kept2 = New-Object System.Collections.Generic.List[object]
+        $strippedCount = 0
+        foreach ($r in $aiGroup.Out) {
+            if ($aiManual -and $aiManual.Contains($r.Key)) { $kept2.Add($r); continue }
+            if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $cnDetected.Contains($r.Val)) { $strippedCount++; continue }
+            $kept2.Add($r)
         }
+        $aiGroup.Out = $kept2
+        if ($strippedCount -gt 0) { Write-Host ("AI GeoIP-CN DoH filter stripped {0} domestic domains (cache size={1})." -f $strippedCount, $cnDetected.Count) }
     }
 }
 
