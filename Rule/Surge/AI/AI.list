@@ -1,16 +1,16 @@
 # NAME: AI
 # POLICY: 人工智能
-# UPDATED: 2026-12-23 15:18:48 UTC
+# UPDATED: 2026-12-23 15:27:30 UTC
 # DOMAIN: 185
 # DOMAIN-KEYWORD: 20
-# DOMAIN-SUFFIX: 402
+# DOMAIN-SUFFIX: 408
 # IP-ASN: 4
 # IP-CIDR: 5
 # IP-CIDR6: 2
 # OR: 1
 # PROCESS-NAME: 24
 # URL-REGEX: 1
-# TOTAL: 644
+# TOTAL: 650
 # SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Claude/Claude.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
@@ -347,6 +347,8 @@ DOMAIN-SUFFIX,fal.ai
 DOMAIN-SUFFIX,fal.media
 DOMAIN-SUFFIX,fal.run
 DOMAIN-SUFFIX,falrun.com
+DOMAIN-SUFFIX,favonis.cloud
+DOMAIN-SUFFIX,favonis.space
 DOMAIN-SUFFIX,fb.com
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,fbpigeon.com
@@ -425,12 +427,14 @@ DOMAIN-SUFFIX,launchdarkly.com
 DOMAIN-SUFFIX,lcicat.org
 DOMAIN-SUFFIX,lcicollections.org
 DOMAIN-SUFFIX,leonardo.ai
+DOMAIN-SUFFIX,libtv.com
 DOMAIN-SUFFIX,liveperson.net
 DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,lmarena.ai
 DOMAIN-SUFFIX,lmstudio.ai
 DOMAIN-SUFFIX,longcat.ai
+DOMAIN-SUFFIX,longcat.com
 DOMAIN-SUFFIX,loudly.com
 DOMAIN-SUFFIX,loudme.ai
 DOMAIN-SUFFIX,lovable.app
@@ -483,6 +487,7 @@ DOMAIN-SUFFIX,oaistatsig.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,observeit.net
 DOMAIN-SUFFIX,oiioii.ai
+DOMAIN-SUFFIX,oiioii.art
 DOMAIN-SUFFIX,oiioii.tv
 DOMAIN-SUFFIX,ollama.com
 DOMAIN-SUFFIX,opal.google
@@ -533,6 +538,7 @@ DOMAIN-SUFFIX,seaart.ai
 DOMAIN-SUFFIX,seaart.me
 DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,segment.io
+DOMAIN-SUFFIX,senseavatar.com
 DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,sider.ai
 DOMAIN-SUFFIX,sillylittleguy.org
@@ -627,26 +633,26 @@ OR,((IP-ASN,14061,no-resolve),(IP-ASN,20473,no-resolve))
 PROCESS-NAME,Antigravity
 PROCESS-NAME,antigravity
 PROCESS-NAME,Antigravity.exe
-PROCESS-NAME,augment
 PROCESS-NAME,Augment
+PROCESS-NAME,augment
 PROCESS-NAME,Augment.exe
-PROCESS-NAME,chatgpt
 PROCESS-NAME,ChatGPT
+PROCESS-NAME,chatgpt
 PROCESS-NAME,ChatGPT.exe
-PROCESS-NAME,claude
 PROCESS-NAME,Claude
-PROCESS-NAME,Claude.exe
+PROCESS-NAME,claude
 PROCESS-NAME,claude.exe
+PROCESS-NAME,Claude.exe
 PROCESS-NAME,Codex
 PROCESS-NAME,codex
-PROCESS-NAME,Codex.exe
 PROCESS-NAME,codex.exe
+PROCESS-NAME,Codex.exe
 PROCESS-NAME,cowork-svc.exe
-PROCESS-NAME,cursor
 PROCESS-NAME,Cursor
+PROCESS-NAME,cursor
 PROCESS-NAME,Cursor.exe
-PROCESS-NAME,windsurf
 PROCESS-NAME,Windsurf
+PROCESS-NAME,windsurf
 PROCESS-NAME,Windsurf.exe
 URL-REGEX,^https?://chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com(?::\d+)?(?:/|$)
 IP-ASN,14061,no-resolve
