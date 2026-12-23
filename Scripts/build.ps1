@@ -503,11 +503,20 @@ if ($groups.ContainsKey('AI')) {
     $aiGroup   = $groups['AI']
     $aiManual  = if ($manualKeyMap.ContainsKey('AI')) { $manualKeyMap['AI'] } else { $null }
     $cnCacheFile = Join-Path $stateDir 'AI.cn_cache.list'
-    $cnDetected  = New-Object 'System.Collections.Generic.HashSet[string]'
+    $cnDetected  = New-Object 'System.Collections.Generic.Dictionary[string,string]'
     if (Test-Path $cnCacheFile) {
         foreach ($cl in [IO.File]::ReadAllLines($cnCacheFile, $utf8)) {
-            $ct = $cl.Trim().ToLower()
-            if ($ct -and -not $ct.StartsWith('#')) { [void]$cnDetected.Add($ct) }
+            $rawTrim = $cl.Trim()
+            if (-not $rawTrim -or $rawTrim.StartsWith('#')) { continue }
+            $hashIdx = $rawTrim.IndexOf('#')
+            if ($hashIdx -ge 0) {
+                $domPart = $rawTrim.Substring(0, $hashIdx).Trim().ToLower()
+                $notePart = $rawTrim.Substring($hashIdx).Trim()
+            } else {
+                $domPart = $rawTrim.ToLower()
+                $notePart = ''
+            }
+            if ($domPart -and -not $cnDetected.ContainsKey($domPart)) { $cnDetected[$domPart] = $notePart }
         }
     }
     # 若用户通过 Custom/AI.list 手动新增了某域名, 则将其从自动国内缓存中移除 (手动优先)
@@ -555,7 +564,7 @@ if ($groups.ContainsKey('AI')) {
             $candDoms = New-Object 'System.Collections.Generic.HashSet[string]'
             foreach ($r in $aiGroup.Out) {
                 if ($aiManual -and $aiManual.Contains($r.Key)) { continue }
-                if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and -not $cnDetected.Contains($r.Val)) { [void]$candDoms.Add($r.Val) }
+                if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and -not $cnDetected.ContainsKey($r.Val)) { [void]$candDoms.Add($r.Val) }
             }
 
             if ($candDoms.Count -gt 0 -and $PSVersionTable.PSVersion.Major -ge 7) {
@@ -592,16 +601,26 @@ if ($groups.ContainsKey('AI')) {
                         }
                         if (-not $inCn) { $allCn = $false; break }
                     }
-                    if ($allCn) { return $dom }
+                    if ($allCn) { return [pscustomobject]@{ Dom = $dom; Ip = $ips[0] } }
                 } -ThrottleLimit 8
-                foreach ($h in $hits) { if ($h -and $cnDetected.Add($h)) { $cacheChanged = $true } }
+                $todayStr = (Get-Date).ToUniversalTime().AddHours(8).ToString('yyyy-MM-dd')
+                foreach ($h in $hits) {
+                    if ($h -and -not $cnDetected.ContainsKey($h.Dom)) {
+                        $cnDetected[$h.Dom] = "# CN IP: $($h.Ip) ($todayStr)"
+                        $cacheChanged = $true
+                    }
+                }
             }
         }
     }
     if ($cacheChanged) {
         New-Item -ItemType Directory -Force $stateDir | Out-Null
         if ($cnDetected.Count -gt 0) {
-            $cOut = @('# 自动识别为中国大陆 IP 的 AI 域名缓存 (永久跳过, 避免重复查询与抖动; 如需恢复请在 Custom/AI.list 手动添加)') + @($cnDetected | Sort-Object)
+            $cOut = @('# 自动识别为中国大陆 IP 的 AI 域名缓存 (永久跳过, 避免重复查询与抖动; 如需恢复请在 Custom/AI.list 手动添加)')
+            foreach ($k in ($cnDetected.Keys | Sort-Object)) {
+                $note = $cnDetected[$k]
+                $cOut += if ($note) { "$k  $note" } else { $k }
+            }
             [IO.File]::WriteAllText($cnCacheFile, ($cOut -join "`n") + "`n", $utf8)
         } elseif (Test-Path $cnCacheFile) { Remove-Item $cnCacheFile -Force }
     }
@@ -610,7 +629,7 @@ if ($groups.ContainsKey('AI')) {
         $strippedCount = 0
         foreach ($r in $aiGroup.Out) {
             if ($aiManual -and $aiManual.Contains($r.Key)) { $kept2.Add($r); continue }
-            if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $cnDetected.Contains($r.Val)) { $strippedCount++; continue }
+            if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $cnDetected.ContainsKey($r.Val)) { $strippedCount++; continue }
             $kept2.Add($r)
         }
         $aiGroup.Out = $kept2

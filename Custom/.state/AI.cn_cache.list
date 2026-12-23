@@ -1,16 +1,16 @@
 # 自动识别为中国大陆 IP 的 AI 域名缓存 (永久跳过, 避免重复查询与抖动; 如需恢复请在 Custom/AI.list 手动添加)
-ai-indeed.com
-appmiaoda.com
-favonis.cloud
-favonis.com
-favonis.space
-libtv.com
-longcat.com
-moyin.com
-nia-teams.com
-oiioii.art
-ppio.com
-senseavatar.ai
-senseavatar.com
-tabbit.com
-token-plan.maas.qianwenaiapi.com
+ai-indeed.com  # 实在智能 (杭州) | 中国大陆 IP (2026-12-23)
+appmiaoda.com  # 百度秒哒 | 中国大陆 IP (2026-12-23)
+favonis.cloud  # Favonis Agent | 中国大陆 IP (2026-12-23)
+favonis.com  # Favonis Agent | 中国大陆 IP (2026-12-23)
+favonis.space  # Favonis Agent | 122.228.243.19 浙江电信 (2026-12-23)
+libtv.com  # LiblibAI LibTV | 39.107.251.202 阿里云北京 (2026-12-23)
+longcat.com  # 美团 LongCat | 103.63.160.127 北京美团 BGP (2026-12-23)
+moyin.com  # 出门问问魔音工坊 | 中国大陆 IP (2026-12-23)
+nia-teams.com  # 国内服务 | 中国大陆 IP (2026-12-23)
+oiioii.art  # OiiOii AI | 118.145.208.30 中国移动北京 (2026-12-23)
+ppio.com  # 派欧云 (上海算力云) | 中国大陆 IP (2026-12-23)
+senseavatar.ai  # 商汤科技如影数字人 | 中国大陆 IP (2026-12-23)
+senseavatar.com  # 商汤科技如影数字人 | 120.55.53.239 阿里云杭州 (2026-12-23)
+tabbit.com  # 国内服务 | 中国大陆 IP (2026-12-23)
+token-plan.maas.qianwenaiapi.com  # 阿里通义千问 MaaS | 中国大陆 IP (2026-12-23)
