@@ -372,7 +372,7 @@ foreach ($g in $ordered) {
     $subKeys = New-Object 'System.Collections.Generic.HashSet[string]'
     $subDoms = New-Object 'System.Collections.Generic.HashSet[string]'
     $subNames = @()
-    if ($subtractFrom.ContainsKey($g.Name)) {
+    if ($subtractFrom.Contains($g.Name)) {
         foreach ($childName in $subtractFrom[$g.Name]) {
             $subNames += $childName.ToLower()
             if (-not $byName.ContainsKey($childName)) { continue }
@@ -751,7 +751,7 @@ foreach ($g in $ordered) {
     if ($g.RefAddCount -gt 0) {
         [void]$rm.AppendLine("`n> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **$($g.RefAddCount)** 条规则。")
     }
-    if ($g.SubCount -gt 0 -and $subtractFrom.ContainsKey($g.Name)) {
+    if ($g.SubCount -gt 0 -and $subtractFrom.Contains($g.Name)) {
         [void]$rm.AppendLine("`n> 已剔除拆分至其他策略组的子服务规则（$($subtractFrom[$g.Name] -join ' / ')）共 **$($g.SubCount)** 条。")
     }
     [void](Write-IfChanged (Join-Path $gDir 'README.md') $rm.ToString())
