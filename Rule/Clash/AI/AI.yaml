@@ -1,15 +1,15 @@
 # NAME: AI
 # POLICY: 人工智能
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 15:44:09 UTC
+# UPDATED: 2026-12-23 15:57:13 UTC
 # DOMAIN: 185
 # DOMAIN-KEYWORD: 20
 # DOMAIN-SUFFIX: 402
-# IP-ASN: 4
+# IP-ASN: 2
 # IP-CIDR: 5
 # IP-CIDR6: 2
 # PROCESS-NAME: 24
-# TOTAL: 642
+# TOTAL: 640
 payload:
   - DOMAIN,7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe
   - DOMAIN,ai-gateway.vercel.sh
@@ -618,19 +618,19 @@ payload:
   - DOMAIN-KEYWORD,sift
   - DOMAIN-KEYWORD,siri
   - DOMAIN-KEYWORD,wrtn
-  - PROCESS-NAME,Antigravity
   - PROCESS-NAME,antigravity
+  - PROCESS-NAME,Antigravity
   - PROCESS-NAME,Antigravity.exe
-  - PROCESS-NAME,augment
   - PROCESS-NAME,Augment
+  - PROCESS-NAME,augment
   - PROCESS-NAME,Augment.exe
   - PROCESS-NAME,chatgpt
   - PROCESS-NAME,ChatGPT
   - PROCESS-NAME,ChatGPT.exe
   - PROCESS-NAME,claude
   - PROCESS-NAME,Claude
-  - PROCESS-NAME,Claude.exe
   - PROCESS-NAME,claude.exe
+  - PROCESS-NAME,Claude.exe
   - PROCESS-NAME,Codex
   - PROCESS-NAME,codex
   - PROCESS-NAME,Codex.exe
@@ -639,11 +639,9 @@ payload:
   - PROCESS-NAME,cursor
   - PROCESS-NAME,Cursor
   - PROCESS-NAME,Cursor.exe
-  - PROCESS-NAME,windsurf
   - PROCESS-NAME,Windsurf
+  - PROCESS-NAME,windsurf
   - PROCESS-NAME,Windsurf.exe
-  - IP-ASN,14061,no-resolve
-  - IP-ASN,20473,no-resolve
   - IP-ASN,399358,no-resolve
   - IP-ASN,401518,no-resolve
   - IP-CIDR,160.79.104.0/21,no-resolve

@@ -8,3 +8,6 @@ DOMAIN,biz.peiyinapp.com
 DOMAIN,token-plan.maas.qwencloudapi.com
 DOMAIN,tokenhub.tencentmaas.com
 DOMAIN,txcdn.peiyinapp.com
+IP-ASN,14061,no-resolve
+IP-ASN,20473,no-resolve
+OR,((IP-ASN,14061,no-resolve),(IP-ASN,20473,no-resolve))

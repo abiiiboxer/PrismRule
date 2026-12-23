@@ -6,6 +6,3 @@
 # DOMAIN-KEYWORD,keyword
 # IP-CIDR,1.2.3.4/32,no-resolve
 # -DOMAIN-SUFFIX,example.com   (前面加减号 = 删除规则, 支持删上游自带规则)
--IP-ASN,14061,no-resolve
--IP-ASN,20473,no-resolve
--OR,((IP-ASN,14061,no-resolve),(IP-ASN,20473,no-resolve))
