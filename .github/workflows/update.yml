@@ -51,7 +51,7 @@ jobs:
             exit 0
           fi
           # 提取本次实际变动的规则集名称写入 commit 标题, 一眼看清更新了哪些 list
-          UPDATED_LISTS=$(git status --porcelain -- Rule/Surge/ | awk '{print $2}' | cut -d'/' -f3 | sort -u | paste -sd ', ' -)
+          UPDATED_LISTS=$(git status --porcelain -- Rule/Surge/ | awk '{print $2}' | cut -d'/' -f3 | sort -u | paste -sd ',' - | sed 's/,/, /g')
           COMMIT_MSG="chore: auto-update rules ($(date -u +'%Y-%m-%d'))"
           if [ -n "$UPDATED_LISTS" ]; then
             COMMIT_MSG="$COMMIT_MSG: $UPDATED_LISTS"
