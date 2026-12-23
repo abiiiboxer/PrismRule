@@ -547,27 +547,37 @@ if (-not $NoDownload -and $groups.ContainsKey('AI')) {
                     $dom = $_
                     $sArr = $using:starts
                     $eArr = $using:ends
-                    try {
-                        $resp = Invoke-RestMethod -Uri ("https://dns.alidns.com/resolve?name=$dom&type=A") -TimeoutSec 5
-                        $ips = @($resp.Answer | Where-Object { $_.type -eq 1 -and $_.data -match '^\d+\.\d+\.\d+\.\d+$' } | ForEach-Object data)
-                        if ($ips.Count -eq 0) { return }
-                        $allCn = $true
-                        foreach ($ipStr in $ips) {
-                            $bytes = ([Net.IPAddress]::Parse($ipStr)).GetAddressBytes()
-                            [Array]::Reverse($bytes)
-                            $val = [int64][BitConverter]::ToUInt32($bytes, 0)
-                            $lo = 0; $hi = $sArr.Length - 1; $inCn = $false
-                            while ($lo -le $hi) {
-                                $mid = [int](($lo + $hi) / 2)
-                                if ($val -lt $sArr[$mid]) { $hi = $mid - 1 }
-                                elseif ($val -gt $eArr[$mid]) { $lo = $mid + 1 }
-                                else { $inCn = $true; break }
+                    $ips = @()
+                    foreach ($ep in @(
+                        "https://dns.alidns.com/resolve?name=$dom&type=A",
+                        "https://dns.alidns.com/resolve?name=$dom&type=A",
+                        "https://doh.pub/resolve?name=$dom&type=A"
+                    )) {
+                        try {
+                            $resp = Invoke-RestMethod -Uri $ep -TimeoutSec 8
+                            if ($resp.Status -eq 0) {
+                                $ips = @($resp.Answer | Where-Object { $_.type -eq 1 -and $_.data -match '^\d+\.\d+\.\d+\.\d+$' } | ForEach-Object data)
+                                break
                             }
-                            if (-not $inCn) { $allCn = $false; break }
+                        } catch { Start-Sleep -Milliseconds 300 }
+                    }
+                    if ($ips.Count -eq 0) { return }
+                    $allCn = $true
+                    foreach ($ipStr in $ips) {
+                        $bytes = ([Net.IPAddress]::Parse($ipStr)).GetAddressBytes()
+                        [Array]::Reverse($bytes)
+                        $val = [int64][BitConverter]::ToUInt32($bytes, 0)
+                        $lo = 0; $hi = $sArr.Length - 1; $inCn = $false
+                        while ($lo -le $hi) {
+                            $mid = [int](($lo + $hi) / 2)
+                            if ($val -lt $sArr[$mid]) { $hi = $mid - 1 }
+                            elseif ($val -gt $eArr[$mid]) { $lo = $mid + 1 }
+                            else { $inCn = $true; break }
                         }
-                        if ($allCn) { return $dom }
-                    } catch {}
-                } -ThrottleLimit 20
+                        if (-not $inCn) { $allCn = $false; break }
+                    }
+                    if ($allCn) { return $dom }
+                } -ThrottleLimit 8
                 foreach ($h in $hits) { if ($h) { [void]$cnDetected.Add($h) } }
             }
         }
