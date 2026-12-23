@@ -2,6 +2,24 @@
 
 记录每次自动更新与手动增删的具体规则变动（北京时间 UTC+8，仅保留最近 60 次记录）。
 
+## 2026-12-23 22:54 (UTC+8)
+
+### AI (人工智能) [+0 / -13]
+
+- `- DOMAIN-SUFFIX,modelscope.com`
+- `- DOMAIN-SUFFIX,peiyine.com`
+- `- DOMAIN-SUFFIX,peiyinshenqi.com`
+- `- DOMAIN-SUFFIX,qwen.com`
+- `- DOMAIN-SUFFIX,siliconflow.com`
+- `- DOMAIN-SUFFIX,stepfun.ai`
+- `- DOMAIN-SUFFIX,vidu.com`
+- `- DOMAIN-SUFFIX,vidu.studio`
+- `- DOMAIN-SUFFIX,vidu.zone`
+- `- DOMAIN,biz.peiyinapp.com`
+- `- DOMAIN,token-plan.maas.qwencloudapi.com`
+- `- DOMAIN,tokenhub.tencentmaas.com`
+- `- DOMAIN,txcdn.peiyinapp.com`
+
 ## 2026-12-23 22:49 (UTC+8)
 
 ### AI (人工智能) [+8 / -324]

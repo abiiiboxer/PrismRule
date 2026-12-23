@@ -1,16 +1,16 @@
 # NAME: AI
 # POLICY: 人工智能
-# UPDATED: 2026-12-23 14:49:30 UTC
-# DOMAIN: 190
+# UPDATED: 2026-12-23 14:54:16 UTC
+# DOMAIN: 186
 # DOMAIN-KEYWORD: 20
-# DOMAIN-SUFFIX: 422
+# DOMAIN-SUFFIX: 413
 # IP-ASN: 4
 # IP-CIDR: 5
 # IP-CIDR6: 2
 # OR: 1
 # PROCESS-NAME: 24
 # URL-REGEX: 1
-# TOTAL: 669
+# TOTAL: 656
 # SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Claude/Claude.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
@@ -59,7 +59,6 @@ DOMAIN,autopush-cloudcode-pa.googleapis.com
 DOMAIN,aws-language-servers.us-east-1.amazonaws.com
 DOMAIN,aws-toolkit-language-servers.amazonaws.com
 DOMAIN,bing-shopping.microsoft-falcon.io
-DOMAIN,biz.peiyinapp.com
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,browser-intake-us5-datadoghq.com
 DOMAIN,build.nvidia.com
@@ -192,10 +191,7 @@ DOMAIN,tempfile.redpandaai.co
 DOMAIN,texttospeech.googleapis.com
 DOMAIN,texttospeech.mtls.googleapis.com
 DOMAIN,token-plan.maas.qianwenaiapi.com
-DOMAIN,token-plan.maas.qwencloudapi.com
 DOMAIN,tokenhub-intl.tencentmaas.com
-DOMAIN,tokenhub.tencentmaas.com
-DOMAIN,txcdn.peiyinapp.com
 DOMAIN,us-central1-speechifymobile.cloudfunctions.net
 DOMAIN,us-central1-texttospeech.googleapis.com
 DOMAIN,us-texttospeech.googleapis.com
@@ -472,7 +468,6 @@ DOMAIN-SUFFIX,modelcontextprotocol.com
 DOMAIN-SUFFIX,modelcontextprotocol.io
 DOMAIN-SUFFIX,modelcontextprotocol.net
 DOMAIN-SUFFIX,modelcontextprotocol.org
-DOMAIN-SUFFIX,modelscope.com
 DOMAIN-SUFFIX,monica.im
 DOMAIN-SUFFIX,moyin.com
 DOMAIN-SUFFIX,mozilla.ai
@@ -517,8 +512,6 @@ DOMAIN-SUFFIX,openrouter.ai
 DOMAIN-SUFFIX,openspec.dev
 DOMAIN-SUFFIX,otter.ai
 DOMAIN-SUFFIX,oystermercury.top
-DOMAIN-SUFFIX,peiyine.com
-DOMAIN-SUFFIX,peiyinshenqi.com
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,perplexity.com
 DOMAIN-SUFFIX,phind.com
@@ -534,7 +527,6 @@ DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 DOMAIN-SUFFIX,producer.ai
 DOMAIN-SUFFIX,q.eu-central-1.amazonaws.com
 DOMAIN-SUFFIX,q.us-east-1.amazonaws.com
-DOMAIN-SUFFIX,qwen.com
 DOMAIN-SUFFIX,rask.ai
 DOMAIN-SUFFIX,recraft.ai
 DOMAIN-SUFFIX,repl.co
@@ -557,7 +549,6 @@ DOMAIN-SUFFIX,senseavatar.ai
 DOMAIN-SUFFIX,senseavatar.com
 DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,sider.ai
-DOMAIN-SUFFIX,siliconflow.com
 DOMAIN-SUFFIX,sillylittleguy.org
 DOMAIN-SUFFIX,skyreels.ai
 DOMAIN-SUFFIX,smoot.apple.com
@@ -573,7 +564,6 @@ DOMAIN-SUFFIX,sso.amazonaws.com
 DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,stableaudio.com
 DOMAIN-SUFFIX,statsigapi.net
-DOMAIN-SUFFIX,stepfun.ai
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,suno.ai
@@ -608,9 +598,6 @@ DOMAIN-SUFFIX,v0.app
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,vibes.ai
 DOMAIN-SUFFIX,vidnoz.com
-DOMAIN-SUFFIX,vidu.com
-DOMAIN-SUFFIX,vidu.studio
-DOMAIN-SUFFIX,vidu.zone
 DOMAIN-SUFFIX,viggle.ai
 DOMAIN-SUFFIX,voice.speech.microsoft.com
 DOMAIN-SUFFIX,voyageai.com
@@ -649,8 +636,8 @@ DOMAIN-KEYWORD,sift
 DOMAIN-KEYWORD,siri
 DOMAIN-KEYWORD,wrtn
 OR,((IP-ASN,14061,no-resolve),(IP-ASN,20473,no-resolve))
-PROCESS-NAME,Antigravity
 PROCESS-NAME,antigravity
+PROCESS-NAME,Antigravity
 PROCESS-NAME,Antigravity.exe
 PROCESS-NAME,Augment
 PROCESS-NAME,augment
@@ -660,12 +647,12 @@ PROCESS-NAME,chatgpt
 PROCESS-NAME,ChatGPT.exe
 PROCESS-NAME,claude
 PROCESS-NAME,Claude
-PROCESS-NAME,claude.exe
 PROCESS-NAME,Claude.exe
-PROCESS-NAME,Codex
+PROCESS-NAME,claude.exe
 PROCESS-NAME,codex
-PROCESS-NAME,Codex.exe
+PROCESS-NAME,Codex
 PROCESS-NAME,codex.exe
+PROCESS-NAME,Codex.exe
 PROCESS-NAME,cowork-svc.exe
 PROCESS-NAME,Cursor
 PROCESS-NAME,cursor
