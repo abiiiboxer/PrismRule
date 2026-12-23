@@ -1,6 +1,6 @@
 # 合并报告
 
-生成时间: 2026-12-23 15:27:30 UTC
+生成时间: 2026-12-23 15:44:09 UTC
 
 原规则集: 154 个 → 合并后: 23 个（全部 23 个均由本库托管并跟随上游自动更新）
 
@@ -9,7 +9,7 @@
 | Reject (未合并) | REJECT-NO-DROP | 1 | 49 | 0 | +0 | -0 | **49** |
 | DouYin | DIRECT | 1 | 34 | 0 | +77 | -0 | **111** |
 | Block (未合并) | 全球拦截 | 1 | 137 | 0 | +0 | -0 | **137** |
-| AI | 人工智能 | 5 | 272 | 63 | +787 | -0 | **650** |
+| AI | 人工智能 | 5 | 272 | 63 | +787 | -0 | **644** |
 | Proxy | 节点选择 | 14 | 1138 | 8 | +0 | -0 | **1128** |
 | Porn | 节点选择 | 1 | 72 | 1 | +6477 | -0 | **6548** |
 | GlobalMedia | 环球影视 | 30 | 2190 | 98 | +573 | -0 | **2615** |
@@ -45,38 +45,6 @@
 - **China** (全球直连): TencentLoLMobile, GameDownloadCN, 12306, KugouKuwo, Alibaba_Domain, Baidu, BaiDuTieBa, iQIYI, LeTV, MOOMusic, NetEaseMusic, NetEase, TencentVideo, Tencent, Youku, WeTV, ABC, CCTV, DingTalk, Hupu, AliPay, DouBan, GaoDe, JingDong, MeiTuan, Sina, SMZDM, Weibo, BiliBili, WeChat, ChinaMedia, Pinduoduo, XiaoMi, ByteDance
 
 ## 从大厂合集中剔除的子服务规则
-
-### Apple (剔除 AppleMusic, AppleTV 共 29 条)
-
-- `USER-AGENT,Music*`
-- `USER-AGENT,AppleTV*`
-- `USER-AGENT,com.apple.tv*`
-- `PROCESS-NAME,Music`
-- `PROCESS-NAME,TV`
-- `DOMAIN-SUFFIX,applemusic.berlin`
-- `DOMAIN-SUFFIX,applemusic.co`
-- `DOMAIN-SUFFIX,applemusic.com.au`
-- `DOMAIN-SUFFIX,applemusic.hamburg`
-- `DOMAIN-SUFFIX,applemusic.wang`
-- `DOMAIN-SUFFIX,applemusicconnect.com`
-- `DOMAIN-SUFFIX,applemusicfestival.com`
-- `DOMAIN-SUFFIX,musickit.net`
-- `DOMAIN-SUFFIX,wwwapplemusic.com`
-- `DOMAIN-SUFFIX,applemusic.com`
-- `DOMAIN-SUFFIX,aod.itunes.apple.com`
-- `DOMAIN-SUFFIX,audio-ssl.itunes.apple.com`
-- `DOMAIN-SUFFIX,audio.itunes.apple.com`
-- `DOMAIN-SUFFIX,blobstore.apple.com`
-- `DOMAIN-SUFFIX,hls-amt.itunes.apple.com`
-- `DOMAIN-SUFFIX,hls.itunes.apple.com`
-- `DOMAIN-SUFFIX,mvod.itunes.apple.com`
-- `DOMAIN-SUFFIX,play-edge.itunes.apple.com`
-- `DOMAIN-SUFFIX,streamingaudio.itunes.apple.com`
-- `DOMAIN-SUFFIX,tv.apple.com`
-- `DOMAIN,np-edge.itunes.apple.com`
-- `DOMAIN,play-edge.itunes.apple.com`
-- `DOMAIN,tv.applemusic.com`
-- `DOMAIN,uts-api.itunes.apple.com`
 
 ### Google (剔除 YouTube, YouTubeMusic, Gemini 共 181 条)
 
@@ -261,6 +229,38 @@
 - `DOMAIN-SUFFIX,youtube.uy`
 - `DOMAIN-SUFFIX,youtube.vn`
 - `DOMAIN-SUFFIX,youtubego.com.br`
+
+### Apple (剔除 AppleMusic, AppleTV 共 29 条)
+
+- `USER-AGENT,Music*`
+- `USER-AGENT,AppleTV*`
+- `USER-AGENT,com.apple.tv*`
+- `PROCESS-NAME,Music`
+- `PROCESS-NAME,TV`
+- `DOMAIN-SUFFIX,applemusic.berlin`
+- `DOMAIN-SUFFIX,applemusic.co`
+- `DOMAIN-SUFFIX,applemusic.com.au`
+- `DOMAIN-SUFFIX,applemusic.hamburg`
+- `DOMAIN-SUFFIX,applemusic.wang`
+- `DOMAIN-SUFFIX,applemusicconnect.com`
+- `DOMAIN-SUFFIX,applemusicfestival.com`
+- `DOMAIN-SUFFIX,musickit.net`
+- `DOMAIN-SUFFIX,wwwapplemusic.com`
+- `DOMAIN-SUFFIX,applemusic.com`
+- `DOMAIN-SUFFIX,aod.itunes.apple.com`
+- `DOMAIN-SUFFIX,audio-ssl.itunes.apple.com`
+- `DOMAIN-SUFFIX,audio.itunes.apple.com`
+- `DOMAIN-SUFFIX,blobstore.apple.com`
+- `DOMAIN-SUFFIX,hls-amt.itunes.apple.com`
+- `DOMAIN-SUFFIX,hls.itunes.apple.com`
+- `DOMAIN-SUFFIX,mvod.itunes.apple.com`
+- `DOMAIN-SUFFIX,play-edge.itunes.apple.com`
+- `DOMAIN-SUFFIX,streamingaudio.itunes.apple.com`
+- `DOMAIN-SUFFIX,tv.apple.com`
+- `DOMAIN,np-edge.itunes.apple.com`
+- `DOMAIN,play-edge.itunes.apple.com`
+- `DOMAIN,tv.applemusic.com`
+- `DOMAIN,uts-api.itunes.apple.com`
 
 ### Microsoft (剔除 Copilot, GitHub, Xbox 共 90 条)
 

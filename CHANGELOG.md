@@ -2,6 +2,17 @@
 
 记录每次自动更新与手动增删的具体规则变动（北京时间 UTC+8，仅保留最近 60 次记录）。
 
+## 2026-12-23 23:44 (UTC+8)
+
+### AI (人工智能) [+0 / -6]
+
+- `- DOMAIN-SUFFIX,favonis.cloud`
+- `- DOMAIN-SUFFIX,favonis.space`
+- `- DOMAIN-SUFFIX,libtv.com`
+- `- DOMAIN-SUFFIX,longcat.com`
+- `- DOMAIN-SUFFIX,oiioii.art`
+- `- DOMAIN-SUFFIX,senseavatar.com`
+
 ## 2026-12-23 23:27 (UTC+8)
 
 ### AI (人工智能) [+6 / -0]
