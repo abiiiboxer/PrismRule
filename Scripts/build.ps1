@@ -52,8 +52,8 @@ $keepSoloNames = @('DouYin', 'Porn', 'Direct', 'ChinaMax_Domain', 'ASN.China')
 # 不从参考库 (MultiClientProxyCore / SynlenceRule) 补充的规则集
 $noSupplement = @('Speedtest', 'Proxy', 'Block', 'Reject', 'Usenet', 'PrivateTracker', 'Direct', 'ChinaMax_Domain', 'ASN.China')
 
-# 从大厂合集中剔除已拆分的子服务规则 (父组名 -> 子来源文件名列表)
-$subtractFrom = @{
+# 从大厂合集中剔除已拆分的子服务规则 (父组名 -> 子来源文件名列表; 使用 [ordered] 保证 REPORT.md 输出顺序稳定)
+$subtractFrom = [ordered]@{
     'Google'    = @('YouTube', 'YouTubeMusic', 'Gemini')
     'Microsoft' = @('Copilot', 'GitHub', 'Xbox')
     'Apple'     = @('AppleMusic', 'AppleTV')
@@ -1335,7 +1335,7 @@ foreach ($g in ($ordered | Where-Object { $_.Members.Count -gt 1 })) {
 foreach ($k in $subtractFrom.Keys) {
     $cnt = if ($subDetails.ContainsKey($k)) { $subDetails[$k].Count } else { 0 }
     [void]$rp.AppendLine("### $k (剔除 $($subtractFrom[$k] -join ', ') 共 $cnt 条)`n")
-    if ($cnt) { foreach ($line in $subDetails[$k]) { [void]$rp.AppendLine("- ``$line``") }; [void]$rp.AppendLine('') }
+    if ($cnt) { foreach ($line in ($subDetails[$k] | Sort-Object)) { [void]$rp.AppendLine("- ``$line``") }; [void]$rp.AppendLine('') }
     else { [void]$rp.AppendLine("无重叠。`n") }
 }
 [void]$rp.AppendLine("`n## 自定义规则汇总与跨组冲突检查`n")
