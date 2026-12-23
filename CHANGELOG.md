@@ -2,11 +2,36 @@
 
 记录每次自动更新与手动增删的具体规则变动（北京时间 UTC+8，仅保留最近 60 次记录）。
 
+## 2026-12-23 23:18 (UTC+8)
+
+### AI (人工智能) [+3 / -15]
+
+- `+ DOMAIN-SUFFIX,vidu.com`
+- `+ DOMAIN-SUFFIX,vidu.studio`
+- `+ DOMAIN-SUFFIX,vidu.zone`
+- `- DOMAIN-SUFFIX,ai-indeed.com`
+- `- DOMAIN-SUFFIX,appmiaoda.com`
+- `- DOMAIN-SUFFIX,favonis.cloud`
+- `- DOMAIN-SUFFIX,favonis.com`
+- `- DOMAIN-SUFFIX,favonis.space`
+- `- DOMAIN-SUFFIX,libtv.com`
+- `- DOMAIN-SUFFIX,longcat.com`
+- `- DOMAIN-SUFFIX,moyin.com`
+- `- DOMAIN-SUFFIX,nia-teams.com`
+- `- DOMAIN-SUFFIX,oiioii.art`
+- `- DOMAIN-SUFFIX,ppio.com`
+- `- DOMAIN-SUFFIX,senseavatar.ai`
+- `- DOMAIN-SUFFIX,senseavatar.com`
+- `- DOMAIN-SUFFIX,tabbit.com`
+- `- DOMAIN,token-plan.maas.qianwenaiapi.com`
+
 ## 2026-12-23 23:02 (UTC+8)
 
 ### Microsoft (微软服务) [+0 / -1]
 
 - `- DOMAIN-KEYWORD,Here`
+
+
 
 ## 2026-12-23 22:54 (UTC+8)
 
@@ -25,6 +50,8 @@
 - `- DOMAIN,token-plan.maas.qwencloudapi.com`
 - `- DOMAIN,tokenhub.tencentmaas.com`
 - `- DOMAIN,txcdn.peiyinapp.com`
+
+
 
 
 

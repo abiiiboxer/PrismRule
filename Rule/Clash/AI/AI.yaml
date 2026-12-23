@@ -1,15 +1,15 @@
 # NAME: AI
 # POLICY: 人工智能
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 14:54:16 UTC
-# DOMAIN: 186
+# UPDATED: 2026-12-23 15:18:48 UTC
+# DOMAIN: 185
 # DOMAIN-KEYWORD: 20
-# DOMAIN-SUFFIX: 413
+# DOMAIN-SUFFIX: 402
 # IP-ASN: 4
 # IP-CIDR: 5
 # IP-CIDR6: 2
 # PROCESS-NAME: 24
-# TOTAL: 654
+# TOTAL: 642
 payload:
   - DOMAIN,7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe
   - DOMAIN,ai-gateway.vercel.sh
@@ -185,7 +185,6 @@ payload:
   - DOMAIN,tempfile.redpandaai.co
   - DOMAIN,texttospeech.googleapis.com
   - DOMAIN,texttospeech.mtls.googleapis.com
-  - DOMAIN,token-plan.maas.qianwenaiapi.com
   - DOMAIN,tokenhub-intl.tencentmaas.com
   - DOMAIN,us-central1-speechifymobile.cloudfunctions.net
   - DOMAIN,us-central1-texttospeech.googleapis.com
@@ -199,7 +198,6 @@ payload:
   - DOMAIN,www.clawhub.com
   - DOMAIN-SUFFIX,302.ai
   - DOMAIN-SUFFIX,agentclientprotocol.com
-  - DOMAIN-SUFFIX,ai-indeed.com
   - DOMAIN-SUFFIX,ai.azure.com
   - DOMAIN-SUFFIX,ai.cloudflare.com
   - DOMAIN-SUFFIX,ai.com
@@ -232,7 +230,6 @@ payload:
   - DOMAIN-SUFFIX,apple-relay.cloudflare.com
   - DOMAIN-SUFFIX,apple-relay.fastly-edge.com
   - DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
-  - DOMAIN-SUFFIX,appmiaoda.com
   - DOMAIN-SUFFIX,arena.ai
   - DOMAIN-SUFFIX,artificialanalysis.ai
   - DOMAIN-SUFFIX,atmeta.com
@@ -345,9 +342,6 @@ payload:
   - DOMAIN-SUFFIX,fal.media
   - DOMAIN-SUFFIX,fal.run
   - DOMAIN-SUFFIX,falrun.com
-  - DOMAIN-SUFFIX,favonis.cloud
-  - DOMAIN-SUFFIX,favonis.com
-  - DOMAIN-SUFFIX,favonis.space
   - DOMAIN-SUFFIX,fb.com
   - DOMAIN-SUFFIX,fbcdn.net
   - DOMAIN-SUFFIX,fbpigeon.com
@@ -426,14 +420,12 @@ payload:
   - DOMAIN-SUFFIX,lcicat.org
   - DOMAIN-SUFFIX,lcicollections.org
   - DOMAIN-SUFFIX,leonardo.ai
-  - DOMAIN-SUFFIX,libtv.com
   - DOMAIN-SUFFIX,liveperson.net
   - DOMAIN-SUFFIX,llama.com
   - DOMAIN-SUFFIX,llamameta.net
   - DOMAIN-SUFFIX,lmarena.ai
   - DOMAIN-SUFFIX,lmstudio.ai
   - DOMAIN-SUFFIX,longcat.ai
-  - DOMAIN-SUFFIX,longcat.com
   - DOMAIN-SUFFIX,loudly.com
   - DOMAIN-SUFFIX,loudme.ai
   - DOMAIN-SUFFIX,lovable.app
@@ -464,7 +456,6 @@ payload:
   - DOMAIN-SUFFIX,modelcontextprotocol.net
   - DOMAIN-SUFFIX,modelcontextprotocol.org
   - DOMAIN-SUFFIX,monica.im
-  - DOMAIN-SUFFIX,moyin.com
   - DOMAIN-SUFFIX,mozilla.ai
   - DOMAIN-SUFFIX,mureka.ai
   - DOMAIN-SUFFIX,murf.ai
@@ -472,7 +463,6 @@ payload:
   - DOMAIN-SUFFIX,museai.com
   - DOMAIN-SUFFIX,musicgpt.com
   - DOMAIN-SUFFIX,muthos.com
-  - DOMAIN-SUFFIX,nia-teams.com
   - DOMAIN-SUFFIX,noiz.ai
   - DOMAIN-SUFFIX,notebook.google
   - DOMAIN-SUFFIX,notebook.google.com
@@ -488,7 +478,6 @@ payload:
   - DOMAIN-SUFFIX,oaiusercontent.com
   - DOMAIN-SUFFIX,observeit.net
   - DOMAIN-SUFFIX,oiioii.ai
-  - DOMAIN-SUFFIX,oiioii.art
   - DOMAIN-SUFFIX,oiioii.tv
   - DOMAIN-SUFFIX,ollama.com
   - DOMAIN-SUFFIX,opal.google
@@ -516,7 +505,6 @@ payload:
   - DOMAIN-SUFFIX,plannotator.ai
   - DOMAIN-SUFFIX,poe.com
   - DOMAIN-SUFFIX,poecdn.net
-  - DOMAIN-SUFFIX,ppio.com
   - DOMAIN-SUFFIX,pplx.ai
   - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
   - DOMAIN-SUFFIX,producer.ai
@@ -540,8 +528,6 @@ payload:
   - DOMAIN-SUFFIX,seaart.me
   - DOMAIN-SUFFIX,searchgpt.com
   - DOMAIN-SUFFIX,segment.io
-  - DOMAIN-SUFFIX,senseavatar.ai
-  - DOMAIN-SUFFIX,senseavatar.com
   - DOMAIN-SUFFIX,sentry.io
   - DOMAIN-SUFFIX,sider.ai
   - DOMAIN-SUFFIX,sillylittleguy.org
@@ -566,7 +552,6 @@ payload:
   - DOMAIN-SUFFIX,synthesia.io
   - DOMAIN-SUFFIX,syntx.ai
   - DOMAIN-SUFFIX,tabbit.ai
-  - DOMAIN-SUFFIX,tabbit.com
   - DOMAIN-SUFFIX,tabnine.com
   - DOMAIN-SUFFIX,talkai.info
   - DOMAIN-SUFFIX,tapnow.ai
@@ -593,6 +578,9 @@ payload:
   - DOMAIN-SUFFIX,v0.dev
   - DOMAIN-SUFFIX,vibes.ai
   - DOMAIN-SUFFIX,vidnoz.com
+  - DOMAIN-SUFFIX,vidu.com
+  - DOMAIN-SUFFIX,vidu.studio
+  - DOMAIN-SUFFIX,vidu.zone
   - DOMAIN-SUFFIX,viggle.ai
   - DOMAIN-SUFFIX,voice.speech.microsoft.com
   - DOMAIN-SUFFIX,voyageai.com
@@ -630,26 +618,26 @@ payload:
   - DOMAIN-KEYWORD,sift
   - DOMAIN-KEYWORD,siri
   - DOMAIN-KEYWORD,wrtn
-  - PROCESS-NAME,antigravity
   - PROCESS-NAME,Antigravity
+  - PROCESS-NAME,antigravity
   - PROCESS-NAME,Antigravity.exe
-  - PROCESS-NAME,Augment
   - PROCESS-NAME,augment
+  - PROCESS-NAME,Augment
   - PROCESS-NAME,Augment.exe
-  - PROCESS-NAME,ChatGPT
   - PROCESS-NAME,chatgpt
+  - PROCESS-NAME,ChatGPT
   - PROCESS-NAME,ChatGPT.exe
   - PROCESS-NAME,claude
   - PROCESS-NAME,Claude
   - PROCESS-NAME,Claude.exe
   - PROCESS-NAME,claude.exe
-  - PROCESS-NAME,codex
   - PROCESS-NAME,Codex
-  - PROCESS-NAME,codex.exe
+  - PROCESS-NAME,codex
   - PROCESS-NAME,Codex.exe
+  - PROCESS-NAME,codex.exe
   - PROCESS-NAME,cowork-svc.exe
-  - PROCESS-NAME,Cursor
   - PROCESS-NAME,cursor
+  - PROCESS-NAME,Cursor
   - PROCESS-NAME,Cursor.exe
   - PROCESS-NAME,windsurf
   - PROCESS-NAME,Windsurf

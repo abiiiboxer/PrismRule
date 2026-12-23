@@ -6,6 +6,3 @@
 # DOMAIN-KEYWORD,keyword
 # IP-CIDR,1.2.3.4/32,no-resolve
 # -DOMAIN-SUFFIX,example.com   (前面加减号 = 删除规则, 支持删上游自带规则)
-DOMAIN-SUFFIX,vidu.com
-DOMAIN-SUFFIX,vidu.studio
-DOMAIN-SUFFIX,vidu.zone
