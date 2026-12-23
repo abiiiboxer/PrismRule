@@ -2,7 +2,7 @@
 
 - **策略组**：`PT下载`
 - **规则总数**：544 条
-- **更新时间**：2026-12-22 02:08:50 UTC
+- **更新时间**：2026-12-23 00:28:52 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/PrivateTracker/PrivateTracker.list
 
 ## Surge 配置

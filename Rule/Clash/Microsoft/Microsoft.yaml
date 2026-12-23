@@ -1,13 +1,13 @@
 # NAME: Microsoft
 # POLICY: 微软服务
 # BEHAVIOR: classical
-# UPDATED: 2026-12-22 02:08:50 UTC
+# UPDATED: 2026-12-23 00:28:52 UTC
 # DOMAIN: 7
 # DOMAIN-KEYWORD: 45
-# DOMAIN-SUFFIX: 987
+# DOMAIN-SUFFIX: 986
 # DOMAIN-WILDCARD: 1
 # PROCESS-NAME: 2
-# TOTAL: 1042
+# TOTAL: 1041
 payload:
   - DOMAIN,aurora-customization-usw2.lithium.com
   - DOMAIN,edge.activity.windows.com
@@ -226,7 +226,6 @@ payload:
   - DOMAIN-SUFFIX,clusterconnection.com
   - DOMAIN-SUFFIX,codethemicrobit.com
   - DOMAIN-SUFFIX,comm-verse.com
-  - DOMAIN-SUFFIX,copilot-stg.com
   - DOMAIN-SUFFIX,coreduo.com
   - DOMAIN-SUFFIX,coreextreme.com
   - DOMAIN-SUFFIX,cortana.ai
