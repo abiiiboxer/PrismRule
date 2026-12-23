@@ -606,7 +606,17 @@ if ($groups.ContainsKey('AI')) {
                 $todayStr = (Get-Date).ToUniversalTime().AddHours(8).ToString('yyyy-MM-dd')
                 foreach ($h in $hits) {
                     if ($h -and -not $cnDetected.ContainsKey($h.Dom)) {
-                        $cnDetected[$h.Dom] = "# CN IP: $($h.Ip) ($todayStr)"
+                        $geoNote = ''
+                        try {
+                            $gInfo = Invoke-RestMethod -Uri ("http://ip-api.com/json/$($h.Ip)?lang=zh-CN&fields=status,regionName,city,isp,org") -TimeoutSec 5
+                            if ($gInfo.status -eq 'success') {
+                                $loc = (@($gInfo.regionName, $gInfo.city) | Where-Object { $_ } | Select-Object -Unique) -join ''
+                                $org = if ($gInfo.isp) { $gInfo.isp } elseif ($gInfo.org) { $gInfo.org } else { '' }
+                                $parts = @($loc, $org) | Where-Object { $_ }
+                                if ($parts.Count -gt 0) { $geoNote = ' | ' + ($parts -join ' · ') }
+                            }
+                        } catch {}
+                        $cnDetected[$h.Dom] = "# CN IP: $($h.Ip)$geoNote ($todayStr)"
                         $cacheChanged = $true
                     }
                 }
