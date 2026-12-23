@@ -498,6 +498,93 @@ foreach ($g in $ordered) {
     $g.Out = $kept
 }
 
+# ---------------------------------------------------------------- 5.6 AI 规则集二层判别: 国内 DoH (AliDNS) + 中国大陆 IP 段自动识别国内站
+if (-not $NoDownload -and $groups.ContainsKey('AI')) {
+    $cnIpFile = Join-Path $cache 'china_ip_list.txt'
+    $cnIpOk   = $false
+    foreach ($cnIpUrl in @(
+        'https://raw.githubusercontent.com/17mon/china_ip_list/master/china_ip_list.txt',
+        'https://raw.githubusercontent.com/Hackl0us/GeoIP2-CN/release/CN-ip-cidr.txt'
+    )) {
+        try {
+            Invoke-WebRequest -Uri $cnIpUrl -OutFile $cnIpFile -UseBasicParsing -TimeoutSec 30
+            if ((Test-Path $cnIpFile) -and (Get-Item $cnIpFile).Length -gt 1024) { $cnIpOk = $true; break }
+        } catch {}
+    }
+    if ($cnIpOk) {
+        # 解析 CN IPv4 CIDR 为有序区间数组, 二分查找 O(log N)
+        $ranges = New-Object System.Collections.Generic.List[object]
+        foreach ($cl in [IO.File]::ReadAllLines($cnIpFile, $utf8)) {
+            $t = $cl.Trim()
+            if ($t -match '^(\d+\.\d+\.\d+\.\d+)/(\d+)$') {
+                $b = ([Net.IPAddress]::Parse($Matches[1])).GetAddressBytes()
+                [Array]::Reverse($b)
+                $ipNum    = [int64][BitConverter]::ToUInt32($b, 0)
+                $bits     = [int]$Matches[2]
+                $hostMask = if ($bits -eq 32) { [int64]0 } else { ([int64]1 -shl (32 - $bits)) - 1 }
+                $mask     = [int64]4294967295 -bxor $hostMask
+                $start    = $ipNum -band $mask
+                $end      = $start -bor $hostMask
+                $ranges.Add([pscustomobject]@{ S = $start; E = $end })
+            }
+        }
+        $sortedRanges = @($ranges | Sort-Object S)
+        $starts = [int64[]]($sortedRanges | ForEach-Object S)
+        $ends   = [int64[]]($sortedRanges | ForEach-Object E)
+
+        $aiGroup = $groups['AI']
+        $aiManual = if ($manualKeyMap.ContainsKey('AI')) { $manualKeyMap['AI'] } else { $null }
+        $candDoms = New-Object 'System.Collections.Generic.HashSet[string]'
+        foreach ($r in $aiGroup.Out) {
+            if ($aiManual -and $aiManual.Contains($r.Key)) { continue }
+            if ($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') { [void]$candDoms.Add($r.Val) }
+        }
+
+        $cnDetected = New-Object 'System.Collections.Generic.HashSet[string]'
+        if ($candDoms.Count -gt 0) {
+            if ($PSVersionTable.PSVersion.Major -ge 7) {
+                $hits = @($candDoms) | ForEach-Object -Parallel {
+                    $dom = $_
+                    $sArr = $using:starts
+                    $eArr = $using:ends
+                    try {
+                        $resp = Invoke-RestMethod -Uri ("https://dns.alidns.com/resolve?name=$dom&type=A") -TimeoutSec 5
+                        $ips = @($resp.Answer | Where-Object { $_.type -eq 1 -and $_.data -match '^\d+\.\d+\.\d+\.\d+$' } | ForEach-Object data)
+                        if ($ips.Count -eq 0) { return }
+                        $allCn = $true
+                        foreach ($ipStr in $ips) {
+                            $bytes = ([Net.IPAddress]::Parse($ipStr)).GetAddressBytes()
+                            [Array]::Reverse($bytes)
+                            $val = [int64][BitConverter]::ToUInt32($bytes, 0)
+                            $lo = 0; $hi = $sArr.Length - 1; $inCn = $false
+                            while ($lo -le $hi) {
+                                $mid = [int](($lo + $hi) / 2)
+                                if ($val -lt $sArr[$mid]) { $hi = $mid - 1 }
+                                elseif ($val -gt $eArr[$mid]) { $lo = $mid + 1 }
+                                else { $inCn = $true; break }
+                            }
+                            if (-not $inCn) { $allCn = $false; break }
+                        }
+                        if ($allCn) { return $dom }
+                    } catch {}
+                } -ThrottleLimit 20
+                foreach ($h in $hits) { if ($h) { [void]$cnDetected.Add($h) } }
+            }
+        }
+
+        if ($cnDetected.Count -gt 0) {
+            $kept2 = New-Object System.Collections.Generic.List[object]
+            foreach ($r in $aiGroup.Out) {
+                if ($aiManual -and $aiManual.Contains($r.Key)) { $kept2.Add($r); continue }
+                if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $cnDetected.Contains($r.Val)) { continue }
+                $kept2.Add($r)
+            }
+            $aiGroup.Out = $kept2
+            Write-Host ("AI GeoIP-CN DoH filter stripped {0} domestic domains." -f $cnDetected.Count)
+        }
+    }
+}
+
 # ---------------------------------------------------------------- 6. write rule/Surge/<Name>/<Name>.list + README.md
 # 仅在内容真正变化(忽略纯时间戳行)时才写入文件, 避免未变动的规则集被刷新时间戳污染 git diff
 function Write-IfChanged([string]$path, [string]$newText) {
