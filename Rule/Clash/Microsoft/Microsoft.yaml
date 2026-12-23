@@ -1,13 +1,13 @@
 # NAME: Microsoft
 # POLICY: 微软服务
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 00:28:52 UTC
+# UPDATED: 2026-12-23 15:02:04 UTC
 # DOMAIN: 7
-# DOMAIN-KEYWORD: 45
+# DOMAIN-KEYWORD: 44
 # DOMAIN-SUFFIX: 986
 # DOMAIN-WILDCARD: 1
 # PROCESS-NAME: 2
-# TOTAL: 1041
+# TOTAL: 1040
 payload:
   - DOMAIN,aurora-customization-usw2.lithium.com
   - DOMAIN,edge.activity.windows.com
@@ -1014,7 +1014,6 @@ payload:
   - DOMAIN-KEYWORD,Bing
   - DOMAIN-KEYWORD,biying
   - DOMAIN-KEYWORD,cosmosdb
-  - DOMAIN-KEYWORD,Here
   - DOMAIN-KEYWORD,hotmail
   - DOMAIN-KEYWORD,internetexplorer
   - DOMAIN-KEYWORD,joinms

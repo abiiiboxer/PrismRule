@@ -2,8 +2,8 @@
 
 - **策略组**：`微软服务`
 - **Behavior**：`classical`
-- **规则总数**：1041 条
-- **更新时间**：2026-12-23 00:28:52 UTC
+- **规则总数**：1040 条
+- **更新时间**：2026-12-23 15:02:04 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Microsoft/Microsoft.yaml
 
 ## Clash / Mihomo 配置
@@ -26,11 +26,11 @@ rules:
 | 类型 | 数量 |
 |---|---:|
 | DOMAIN | 7 |
-| DOMAIN-KEYWORD | 45 |
+| DOMAIN-KEYWORD | 44 |
 | DOMAIN-SUFFIX | 986 |
 | DOMAIN-WILDCARD | 1 |
 | PROCESS-NAME | 2 |
-| **TOTAL** | **1041** |
+| **TOTAL** | **1040** |
 
 > 已自动过滤 Clash/Mihomo rule-provider 不支持的 Surge 专属规则（USER-AGENT / URL-REGEX / 复合 OR）共 **3** 条。
 
