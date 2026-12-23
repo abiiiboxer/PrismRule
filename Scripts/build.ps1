@@ -1362,7 +1362,7 @@ if ($changelogEntries.Count -gt 0) {
         $mIdx = $oldCl.IndexOf("`n## ")
         if ($mIdx -ge 0) {
             $body = $oldCl.Substring($mIdx + 1).Trim()
-            $existingBlocks = [regex]::Split($body, '(?m)(?=^## )') | Where-Object { $_.Trim() }
+            $existingBlocks = @([regex]::Split($body, '(?m)(?=^## )') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
         }
     }
     $allBlocks = @($newBlock.ToString().TrimEnd()) + @($existingBlocks | Select-Object -First 59)
