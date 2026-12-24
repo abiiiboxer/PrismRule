@@ -57,8 +57,8 @@ policy_groups:
 - { external: { name: 机场订阅, type: select, urls: ['机场订阅链接'], update_interval: 3600, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png, hidden: true } }
 
 rules:
-- { ip_cidr: { match: 223.5.5.5/32, policy: DIRECT } }
-- { ip_cidr: { match: 119.29.29.29/32, policy: DIRECT } }
+- { ip_cidr: { match: 223.5.5.5/32, policy: DIRECT, no_resolve: true } }
+- { ip_cidr: { match: 119.29.29.29/32, policy: DIRECT, no_resolve: true } }
 - { domain: { match: doh.pub, policy: DIRECT } }
 - { domain: { match: dns.google, policy: 节点选择 } }
 - { domain: { match: cloudflare-dns.com, policy: 节点选择 } }
