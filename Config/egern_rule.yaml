@@ -7,7 +7,7 @@ hijack_dns: ['*:53']
 geoip_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country.mmdb
 asn_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
 proxy_latency_test_url: http://www.gstatic.com/generate_204
-direct_latency_test_url: http://www.apple.com/library/test/success.html
+direct_latency_test_url: http://wifi.vivo.com.cn/generate_204
 compat_route: false
 include_all_networks: false
 include_apns: false
@@ -36,7 +36,7 @@ dns:
 
 policy_groups:
 - { select: { name: 节点选择, policies: [自动选择, 机场订阅, DIRECT], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png } }
-- { auto_test: { name: 自动选择, policies: [机场订阅], flatten: true, url: http://www.gstatic.com/generate_204, interval: 300, tolerance: 50, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png } }
+- { smart: { name: 自动选择, policies: [机场订阅], flatten: true, interval: 300, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png } }
 - { select: { name: PT下载, policies: [节点选择, 全球直连, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png } }
 - { select: { name: Usenet, policies: [节点选择, 全球直连, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Qure.png } }
 - { select: { name: 人工智能, policies: [节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png } }
