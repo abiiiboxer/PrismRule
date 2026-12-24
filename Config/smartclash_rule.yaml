@@ -61,7 +61,7 @@ proxy-groups:
   - { name: 测速软件, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png }
   - { name: 数字游戏, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png }
   - { name: 全球直连, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png }
-  - { name: 全球拦截, type: select, proxies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }
+  - { name: 全球拦截, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }
   - { name: 漏网之鱼, type: select, proxies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png }
 
 rule-providers:

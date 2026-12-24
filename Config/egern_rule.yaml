@@ -52,7 +52,7 @@ policy_groups:
 - { select: { name: 测速软件, policies: [全球直连, 节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png } }
 - { select: { name: 数字游戏, policies: [全球直连, 节点选择, 自动选择, 机场订阅], flatten: true, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png } }
 - { select: { name: 全球直连, policies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png } }
-- { select: { name: 全球拦截, policies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png } }
+- { select: { name: 全球拦截, policies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png } }
 - { select: { name: 漏网之鱼, policies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png } }
 - { external: { name: 机场订阅, type: select, urls: ['机场订阅链接'], update_interval: 3600, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png, hidden: true } }
 
