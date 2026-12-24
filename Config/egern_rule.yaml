@@ -84,8 +84,6 @@ rules:
 - { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Direct/Direct.list, policy: 全球直连 } }
 - { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/China/China.list, policy: 全球直连 } }
 - { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain_Egern.yaml, policy: 全球直连 } }
-- { domain_suffix: { match: cn, policy: 全球直连 } }
-- { domain_suffix: { match: xn--fiqs8s, policy: 全球直连 } }
 - { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ASN.China/ASN.China.list, policy: DIRECT } }
 - { geoip: { match: CN, policy: DIRECT } }
 - { default: { policy: 漏网之鱼 } }

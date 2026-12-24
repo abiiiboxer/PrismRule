@@ -1225,10 +1225,6 @@ foreach ($g in $ordered) {
     $url  = if ($g.External) { $g.Members[0].Url } elseif ($g.Type -eq 'DOMAIN-SET') { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name)_Egern.yaml" } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
     $ePol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT' } else { $g.Policy }
     [void]$ecfg.AppendLine("- { rule_set: { match: $url, policy: $ePol } }")
-    if ($g.Name -eq 'ChinaMax_Domain') {
-        [void]$ecfg.AppendLine('- { domain_suffix: { match: cn, policy: 全球直连 } }')
-        [void]$ecfg.AppendLine('- { domain_suffix: { match: xn--fiqs8s, policy: 全球直连 } }')
-    }
 }
 [void]$ecfg.AppendLine('- { geoip: { match: CN, policy: DIRECT } }')
 [void]$ecfg.AppendLine('- { default: { policy: 漏网之鱼 } }')
