@@ -62,28 +62,28 @@ rules:
 - { domain: { match: doh.pub, policy: DIRECT } }
 - { domain: { match: dns.google, policy: 节点选择 } }
 - { domain: { match: cloudflare-dns.com, policy: 节点选择 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Reject/Reject.list, policy: REJECT } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/DouYin/DouYin.list, policy: DIRECT } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Block/Block.list, policy: 全球拦截 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/AI/AI.list, policy: 人工智能 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Proxy/Proxy.list, policy: 节点选择 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Porn/Porn.list, policy: 节点选择 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/GlobalMedia/GlobalMedia.list, policy: 环球影视 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Music/Music.list, policy: 无损音乐 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Telegram/Telegram.list, policy: 电报信息 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/YouTube/YouTube.list, policy: 油管视频 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list, policy: 谷歌服务 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/TikTok/TikTok.list, policy: 国外抖音 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Finance/Finance.list, policy: 金融交易 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Apple/Apple.list, policy: 苹果服务 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Microsoft/Microsoft.list, policy: 微软服务 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Speedtest/Speedtest.list, policy: 测速软件 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Game/Game.list, policy: 数字游戏 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Usenet/Usenet.list, policy: Usenet } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/PrivateTracker/PrivateTracker.list, policy: PT下载 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Direct/Direct.list, policy: 全球直连 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/China/China.list, policy: 全球直连 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain_Egern.yaml, policy: 全球直连 } }
-- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ASN.China/ASN.China.list, policy: DIRECT } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Reject/Reject.list, policy: REJECT, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/DouYin/DouYin.list, policy: DIRECT, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Block/Block.list, policy: 全球拦截, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/AI/AI.list, policy: 人工智能, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Proxy/Proxy.list, policy: 节点选择, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Porn/Porn.list, policy: 节点选择, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/GlobalMedia/GlobalMedia.list, policy: 环球影视, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Music/Music.list, policy: 无损音乐, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Telegram/Telegram.list, policy: 电报信息, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/YouTube/YouTube.list, policy: 油管视频, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list, policy: 谷歌服务, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/TikTok/TikTok.list, policy: 国外抖音, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Finance/Finance.list, policy: 金融交易, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Apple/Apple.list, policy: 苹果服务, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Microsoft/Microsoft.list, policy: 微软服务, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Speedtest/Speedtest.list, policy: 测速软件, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Game/Game.list, policy: 数字游戏, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Usenet/Usenet.list, policy: Usenet, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/PrivateTracker/PrivateTracker.list, policy: PT下载, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Direct/Direct.list, policy: 全球直连, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/China/China.list, policy: 全球直连, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain_Egern.yaml, policy: 全球直连, update_interval: 86400 } }
+- { rule_set: { match: https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ASN.China/ASN.China.list, policy: DIRECT, update_interval: 86400 } }
 - { geoip: { match: CN, policy: DIRECT } }
 - { default: { policy: 漏网之鱼 } }
