@@ -726,6 +726,26 @@ foreach ($g in $ordered) {
         })
     }
     [void](Write-IfChanged $sListPath $sb.ToString())
+    # DOMAIN-SET 类型同步生成 Egern 原生 YAML 规则集 (Egern rule_set 不兼容 Surge 的裸域名 .example.com 格式)
+    if ($isDS) {
+        $egSuf = New-Object System.Collections.Generic.List[string]
+        $egDom = New-Object System.Collections.Generic.List[string]
+        foreach ($r in $g.Out) {
+            if ($r.Type -eq 'DOMAIN-SUFFIX') { $egSuf.Add($r.Val) } else { $egDom.Add($r.Val) }
+        }
+        $esb = New-Object System.Text.StringBuilder
+        [void]$esb.AppendLine("# NAME: $($g.Name) (Egern Native)")
+        [void]$esb.AppendLine("# UPDATED: $stamp")
+        if ($egDom.Count -gt 0) {
+            [void]$esb.AppendLine('domain_set:')
+            foreach ($d in ($egDom | Sort-Object)) { [void]$esb.AppendLine("  - $d") }
+        }
+        if ($egSuf.Count -gt 0) {
+            [void]$esb.AppendLine('domain_suffix_set:')
+            foreach ($s in ($egSuf | Sort-Object)) { [void]$esb.AppendLine("  - $s") }
+        }
+        [void](Write-IfChanged (Join-Path $gDir "$($g.Name)_Egern.yaml") $esb.ToString())
+    }
 
     # 每个规则集目录的 README.md
     $rawUrl = "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list"
@@ -1167,7 +1187,9 @@ $ecfg = New-Object System.Text.StringBuilder
 [void]$ecfg.AppendLine("    - proxy_rule_set: { match: $RepoRaw/Rule/Surge/DouYin/DouYin.list, value: 国内DNS, update_interval: 86400 }")
 [void]$ecfg.AppendLine("    - proxy_rule_set: { match: $RepoRaw/Rule/Surge/Direct/Direct.list, value: 国内DNS, update_interval: 86400 }")
 [void]$ecfg.AppendLine("    - proxy_rule_set: { match: $RepoRaw/Rule/Surge/China/China.list, value: 国内DNS, update_interval: 86400 }")
-[void]$ecfg.AppendLine("    - proxy_rule_set: { match: $RepoRaw/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain.list, value: 国内DNS, update_interval: 86400 }")
+[void]$ecfg.AppendLine("    - proxy_rule_set: { match: $RepoRaw/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain_Egern.yaml, value: 国内DNS, update_interval: 86400 }")
+[void]$ecfg.AppendLine("    - domain_suffix: { match: 'cn', value: 国内DNS }")
+[void]$ecfg.AppendLine("    - domain_suffix: { match: 'xn--fiqs8s', value: 国内DNS }")
 [void]$ecfg.AppendLine("    - domain_wildcard: { match: '*', value: 国外DNS }")
 [void]$ecfg.AppendLine('  hosts: { localhost: 127.0.0.1 }')
 [void]$ecfg.AppendLine('')
@@ -1200,9 +1222,13 @@ $ecfg = New-Object System.Text.StringBuilder
 [void]$ecfg.AppendLine('- { domain: { match: dns.google, policy: 节点选择 } }')
 [void]$ecfg.AppendLine('- { domain: { match: cloudflare-dns.com, policy: 节点选择 } }')
 foreach ($g in $ordered) {
-    $url  = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
+    $url  = if ($g.External) { $g.Members[0].Url } elseif ($g.Type -eq 'DOMAIN-SET') { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name)_Egern.yaml" } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
     $ePol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT' } else { $g.Policy }
     [void]$ecfg.AppendLine("- { rule_set: { match: $url, policy: $ePol } }")
+    if ($g.Name -eq 'ChinaMax_Domain') {
+        [void]$ecfg.AppendLine('- { domain_suffix: { match: cn, policy: 全球直连 } }')
+        [void]$ecfg.AppendLine('- { domain_suffix: { match: xn--fiqs8s, policy: 全球直连 } }')
+    }
 }
 [void]$ecfg.AppendLine('- { geoip: { match: CN, policy: DIRECT } }')
 [void]$ecfg.AppendLine('- { default: { policy: 漏网之鱼 } }')
