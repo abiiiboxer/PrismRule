@@ -1,15 +1,15 @@
 # NAME: AI
 # POLICY: 人工智能
-# UPDATED: 2026-12-23 15:57:13 UTC
-# DOMAIN: 185
+# UPDATED: 2026-12-25 03:01:29 UTC
+# DOMAIN: 184
 # DOMAIN-KEYWORD: 20
-# DOMAIN-SUFFIX: 402
+# DOMAIN-SUFFIX: 401
 # IP-ASN: 2
 # IP-CIDR: 5
 # IP-CIDR6: 2
 # PROCESS-NAME: 24
 # URL-REGEX: 1
-# TOTAL: 641
+# TOTAL: 639
 # SOURCE: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Claude/Claude.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Copilot/Copilot.list
@@ -189,7 +189,6 @@ DOMAIN,tempfile.aiquickdraw.com
 DOMAIN,tempfile.redpandaai.co
 DOMAIN,texttospeech.googleapis.com
 DOMAIN,texttospeech.mtls.googleapis.com
-DOMAIN,tokenhub-intl.tencentmaas.com
 DOMAIN,us-central1-speechifymobile.cloudfunctions.net
 DOMAIN,us-central1-texttospeech.googleapis.com
 DOMAIN,us-texttospeech.googleapis.com
@@ -259,7 +258,6 @@ DOMAIN-SUFFIX,chatbotclaude.com
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,chatgpt.livekit.cloud
 DOMAIN-SUFFIX,chatgpt.site
-DOMAIN-SUFFIX,chatterflycdn.com
 DOMAIN-SUFFIX,chutes.ai
 DOMAIN-SUFFIX,civitai.com
 DOMAIN-SUFFIX,clau.de
@@ -622,14 +620,14 @@ DOMAIN-KEYWORD,sentry
 DOMAIN-KEYWORD,sift
 DOMAIN-KEYWORD,siri
 DOMAIN-KEYWORD,wrtn
-PROCESS-NAME,antigravity
 PROCESS-NAME,Antigravity
+PROCESS-NAME,antigravity
 PROCESS-NAME,Antigravity.exe
 PROCESS-NAME,Augment
 PROCESS-NAME,augment
 PROCESS-NAME,Augment.exe
-PROCESS-NAME,chatgpt
 PROCESS-NAME,ChatGPT
+PROCESS-NAME,chatgpt
 PROCESS-NAME,ChatGPT.exe
 PROCESS-NAME,claude
 PROCESS-NAME,Claude

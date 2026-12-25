@@ -2,8 +2,8 @@
 
 - **策略组**：`全球直连`
 - **Behavior**：`domain`
-- **规则总数**：110426 条
-- **更新时间**：2026-12-23 00:28:52 UTC
+- **规则总数**：111175 条
+- **更新时间**：2026-12-25 03:01:29 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/ChinaMax_Domain/ChinaMax_Domain.yaml
 
 ## Clash / Mihomo 配置
@@ -25,7 +25,7 @@ rules:
 
 | 类型 | 数量 |
 |---|---:|
-| DOMAIN | 271 |
-| DOMAIN-SUFFIX | 110155 |
-| **TOTAL** | **110426** |
+| DOMAIN | 272 |
+| DOMAIN-SUFFIX | 110903 |
+| **TOTAL** | **111175** |
 

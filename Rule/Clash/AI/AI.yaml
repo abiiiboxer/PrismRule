@@ -1,15 +1,15 @@
 # NAME: AI
 # POLICY: 人工智能
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 15:57:13 UTC
-# DOMAIN: 185
+# UPDATED: 2026-12-25 03:01:29 UTC
+# DOMAIN: 184
 # DOMAIN-KEYWORD: 20
-# DOMAIN-SUFFIX: 402
+# DOMAIN-SUFFIX: 401
 # IP-ASN: 2
 # IP-CIDR: 5
 # IP-CIDR6: 2
 # PROCESS-NAME: 24
-# TOTAL: 640
+# TOTAL: 638
 payload:
   - DOMAIN,7h1s_rul35et_i5_mad3_by_5ukk4w-ruleset.skk.moe
   - DOMAIN,ai-gateway.vercel.sh
@@ -185,7 +185,6 @@ payload:
   - DOMAIN,tempfile.redpandaai.co
   - DOMAIN,texttospeech.googleapis.com
   - DOMAIN,texttospeech.mtls.googleapis.com
-  - DOMAIN,tokenhub-intl.tencentmaas.com
   - DOMAIN,us-central1-speechifymobile.cloudfunctions.net
   - DOMAIN,us-central1-texttospeech.googleapis.com
   - DOMAIN,us-texttospeech.googleapis.com
@@ -255,7 +254,6 @@ payload:
   - DOMAIN-SUFFIX,chatgpt.com
   - DOMAIN-SUFFIX,chatgpt.livekit.cloud
   - DOMAIN-SUFFIX,chatgpt.site
-  - DOMAIN-SUFFIX,chatterflycdn.com
   - DOMAIN-SUFFIX,chutes.ai
   - DOMAIN-SUFFIX,civitai.com
   - DOMAIN-SUFFIX,clau.de
@@ -618,14 +616,14 @@ payload:
   - DOMAIN-KEYWORD,sift
   - DOMAIN-KEYWORD,siri
   - DOMAIN-KEYWORD,wrtn
-  - PROCESS-NAME,antigravity
   - PROCESS-NAME,Antigravity
+  - PROCESS-NAME,antigravity
   - PROCESS-NAME,Antigravity.exe
   - PROCESS-NAME,Augment
   - PROCESS-NAME,augment
   - PROCESS-NAME,Augment.exe
-  - PROCESS-NAME,chatgpt
   - PROCESS-NAME,ChatGPT
+  - PROCESS-NAME,chatgpt
   - PROCESS-NAME,ChatGPT.exe
   - PROCESS-NAME,claude
   - PROCESS-NAME,Claude
