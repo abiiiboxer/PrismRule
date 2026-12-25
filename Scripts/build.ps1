@@ -784,20 +784,28 @@ if ($groups.ContainsKey('ASN.China')) {
             }
             if ($apnicCn.Count -gt 1000) {
                 $asnKept = New-Object System.Collections.Generic.List[object]
-                $asnStripped = 0
+                $asnDead = New-Object 'System.Collections.Generic.HashSet[int]'
                 foreach ($r in $asnGroup.Out) {
                     if ($asnManual -and $asnManual.Contains($r.Key)) { $asnKept.Add($r); continue }
                     if ($r.Type -eq 'IP-ASN' -and $r.Val -match '^\d+$') {
                         $num = [int]$r.Val
                         if (-not $trustedAsns.Contains($num) -and -not $apnicCn.Contains($num)) {
-                            $asnStripped++
+                            [void]$asnDead.Add($num)
                             continue
                         }
                     }
                     $asnKept.Add($r)
                 }
                 $asnGroup.Out = $asnKept
-                if ($asnStripped -gt 0) { Write-Host ("ASN.China APNIC filter stripped {0} retired/non-CN legacy ASNs." -f $asnStripped) }
+                $asnDeadFile = Join-Path $stateDir 'ASN.China.dead_cache.list'
+                if ($asnDead.Count -gt 0) {
+                    New-Item -ItemType Directory -Force $stateDir | Out-Null
+                    $aOut = @("# 自动识别为已失效/非 CN 的 ASN.China 历史 ASN 清单 (共 $($asnDead.Count) 条; 如需恢复请在 Custom/ASN.China.list 手动添加)") + @($asnDead | Sort-Object | ForEach-Object { "IP-ASN,$_" })
+                    [IO.File]::WriteAllText($asnDeadFile, ($aOut -join "`n") + "`n", $utf8)
+                    Write-Host ("ASN.China APNIC filter stripped {0} retired/non-CN legacy ASNs." -f $asnDead.Count)
+                } elseif (Test-Path $asnDeadFile) {
+                    Remove-Item $asnDeadFile -Force
+                }
             }
         }
     }
