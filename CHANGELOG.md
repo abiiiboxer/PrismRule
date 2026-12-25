@@ -2,6 +2,57 @@
 
 记录每次自动更新与手动增删的具体规则变动（北京时间 UTC+8，仅保留最近 60 次记录）。
 
+## 2026-12-25 11:30 (UTC+8)
+
+### ChinaMax_Domain (全球直连) [+0 / -46]
+
+- `- .072.xin`
+- `- .0743fd8231024.beer`
+- `- .12ef916d92d482fa.com`
+- `- .1606c348011042.beer`
+- `- .246b35da610272.beer`
+- `- .2facb31bb10272.beer`
+- `- .30583a8b910261.beer`
+- `- .3b1aj.info`
+- `- .55d32c2b010271.beer`
+- `- .5606968d01021.beer`
+- `- .564253a9b11042.beer`
+- `- .5eaf8fd6c1024.beer`
+- `- .5f28dfaae1016.beer`
+- `- .6000f6l4n8.com`
+- `- .63744c3e410292.beer`
+- `- .652ebb57a11021.beer`
+- `- .80c189b091016.beer`
+- `- .81zw.la`
+- `- .8eda52911f4518b6.com`
+- `- .97ce6cbd010292.beer`
+- `- .aa6f0397a3cf50d7.com`
+- `- .aatcmdvi.com`
+- `- .aduan.cc`
+- `- .af165fa2910261.beer`
+- `- .af4bfc60f11011.beer`
+- `- .afdvr.cc`
+- `- .afea4f9221023.beer`
+- `- .bird4d.com`
+- `- .ckvmrtfg.com`
+- `- .e7ba7566e10291.beer`
+- `- .ecac1cd921021.beer`
+- `- .efb6ff0d81022.beer`
+- `- .eksoi7mwa4fa27.com`
+- `- .gfnormal05as.com`
+- `- .gfnormal06af.com`
+- `- .gfnormal06ai.com`
+- `- .gfnormal06aj.com`
+- `- .gfnormal09ah.com`
+- `- .gfnormal09aj.com`
+- `- .gfvip02am.com`
+- `- .gfvip02ao.com`
+- `- .gfvip07ar.com`
+- `- .gfvip08aj.com`
+- `- .gneedu.com`
+- `- .mintix.store`
+- `- .mj365.club`
+
 ## 2026-12-25 11:25 (UTC+8)
 
 ### ChinaMax_Domain (全球直连) [+0 / -91]

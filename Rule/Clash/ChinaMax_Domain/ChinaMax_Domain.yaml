@@ -1,10 +1,10 @@
 # NAME: ChinaMax_Domain
 # POLICY: 全球直连
 # BEHAVIOR: domain
-# UPDATED: 2026-12-25 03:25:51 UTC
+# UPDATED: 2026-12-25 03:30:15 UTC
 # DOMAIN: 272
-# DOMAIN-SUFFIX: 110812
-# TOTAL: 111084
+# DOMAIN-SUFFIX: 110766
+# TOTAL: 111038
 payload:
   - +.0.zone
   - +.00.net
@@ -621,7 +621,6 @@ payload:
   - +.07177.com
   - +.0718.cc
   - +.0718qp.com
-  - +.072.xin
   - +.0722fc.com
   - +.0724c.com
   - +.0725.com
@@ -654,7 +653,6 @@ payload:
   - +.073img.com
   - +.073pic.com
   - +.07430743.com
-  - +.0743fd8231024.beer
   - +.0744114.com
   - +.0744tv.com
   - +.0746job.com
@@ -1490,7 +1488,6 @@ payload:
   - +.12988.net
   - +.129t.com
   - +.12dzx.com
-  - +.12ef916d92d482fa.com
   - +.12gang.com
   - +.12h5.com
   - +.12ha.com
@@ -1675,7 +1672,6 @@ payload:
   - +.15yl.com
   - +.15yunmall.com
   - +.160.com
-  - +.1606c348011042.beer
   - +.160dyf.com
   - +.160job.com
   - +.160yx.com
@@ -2777,7 +2773,6 @@ payload:
   - +.23zw.com
   - +.2424ph.com
   - +.246546.com
-  - +.246b35da610272.beer
   - +.246ys.com
   - +.248.com
   - +.248ker.com
@@ -2986,7 +2981,6 @@ payload:
   - +.2emai.com
   - +.2f.com
   - +.2fa.vip
-  - +.2facb31bb10272.beer
   - +.2gdt.com
   - +.2gei.com
   - +.2haha.com
@@ -3090,7 +3084,6 @@ payload:
   - +.301688.com
   - +.301mba.com
   - +.3023.com
-  - +.30583a8b910261.beer
   - +.306t.com
   - +.308.tv
   - +.3099.net
@@ -3824,7 +3817,6 @@ payload:
   - +.3aok.com
   - +.3apz.com
   - +.3avox.com
-  - +.3b1aj.info
   - +.3b1bm3f.shop
   - +.3b1fcl.info
   - +.3b2o.com
@@ -5527,7 +5519,6 @@ payload:
   - +.5599785.com
   - +.55b5f319e26f3e37.com
   - +.55bbs.com
-  - +.55d32c2b010271.beer
   - +.55dai.com
   - +.55doc.com
   - +.55duanzi.com
@@ -5556,7 +5547,6 @@ payload:
   - +.56.com
   - +.560.im
   - +.56015.com
-  - +.5606968d01021.beer
   - +.560e.com
   - +.560wf.com
   - +.5611.com
@@ -5567,7 +5557,6 @@ payload:
   - +.5629.com
   - +.56360.com
   - +.564.cc
-  - +.564253a9b11042.beer
   - +.5648.cc
   - +.56506666.com
   - +.5654.com
@@ -5865,7 +5854,6 @@ payload:
   - +.5dmail.net
   - +.5dplay.net
   - +.5ds.com
-  - +.5eaf8fd6c1024.beer
   - +.5earena.com
   - +.5earenacdn.com
   - +.5eplay.com
@@ -5873,7 +5861,6 @@ payload:
   - +.5er0.com
   - +.5etz.com
   - +.5ewin.com
-  - +.5f28dfaae1016.beer
   - +.5f36b4f39ba574b7.com
   - +.5f69826526db4f44.com
   - +.5fen.com
@@ -6043,7 +6030,6 @@ payload:
   - +.6-u.com
   - +.6.biz
   - +.600064.com
-  - +.6000f6l4n8.com
   - +.6000feet.com
   - +.600146.net
   - +.600200.com
@@ -6165,7 +6151,6 @@ payload:
   - +.634image.vip
   - +.6360.com
   - +.6373.com
-  - +.63744c3e410292.beer
   - +.637600.com
   - +.6383.com
   - +.6385844.com
@@ -6199,7 +6184,6 @@ payload:
   - +.6501111.com
   - +.65119.com
   - +.651700.com
-  - +.652ebb57a11021.beer
   - +.654320.com
   - +.6543210.com
   - +.654321wan.com
@@ -7126,7 +7110,6 @@ payload:
   - +.80982.org
   - +.80baicai.biz
   - +.80bi.com
-  - +.80c189b091016.beer
   - +.80cz.net
   - +.80data.net
   - +.80day.com
@@ -7198,7 +7181,6 @@ payload:
   - +.81xy.com
   - +.81zhongwenx.com
   - +.81zw.com
-  - +.81zw.la
   - +.8203app.com
   - +.8207hh.net
   - +.8207uu.net
@@ -7536,7 +7518,6 @@ payload:
   - +.8dus.com
   - +.8dwww.com
   - +.8e8z.com
-  - +.8eda52911f4518b6.com
   - +.8europe.com
   - +.8faa7.com
   - +.8fe.com
@@ -8175,7 +8156,6 @@ payload:
   - +.9797ly.com
   - +.97add.com
   - +.97bacdab676db530.com
-  - +.97ce6cbd010292.beer
   - +.97doc.com
   - +.97gg.net
   - +.97go.com
@@ -8609,7 +8589,6 @@ payload:
   - +.aa5d.com
   - +.aa65535.com
   - +.aa6666.com
-  - +.aa6f0397a3cf50d7.com
   - +.aa77kk.com
   - +.aaalawfirm.com
   - +.aaalogisticsgroup.com
@@ -8643,7 +8622,6 @@ payload:
   - +.aaspt.net
   - +.aastartups.com
   - +.aatccn.com
-  - +.aatcmdvi.com
   - +.aateda.com
   - +.aavisa.com
   - +.aaxinwen.net
@@ -9046,7 +9024,6 @@ payload:
   - +.adtianmai.com
   - +.adtime.com
   - +.adtmm.com
-  - +.aduan.cc
   - +.adubest.com
   - +.aduer.com
   - +.adunicorn.com
@@ -9138,11 +9115,9 @@ payload:
   - +.aestheticbutler.xyz
   - +.aevit.xyz
   - +.aexpec.com
-  - +.af165fa2910261.beer
   - +.af26a21252823cc6.com
   - +.af36.com
   - +.af360.com
-  - +.af4bfc60f11011.beer
   - +.afaisouth.com
   - +.afang.com
   - +.afanti100.com
@@ -9152,9 +9127,7 @@ payload:
   - +.afdian.com
   - +.afdian.net
   - +.afdiancdn.com
-  - +.afdvr.cc
   - +.afdvr.com
-  - +.afea4f9221023.beer
   - +.afeica.com
   - +.afengblog.com
   - +.afengsoft.com
@@ -14725,7 +14698,6 @@ payload:
   - +.biquzw.info
   - +.biqwo.com
   - +.bird.art
-  - +.bird4d.com
   - +.birdback.org
   - +.birdicloud.com
   - +.birdol.com
@@ -21492,7 +21464,6 @@ payload:
   - +.cksx.org
   - +.cktshare.com
   - +.ckuai.com
-  - +.ckvmrtfg.com
   - +.ckweax9zn5.com
   - +.ckxx.net
   - +.ckzcc.com
@@ -29543,7 +29514,6 @@ payload:
   - +.e6gps.com
   - +.e763.com
   - +.e7890.com
-  - +.e7ba7566e10291.beer
   - +.e7cc97fab56d13b6.com
   - +.e7cn.net
   - +.e7e6.net
@@ -29833,7 +29803,6 @@ payload:
   - +.ec07yxgd11.com
   - +.ec3s.com
   - +.ec8j.com
-  - +.ecac1cd921021.beer
   - +.ecadi.com
   - +.ecaidian.com
   - +.ecaihr.com
@@ -30222,7 +30191,6 @@ payload:
   - +.efasco.com
   - +.efashionchina.com
   - +.efashioncloud.com
-  - +.efb6ff0d81022.beer
   - +.efchina.org
   - +.efe.cc
   - +.efengqing.com
@@ -30424,7 +30392,6 @@ payload:
   - +.ekingair.com
   - +.ekingtopwood.com
   - +.eks0451.com
-  - +.eksoi7mwa4fa27.com
   - +.ekuaibao.com
   - +.ekumao.com
   - +.ekumb.com
@@ -35819,14 +35786,10 @@ payload:
   - +.gfnormal05ap.com
   - +.gfnormal05aq.com
   - +.gfnormal05ar.com
-  - +.gfnormal05as.com
   - +.gfnormal06aa.com
   - +.gfnormal06ab.com
   - +.gfnormal06ac.com
-  - +.gfnormal06af.com
   - +.gfnormal06ag.com
-  - +.gfnormal06ai.com
-  - +.gfnormal06aj.com
   - +.gfnormal06as.com
   - +.gfnormal06at.com
   - +.gfnormal07ab.com
@@ -35845,9 +35808,7 @@ payload:
   - +.gfnormal09ab.com
   - +.gfnormal09af.com
   - +.gfnormal09ag.com
-  - +.gfnormal09ah.com
   - +.gfnormal09ai.com
-  - +.gfnormal09aj.com
   - +.gfnormal09aq.com
   - +.gfnormal09ar.com
   - +.gforward.org
@@ -35877,8 +35838,6 @@ payload:
   - +.gfvip02ad.com
   - +.gfvip02af.com
   - +.gfvip02aj.com
-  - +.gfvip02am.com
-  - +.gfvip02ao.com
   - +.gfvip02at.com
   - +.gfvip03ab.com
   - +.gfvip03ac.com
@@ -35921,7 +35880,6 @@ payload:
   - +.gfvip07al.com
   - +.gfvip07an.com
   - +.gfvip07ap.com
-  - +.gfvip07ar.com
   - +.gfvip07at.com
   - +.gfvip08aa.com
   - +.gfvip08ab.com
@@ -35929,7 +35887,6 @@ payload:
   - +.gfvip08ad.com
   - +.gfvip08ag.com
   - +.gfvip08ai.com
-  - +.gfvip08aj.com
   - +.gfvip08ak.com
   - +.gfvip08al.com
   - +.gfvip08am.com
@@ -36646,7 +36603,6 @@ payload:
   - +.gneec5.com
   - +.gneec7.com
   - +.gneeccloud.com
-  - +.gneedu.com
   - +.gneens.com
   - +.gnehr.com
   - +.gnete.com
@@ -63373,7 +63329,6 @@ payload:
   - +.mintake.com
   - +.mintaylor.com
   - +.mintimate.cc
-  - +.mintix.store
   - +.mintmuse.com
   - +.mintrust.com
   - +.mints-id.com
@@ -63520,7 +63475,6 @@ payload:
   - +.mizone.cc
   - +.mizuda.com
   - +.mj110.net
-  - +.mj365.club
   - +.mj365.vip
   - +.mj567.com
   - +.mj85.com
