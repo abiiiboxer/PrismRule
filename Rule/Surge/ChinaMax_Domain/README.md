@@ -1,14 +1,14 @@
 # ChinaMax_Domain
 
 - **策略组**：`全球直连`
-- **规则总数**：111038 条
-- **更新时间**：2026-12-25 03:30:15 UTC
+- **规则总数**：111034 条
+- **更新时间**：2026-12-25 03:42:24 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain.list
 
 ## Surge 配置
 
 ```ini
-DOMAIN-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain.list,全球直连,"update-interval=86400"
+DOMAIN-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/ChinaMax_Domain/ChinaMax_Domain.list,全球直连,update-interval=86400
 ```
 
 ## 规则统计
@@ -16,8 +16,8 @@ DOMAIN-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/C
 | 类型 | 数量 |
 |---|---:|
 | DOMAIN | 272 |
-| DOMAIN-SUFFIX | 110766 |
-| **TOTAL** | **111038** |
+| DOMAIN-SUFFIX | 110762 |
+| **TOTAL** | **111034** |
 
 ## 来源列表
 

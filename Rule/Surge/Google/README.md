@@ -2,13 +2,13 @@
 
 - **策略组**：`谷歌服务`
 - **规则总数**：847 条
-- **更新时间**：2026-12-25 00:14:51 UTC
+- **更新时间**：2026-12-25 03:42:24 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list
 
 ## Surge 配置
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list,谷歌服务,"update-interval=86400"
+RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Google/Google.list,谷歌服务,update-interval=86400
 ```
 
 ## 规则统计

@@ -2,13 +2,13 @@
 
 - **策略组**：`全球直连`
 - **规则总数**：7033 条
-- **更新时间**：2026-12-25 00:14:51 UTC
+- **更新时间**：2026-12-25 03:42:24 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/China/China.list
 
 ## Surge 配置
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/China/China.list,全球直连,extended-matching,"update-interval=86400"
+RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/China/China.list,全球直连,extended-matching,update-interval=86400
 ```
 
 ## 规则统计

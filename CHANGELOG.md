@@ -2,6 +2,15 @@
 
 记录每次自动更新与手动增删的具体规则变动（北京时间 UTC+8，仅保留最近 60 次记录）。
 
+## 2026-12-25 11:42 (UTC+8)
+
+### ChinaMax_Domain (全球直连) [+0 / -4]
+
+- `- .ae7b5112dd1be127.com`
+- `- .gfnormal05ag.com`
+- `- .gfnormal06aa.com`
+- `- .gfnormal06ac.com`
+
 ## 2026-12-25 11:30 (UTC+8)
 
 ### ChinaMax_Domain (全球直连) [+0 / -46]

@@ -2,13 +2,13 @@
 
 - **策略组**：`油管视频`
 - **规则总数**：195 条
-- **更新时间**：2026-12-23 14:49:30 UTC
+- **更新时间**：2026-12-25 03:42:24 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/YouTube/YouTube.list
 
 ## Surge 配置
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/YouTube/YouTube.list,油管视频,"update-interval=86400"
+RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/YouTube/YouTube.list,油管视频,update-interval=86400
 ```
 
 ## 规则统计
