@@ -85,6 +85,7 @@ for ($i = 0; $i -lt $lines.Count; $i++) {
         $file = [Uri]::UnescapeDataString($seg[-1])
         $name = [IO.Path]::GetFileNameWithoutExtension($file)
         if ($seg[0] -eq 'Loyalsoldier' -and $name -eq 'direct') { $name = 'ChinaMax_Domain' }
+        if (($seg[0] -eq 'Kwisma' -and $name -eq 'CN_ASN') -or ($seg[0] -eq 'budaobu' -and $name -eq 'cn_asn')) { $name = 'ASN.China' }
         $pol  = $m.Groups['policy'].Value
         $canon = if ($policyAlias.ContainsKey($pol)) { $policyAlias[$pol] } else { $pol }
         $e = [pscustomobject]@{
@@ -734,6 +735,70 @@ if ($groups.ContainsKey('ChinaMax_Domain')) {
             }
             $cmGroup.Out = $cmKept
             if ($cmStripped -gt 0) { Write-Host ("ChinaMax_Domain DNS filter stripped {0} NXDOMAIN domains (cache size={1})." -f $cmStripped, $deadSet.Count) }
+        }
+    }
+}
+
+# ---------------------------------------------------------------- 5.8 ASN.China 规范化(移除 no-resolve) + APNIC 官方注册表剔除旧源失效 ASN
+if ($groups.ContainsKey('ASN.China')) {
+    $asnGroup  = $groups['ASN.China']
+    $asnManual = if ($manualKeyMap.ContainsKey('ASN.China')) { $manualKeyMap['ASN.China'] } else { $null }
+
+    # 统一移除 IP-ASN 规则中的 no-resolve 与行尾注释, 保证域名请求能正常解析并命中 ASN.China
+    foreach ($r in $asnGroup.Out) {
+        if ($asnManual -and $asnManual.Contains($r.Key)) { continue }
+        if ($r.Type -eq 'IP-ASN' -and $r.Val -match '^\d+$') {
+            $r.Text = "IP-ASN,$($r.Val)"
+        }
+    }
+
+    # 合并多源时, 对仅存在于旧静态源 (如 VirgilClyne) 且不在活跃源 (Kwisma / budaobu) 中的 ASN, 用 APNIC 官方 CN 分配表校验并剔除已失效/回收 ASN
+    $liveAsnMembers = @($asnGroup.Members | Where-Object { $_.Owner -in 'Kwisma', 'budaobu' })
+    if ($liveAsnMembers.Count -gt 0 -and $asnGroup.Members.Count -gt $liveAsnMembers.Count) {
+        $trustedAsns = New-Object 'System.Collections.Generic.HashSet[int]'
+        foreach ($lm in $liveAsnMembers) {
+            foreach ($r in $lm.Rules) {
+                if ($r.Type -eq 'IP-ASN' -and $r.Val -match '^\d+$') { [void]$trustedAsns.Add([int]$r.Val) }
+            }
+        }
+
+        $apnicFile = Join-Path $cache 'delegated-apnic-latest.txt'
+        $apnicOk   = $false
+        if (-not $NoDownload) {
+            try {
+                Invoke-WebRequest -Uri 'https://ftp.apnic.net/stats/apnic/delegated-apnic-latest' -OutFile $apnicFile -UseBasicParsing -TimeoutSec 30
+                if ((Test-Path $apnicFile) -and (Get-Item $apnicFile).Length -gt 102400) { $apnicOk = $true }
+            } catch {}
+        } elseif ((Test-Path $apnicFile) -and (Get-Item $apnicFile).Length -gt 102400) {
+            $apnicOk = $true
+        }
+
+        if ($apnicOk) {
+            $apnicCn = New-Object 'System.Collections.Generic.HashSet[int]'
+            foreach ($al in [IO.File]::ReadAllLines($apnicFile, $utf8)) {
+                $p = $al.Split('|')
+                if ($p.Count -ge 7 -and $p[1] -eq 'CN' -and $p[2] -eq 'asn' -and ($p[6] -in 'allocated', 'assigned')) {
+                    $st = [int]$p[3]; $cnt = [int]$p[4]
+                    for ($idx = 0; $idx -lt $cnt; $idx++) { [void]$apnicCn.Add($st + $idx) }
+                }
+            }
+            if ($apnicCn.Count -gt 1000) {
+                $asnKept = New-Object System.Collections.Generic.List[object]
+                $asnStripped = 0
+                foreach ($r in $asnGroup.Out) {
+                    if ($asnManual -and $asnManual.Contains($r.Key)) { $asnKept.Add($r); continue }
+                    if ($r.Type -eq 'IP-ASN' -and $r.Val -match '^\d+$') {
+                        $num = [int]$r.Val
+                        if (-not $trustedAsns.Contains($num) -and -not $apnicCn.Contains($num)) {
+                            $asnStripped++
+                            continue
+                        }
+                    }
+                    $asnKept.Add($r)
+                }
+                $asnGroup.Out = $asnKept
+                if ($asnStripped -gt 0) { Write-Host ("ASN.China APNIC filter stripped {0} retired/non-CN legacy ASNs." -f $asnStripped) }
+            }
         }
     }
 }
@@ -1394,8 +1459,7 @@ $lcfg = New-Object System.Text.StringBuilder
 foreach ($g in $ordered) {
     $url  = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
     $lPol = if ($g.Policy -eq 'REJECT-NO-DROP') { 'REJECT-DROP' } else { $g.Policy }
-    $extra = if ($g.Name -eq 'ASN.China') { ',no-resolve' } else { '' }
-    [void]$lcfg.AppendLine("$url, policy=$lPol, tag=$($g.Name), enabled=true$extra")
+    [void]$lcfg.AppendLine("$url, policy=$lPol, tag=$($g.Name), enabled=true")
 }
 [void]$lcfg.AppendLine('')
 [void]$lcfg.AppendLine('[Rule]')
