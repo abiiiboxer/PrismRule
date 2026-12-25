@@ -155,6 +155,7 @@ RULE-SET,https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/maste
 RULE-SET,https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/PrivateTracker/PrivateTracker.list,PT下载,"update-interval=86400"
 RULE-SET,https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/rule/Surge/Direct/Direct.list,全球直连,"update-interval=86400"
 DOMAIN-SET,https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/ChinaMax/ChinaMax_Domain.list,全球直连,"update-interval=86400"
+DOMAIN-SET,https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt,全球直连,"update-interval=86400"
 RULE-SET,https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list,DIRECT,"update-interval=86400"
 GEOIP,CN,DIRECT
 FINAL,漏网之鱼,dns-failed

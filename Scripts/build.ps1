@@ -84,6 +84,7 @@ for ($i = 0; $i -lt $lines.Count; $i++) {
         $seg  = ([Uri]$url).AbsolutePath.Trim('/').Split('/')
         $file = [Uri]::UnescapeDataString($seg[-1])
         $name = [IO.Path]::GetFileNameWithoutExtension($file)
+        if ($seg[0] -eq 'Loyalsoldier' -and $name -eq 'direct') { $name = 'ChinaMax_Domain' }
         $pol  = $m.Groups['policy'].Value
         $canon = if ($policyAlias.ContainsKey($pol)) { $policyAlias[$pol] } else { $pol }
         $e = [pscustomobject]@{
@@ -644,6 +645,96 @@ if ($groups.ContainsKey('AI')) {
         }
         $aiGroup.Out = $kept2
         if ($strippedCount -gt 0) { Write-Host ("AI GeoIP-CN DoH filter stripped {0} domestic domains (cache size={1})." -f $strippedCount, $cnDetected.Count) }
+    }
+}
+
+# ---------------------------------------------------------------- 5.7 ChinaMax_Domain 独有旧域名 DNS 存活筛选 (仅检测非 Loyalsoldier 差集, 双 DoH 确认 NXDOMAIN 后写入持久缓存)
+if ($groups.ContainsKey('ChinaMax_Domain')) {
+    $cmGroup  = $groups['ChinaMax_Domain']
+    $cmManual = if ($manualKeyMap.ContainsKey('ChinaMax_Domain')) { $manualKeyMap['ChinaMax_Domain'] } else { $null }
+    $loyalMembers = @($cmGroup.Members | Where-Object { $_.Owner -eq 'Loyalsoldier' })
+
+    if ($loyalMembers.Count -gt 0 -and $cmGroup.Members.Count -gt $loyalMembers.Count) {
+        $trustedDoms = New-Object 'System.Collections.Generic.HashSet[string]'
+        foreach ($lm in $loyalMembers) {
+            foreach ($r in $lm.Rules) {
+                if ($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') { [void]$trustedDoms.Add($r.Val) }
+            }
+        }
+
+        $deadCacheFile = Join-Path $stateDir 'ChinaMax_Domain.dead_cache.list'
+        $deadSet       = New-Object 'System.Collections.Generic.HashSet[string]'
+        if (Test-Path $deadCacheFile) {
+            foreach ($dl in [IO.File]::ReadAllLines($deadCacheFile, $utf8)) {
+                $dt = ($dl -replace '\s*#.*$', '').Trim().ToLower()
+                if ($dt) { [void]$deadSet.Add($dt) }
+            }
+        }
+
+        $deadCacheChanged = $false
+        if ($cmManual) {
+            foreach ($r in $cmGroup.Out) {
+                if ($cmManual.Contains($r.Key) -and ($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and $deadSet.Remove($r.Val)) {
+                    $deadCacheChanged = $true
+                }
+            }
+        }
+
+        if (-not $NoDownload -and $PSVersionTable.PSVersion.Major -ge 7) {
+            $candDoms = New-Object 'System.Collections.Generic.HashSet[string]'
+            foreach ($r in $cmGroup.Out) {
+                if ($cmManual -and $cmManual.Contains($r.Key)) { continue }
+                if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and ($r.Val -match '\.') -and -not $trustedDoms.Contains($r.Val) -and -not $deadSet.Contains($r.Val)) {
+                    [void]$candDoms.Add($r.Val)
+                }
+            }
+
+            if ($candDoms.Count -gt 0) {
+                Write-Host ("ChinaMax_Domain DNS liveness check: probing {0} legacy-only domains..." -f $candDoms.Count)
+                $newDead = @($candDoms) | ForEach-Object -Parallel {
+                    $dom = $_
+                    $nxCount = 0
+                    foreach ($ep in @(
+                        "https://dns.alidns.com/resolve?name=$dom&type=NS",
+                        "https://doh.pub/resolve?name=$dom&type=NS"
+                    )) {
+                        try {
+                            $resp = Invoke-RestMethod -Uri $ep -TimeoutSec 6
+                            if ($resp.Status -eq 3) { $nxCount++ }
+                            else { return }
+                        } catch { return }
+                    }
+                    if ($nxCount -eq 2) { return $dom }
+                } -ThrottleLimit 24
+
+                foreach ($d in $newDead) {
+                    if ($d -and $deadSet.Add($d)) { $deadCacheChanged = $true }
+                }
+            }
+        }
+
+        if ($deadCacheChanged) {
+            New-Item -ItemType Directory -Force $stateDir | Out-Null
+            if ($deadSet.Count -gt 0) {
+                $dOut = @('# 自动识别为 NXDOMAIN 的 ChinaMax_Domain 历史失效域名缓存 (如需恢复请在 Custom/ChinaMax_Domain.list 手动添加)') + @($deadSet | Sort-Object)
+                [IO.File]::WriteAllText($deadCacheFile, ($dOut -join "`n") + "`n", $utf8)
+            } elseif (Test-Path $deadCacheFile) { Remove-Item $deadCacheFile -Force }
+        }
+
+        if ($deadSet.Count -gt 0) {
+            $cmKept = New-Object System.Collections.Generic.List[object]
+            $cmStripped = 0
+            foreach ($r in $cmGroup.Out) {
+                if ($cmManual -and $cmManual.Contains($r.Key)) { $cmKept.Add($r); continue }
+                if (($r.Type -in 'DOMAIN', 'DOMAIN-SUFFIX') -and -not $trustedDoms.Contains($r.Val) -and $deadSet.Contains($r.Val)) {
+                    $cmStripped++
+                    continue
+                }
+                $cmKept.Add($r)
+            }
+            $cmGroup.Out = $cmKept
+            if ($cmStripped -gt 0) { Write-Host ("ChinaMax_Domain DNS filter stripped {0} NXDOMAIN domains (cache size={1})." -f $cmStripped, $deadSet.Count) }
+        }
     }
 }
 
