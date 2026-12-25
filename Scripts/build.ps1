@@ -929,7 +929,7 @@ foreach ($g in $ordered) {
     [void]$rm.AppendLine("- **Raw 链接**：$rawUrl`n")
     [void]$rm.AppendLine("## Surge 配置`n")
     [void]$rm.AppendLine('```ini')
-    [void]$rm.AppendLine("$($g.Type),$rawUrl,$($g.Policy)$opt,`"update-interval=86400`"")
+    [void]$rm.AppendLine("$($g.Type),$rawUrl,$($g.Policy)$opt,update-interval=86400")
     [void]$rm.AppendLine('```')
     [void]$rm.AppendLine('')
     [void]$rm.AppendLine("## 规则统计`n")
@@ -1320,7 +1320,7 @@ $cfg = New-Object System.Text.StringBuilder
 foreach ($g in $ordered) {
     $url = if ($g.External) { $g.Members[0].Url } else { "$RepoRaw/Rule/Surge/$($g.Name)/$($g.Name).list" }
     $opt = if ($g.Opts) { ",$($g.Opts)" } else { '' }
-    [void]$cfg.AppendLine("$($g.Type),$url,$($g.Policy)$opt,`"update-interval=86400`"")
+    [void]$cfg.AppendLine("$($g.Type),$url,$($g.Policy)$opt,update-interval=86400")
 }
 foreach ($c in $tailComments) { [void]$cfg.AppendLine($c) }
 foreach ($t in $tailRules)    { [void]$cfg.AppendLine($t) }
