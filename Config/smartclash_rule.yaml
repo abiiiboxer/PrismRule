@@ -26,7 +26,7 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   cache-algorithm: arc
-  default-nameserver: [223.5.5.5, 119.29.29.29, 182.254.116.116]
+  default-nameserver: [223.5.5.5, 119.29.29.29, 182.254.116.116, 114.114.114.114]
   nameserver: ['https://cloudflare-dns.com/dns-query#节点选择', 'https://dns.google/dns-query#节点选择']
   proxy-server-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
   direct-nameserver: ['https://dns.alidns.com/dns-query', 'https://doh.pub/dns-query']
@@ -45,7 +45,7 @@ proxy-providers:
 
 proxy-groups:
   - { name: 节点选择, type: select, proxies: [自动选择, DIRECT], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png }
-  - { name: 自动选择, type: smart, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, lazy: true, uselightgbm: true, collectdata: false, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }
+  - { name: 自动选择, type: smart, use: [机场订阅], url: 'http://www.gstatic.com/generate_204', interval: 300, lazy: false, uselightgbm: true, collectdata: false, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png }
   - { name: PT下载, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Download.png }
   - { name: Usenet, type: select, proxies: [节点选择, 全球直连], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Qure.png }
   - { name: 人工智能, type: select, proxies: [节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/ChatGPT.png }
@@ -61,7 +61,7 @@ proxy-groups:
   - { name: 测速软件, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Speedtest.png }
   - { name: 数字游戏, type: select, proxies: [全球直连, 节点选择, 自动选择], use: [机场订阅], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png }
   - { name: 全球直连, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Direct.png }
-  - { name: 全球拦截, type: select, proxies: [DIRECT, REJECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }
+  - { name: 全球拦截, type: select, proxies: [REJECT, DIRECT], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png }
   - { name: 漏网之鱼, type: select, proxies: [节点选择, 全球直连, 自动选择], icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png }
 
 rule-providers:

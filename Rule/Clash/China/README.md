@@ -2,8 +2,8 @@
 
 - **策略组**：`全球直连`
 - **Behavior**：`classical`
-- **规则总数**：6987 条
-- **更新时间**：2026-12-23 00:28:52 UTC
+- **规则总数**：6991 条
+- **更新时间**：2026-12-25 00:14:51 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/China/China.yaml
 
 ## Clash / Mihomo 配置
@@ -27,12 +27,12 @@ rules:
 |---|---:|
 | DOMAIN | 135 |
 | DOMAIN-KEYWORD | 237 |
-| DOMAIN-SUFFIX | 6292 |
+| DOMAIN-SUFFIX | 6296 |
 | IP-ASN | 1 |
 | IP-CIDR | 217 |
 | IP-CIDR6 | 93 |
 | PROCESS-NAME | 12 |
-| **TOTAL** | **6987** |
+| **TOTAL** | **6991** |
 
 > 已自动过滤 Clash/Mihomo rule-provider 不支持的 Surge 专属规则（USER-AGENT / URL-REGEX / 复合 OR）共 **42** 条。
 

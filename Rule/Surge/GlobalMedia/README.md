@@ -1,8 +1,8 @@
 # GlobalMedia
 
 - **策略组**：`环球影视`
-- **规则总数**：2615 条
-- **更新时间**：2026-12-23 14:49:30 UTC
+- **规则总数**：2621 条
+- **更新时间**：2026-12-25 00:14:51 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/GlobalMedia/GlobalMedia.list
 
 ## Surge 配置
@@ -15,7 +15,7 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Glo
 
 | 类型 | 数量 |
 |---|---:|
-| DOMAIN | 74 |
+| DOMAIN | 80 |
 | DOMAIN-KEYWORD | 13 |
 | DOMAIN-SUFFIX | 872 |
 | DOMAIN-WILDCARD | 6 |
@@ -24,7 +24,7 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Glo
 | PROCESS-NAME | 11 |
 | URL-REGEX | 2 |
 | USER-AGENT | 23 |
-| **TOTAL** | **2615** |
+| **TOTAL** | **2621** |
 
 ## 来源列表
 
@@ -59,4 +59,4 @@ RULE-SET,https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Surge/Glo
 - [AmazonPrimeVideo](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/AmazonPrimeVideo/AmazonPrimeVideo.list)
 - [Amazon](https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Amazon/Amazon.list)
 
-> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **573** 条规则。
+> 另外从参考库（MultiClientProxyCore / SynlenceRule）补充了 **579** 条规则。

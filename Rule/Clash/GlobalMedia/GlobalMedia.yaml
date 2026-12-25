@@ -1,15 +1,15 @@
 # NAME: GlobalMedia
 # POLICY: 环球影视
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 14:49:30 UTC
-# DOMAIN: 74
+# UPDATED: 2026-12-25 00:14:51 UTC
+# DOMAIN: 80
 # DOMAIN-KEYWORD: 13
 # DOMAIN-SUFFIX: 872
 # DOMAIN-WILDCARD: 6
 # IP-CIDR: 1415
 # IP-CIDR6: 199
 # PROCESS-NAME: 11
-# TOTAL: 2590
+# TOTAL: 2596
 payload:
   - DOMAIN,analytics.plex.tv
   - DOMAIN,aod-dash-uk-live.akamaized.net
@@ -48,6 +48,9 @@ payload:
   - DOMAIN,h-netflix.online-metrix.net
   - DOMAIN,hls-amt.itunes.apple.com
   - DOMAIN,hls.itunes.apple.com
+  - DOMAIN,images-eu.ssl-images-amazon.com
+  - DOMAIN,images-fe.ssl-images-amazon.com
+  - DOMAIN,images-na.ssl-images-amazon.com
   - DOMAIN,images.plex.tv
   - DOMAIN,kktv-theater.kk.stream
   - DOMAIN,kpck4q-launches.appsflyersdk.com
@@ -55,15 +58,18 @@ payload:
   - DOMAIN,live-mediashield-ava-hulustream-com.akamaized.net
   - DOMAIN,metadata.provider.plex.tv
   - DOMAIN,mix.dahh.vip
+  - DOMAIN,msh.amazon.co.uk
   - DOMAIN,mytvsuperlimited.hb.omtrdc.net
   - DOMAIN,mytvsuperlimited.sc.omtrdc.net
   - DOMAIN,netflix.com.edgesuite.net
   - DOMAIN,np-edge.itunes.apple.com
   - DOMAIN,out053a3bejgh7t0phqa0csou.litix.io
   - DOMAIN,play-edge.itunes.apple.com
+  - DOMAIN,prod.service.minerva.devices.a2z.com
   - DOMAIN,rfc.uhdnow.com
   - DOMAIN,scrobbles.plex.tv
   - DOMAIN,sdk.iad-01.braze.com
+  - DOMAIN,static.siege-amazon.com
   - DOMAIN,staticasiafox.akamaized.net
   - DOMAIN,theater-kktv.cdn.hinet.net
   - DOMAIN,tmdb-image-prod.b-cdn.net

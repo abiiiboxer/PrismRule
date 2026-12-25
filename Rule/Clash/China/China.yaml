@@ -1,15 +1,15 @@
 # NAME: China
 # POLICY: 全球直连
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 00:28:52 UTC
+# UPDATED: 2026-12-25 00:14:51 UTC
 # DOMAIN: 135
 # DOMAIN-KEYWORD: 237
-# DOMAIN-SUFFIX: 6292
+# DOMAIN-SUFFIX: 6296
 # IP-ASN: 1
 # IP-CIDR: 217
 # IP-CIDR6: 93
 # PROCESS-NAME: 12
-# TOTAL: 6987
+# TOTAL: 6991
 payload:
   - DOMAIN,00713915daab0be43def5c338c02c80b.dlied1.cdntips.net
   - DOMAIN,0gr4uqmtt8y41hcjsgrzdrc31.ourdvsss.com
@@ -268,6 +268,7 @@ payload:
   - DOMAIN-SUFFIX,911dns.cn
   - DOMAIN-SUFFIX,911dns.com.cn
   - DOMAIN-SUFFIX,91facts.com
+  - DOMAIN-SUFFIX,91q.com
   - DOMAIN-SUFFIX,95095.com
   - DOMAIN-SUFFIX,95306.cn
   - DOMAIN-SUFFIX,95572.com
@@ -4218,6 +4219,7 @@ payload:
   - DOMAIN-SUFFIX,shjr-tencentclb.work
   - DOMAIN-SUFFIX,shlsyb.com
   - DOMAIN-SUFFIX,shoppingads.cn
+  - DOMAIN-SUFFIX,showstart.com
   - DOMAIN-SUFFIX,shuame.com
   - DOMAIN-SUFFIX,shujuapi.com
   - DOMAIN-SUFFIX,shunwei.cn
@@ -4405,6 +4407,7 @@ payload:
   - DOMAIN-SUFFIX,tadsim.net
   - DOMAIN-SUFFIX,taeapp.com
   - DOMAIN-SUFFIX,taihe.com
+  - DOMAIN-SUFFIX,taihemusic.cn
   - DOMAIN-SUFFIX,tailuosi.cn
   - DOMAIN-SUFFIX,tairos.ac.cn
   - DOMAIN-SUFFIX,tairos.cc
@@ -5089,6 +5092,7 @@ payload:
   - DOMAIN-SUFFIX,tggypn.com
   - DOMAIN-SUFFIX,tgovcloud.com
   - DOMAIN-SUFFIX,tgtianshanga.com
+  - DOMAIN-SUFFIX,th-music.com
   - DOMAIN-SUFFIX,th-tencentclb.cloud
   - DOMAIN-SUFFIX,th-tencentclb.com
   - DOMAIN-SUFFIX,th-tencentclb.net

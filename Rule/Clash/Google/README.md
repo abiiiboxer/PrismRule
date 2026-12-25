@@ -2,8 +2,8 @@
 
 - **策略组**：`谷歌服务`
 - **Behavior**：`classical`
-- **规则总数**：838 条
-- **更新时间**：2026-12-23 14:49:30 UTC
+- **规则总数**：843 条
+- **更新时间**：2026-12-25 00:14:51 UTC
 - **Raw 链接**：https://raw.githubusercontent.com/conbbyn/PrismRule/main/Rule/Clash/Google/Google.yaml
 
 ## Clash / Mihomo 配置
@@ -27,10 +27,10 @@ rules:
 |---|---:|
 | DOMAIN | 28 |
 | DOMAIN-KEYWORD | 8 |
-| DOMAIN-SUFFIX | 766 |
+| DOMAIN-SUFFIX | 771 |
 | IP-CIDR | 28 |
 | PROCESS-NAME | 8 |
-| **TOTAL** | **838** |
+| **TOTAL** | **843** |
 
 > 已自动过滤 Clash/Mihomo rule-provider 不支持的 Surge 专属规则（USER-AGENT / URL-REGEX / 复合 OR）共 **4** 条。
 

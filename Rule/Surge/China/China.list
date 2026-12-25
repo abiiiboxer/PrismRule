@@ -1,16 +1,16 @@
 # NAME: China
 # POLICY: 全球直连
-# UPDATED: 2026-12-23 00:28:52 UTC
+# UPDATED: 2026-12-25 00:14:51 UTC
 # DOMAIN: 135
 # DOMAIN-KEYWORD: 237
-# DOMAIN-SUFFIX: 6292
+# DOMAIN-SUFFIX: 6296
 # IP-ASN: 1
 # IP-CIDR: 217
 # IP-CIDR6: 93
 # PROCESS-NAME: 12
 # URL-REGEX: 1
 # USER-AGENT: 41
-# TOTAL: 7029
+# TOTAL: 7033
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Game/TencentLoLMobile/TencentLoLMobile.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/Game/GameDownloadCN/GameDownloadCN.list
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/12306/12306.list
@@ -302,6 +302,7 @@ DOMAIN-SUFFIX,91.com
 DOMAIN-SUFFIX,911dns.cn
 DOMAIN-SUFFIX,911dns.com.cn
 DOMAIN-SUFFIX,91facts.com
+DOMAIN-SUFFIX,91q.com
 DOMAIN-SUFFIX,95095.com
 DOMAIN-SUFFIX,95306.cn
 DOMAIN-SUFFIX,95572.com
@@ -4252,6 +4253,7 @@ DOMAIN-SUFFIX,shjr-tencentclb.net
 DOMAIN-SUFFIX,shjr-tencentclb.work
 DOMAIN-SUFFIX,shlsyb.com
 DOMAIN-SUFFIX,shoppingads.cn
+DOMAIN-SUFFIX,showstart.com
 DOMAIN-SUFFIX,shuame.com
 DOMAIN-SUFFIX,shujuapi.com
 DOMAIN-SUFFIX,shunwei.cn
@@ -4439,6 +4441,7 @@ DOMAIN-SUFFIX,tadsim.com
 DOMAIN-SUFFIX,tadsim.net
 DOMAIN-SUFFIX,taeapp.com
 DOMAIN-SUFFIX,taihe.com
+DOMAIN-SUFFIX,taihemusic.cn
 DOMAIN-SUFFIX,tailuosi.cn
 DOMAIN-SUFFIX,tairos.ac.cn
 DOMAIN-SUFFIX,tairos.cc
@@ -5123,6 +5126,7 @@ DOMAIN-SUFFIX,tgametalent.com
 DOMAIN-SUFFIX,tggypn.com
 DOMAIN-SUFFIX,tgovcloud.com
 DOMAIN-SUFFIX,tgtianshanga.com
+DOMAIN-SUFFIX,th-music.com
 DOMAIN-SUFFIX,th-tencentclb.cloud
 DOMAIN-SUFFIX,th-tencentclb.com
 DOMAIN-SUFFIX,th-tencentclb.net

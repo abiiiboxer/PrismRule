@@ -1,13 +1,13 @@
 # NAME: Google
 # POLICY: 谷歌服务
 # BEHAVIOR: classical
-# UPDATED: 2026-12-23 14:49:30 UTC
+# UPDATED: 2026-12-25 00:14:51 UTC
 # DOMAIN: 28
 # DOMAIN-KEYWORD: 8
-# DOMAIN-SUFFIX: 766
+# DOMAIN-SUFFIX: 771
 # IP-CIDR: 28
 # PROCESS-NAME: 8
-# TOTAL: 838
+# TOTAL: 843
 payload:
   - DOMAIN,alt1-mtalk.google.com
   - DOMAIN,alt1.mobile-gtalk.l.google.com
@@ -183,6 +183,7 @@ payload:
   - DOMAIN-SUFFIX,bumptop.org
   - DOMAIN-SUFFIX,bumptunes.com
   - DOMAIN-SUFFIX,c.gle
+  - DOMAIN-SUFFIX,calicolabs.com
   - DOMAIN-SUFFIX,campuslondon.com
   - DOMAIN-SUFFIX,capitalg.com
   - DOMAIN-SUFFIX,certificate-transparency.dev
@@ -295,6 +296,7 @@ payload:
   - DOMAIN-SUFFIX,getbumptop.com
   - DOMAIN-SUFFIX,getmdl.io
   - DOMAIN-SUFFIX,getoutline.org
+  - DOMAIN-SUFFIX,gfiber.com
   - DOMAIN-SUFFIX,ggoogle.com
   - DOMAIN-SUFFIX,gipscorp.com
   - DOMAIN-SUFFIX,gle
@@ -611,6 +613,7 @@ payload:
   - DOMAIN-SUFFIX,idx.dev
   - DOMAIN-SUFFIX,igoogle.com
   - DOMAIN-SUFFIX,impermium.com
+  - DOMAIN-SUFFIX,isomorphiclabs.com
   - DOMAIN-SUFFIX,itasoftware.com
   - DOMAIN-SUFFIX,j2objc.org
   - DOMAIN-SUFFIX,jibemobile.com
@@ -768,12 +771,14 @@ payload:
   - DOMAIN-SUFFIX,web.dev
   - DOMAIN-SUFFIX,webappfieldguide.com
   - DOMAIN-SUFFIX,webmproject.org
+  - DOMAIN-SUFFIX,webpass.net
   - DOMAIN-SUFFIX,webpkgcache.com
   - DOMAIN-SUFFIX,webrtc.org
   - DOMAIN-SUFFIX,weltweitwachsen.de
   - DOMAIN-SUFFIX,whatbrowser.org
   - DOMAIN-SUFFIX,whats.new
   - DOMAIN-SUFFIX,widevine.com
+  - DOMAIN-SUFFIX,wing.com
   - DOMAIN-SUFFIX,withgoogle.com
   - DOMAIN-SUFFIX,womenwill.com
   - DOMAIN-SUFFIX,womenwill.com.br

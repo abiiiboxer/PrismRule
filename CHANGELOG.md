@@ -2,6 +2,32 @@
 
 记录每次自动更新与手动增删的具体规则变动（北京时间 UTC+8，仅保留最近 60 次记录）。
 
+## 2026-12-25 08:14 (UTC+8)
+
+### GlobalMedia (环球影视) [+6 / -0]
+
+- `+ DOMAIN,images-eu.ssl-images-amazon.com`
+- `+ DOMAIN,images-fe.ssl-images-amazon.com`
+- `+ DOMAIN,images-na.ssl-images-amazon.com`
+- `+ DOMAIN,msh.amazon.co.uk`
+- `+ DOMAIN,prod.service.minerva.devices.a2z.com`
+- `+ DOMAIN,static.siege-amazon.com`
+
+### Google (谷歌服务) [+5 / -0]
+
+- `+ DOMAIN-SUFFIX,calicolabs.com`
+- `+ DOMAIN-SUFFIX,gfiber.com`
+- `+ DOMAIN-SUFFIX,isomorphiclabs.com`
+- `+ DOMAIN-SUFFIX,webpass.net`
+- `+ DOMAIN-SUFFIX,wing.com`
+
+### China (全球直连) [+4 / -0]
+
+- `+ DOMAIN-SUFFIX,91q.com`
+- `+ DOMAIN-SUFFIX,showstart.com`
+- `+ DOMAIN-SUFFIX,taihemusic.cn`
+- `+ DOMAIN-SUFFIX,th-music.com`
+
 ## 2026-12-23 23:57 (UTC+8)
 
 ### AI (人工智能) [+0 / -3]
