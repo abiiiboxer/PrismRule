@@ -1,8 +1,8 @@
 # 合并报告
 
-生成时间: 2026-12-25 03:01:29 UTC
+生成时间: 2026-12-25 03:25:51 UTC
 
-原规则集: 155 个 → 合并后: 23 个（全部 23 个均由本库托管并跟随上游自动更新）
+原规则集: 157 个 → 合并后: 23 个（全部 23 个均由本库托管并跟随上游自动更新）
 
 | 文件 | 策略 | 来源数 | 原规则 | 组内去重 | 参考库补充 | 剔除子服务 | 输出 |
 |---|---|---|---|---|---|---|---|
@@ -27,8 +27,8 @@
 | PrivateTracker (未合并) | PT下载 | 1 | 544 | 0 | +0 | -0 | **544** |
 | Direct (未合并) | 全球直连 | 1 | 120 | 0 | +0 | -0 | **120** |
 | China | 全球直连 | 34 | 3986 | 402 | +3449 | -0 | **7033** |
-| ChinaMax_Domain | 全球直连 | 2 | 218520 | 105535 | +0 | -0 | **111175** |
-| ASN.China (未合并) | DIRECT | 1 | 5076 | 0 | +0 | -0 | **5076** |
+| ChinaMax_Domain | 全球直连 | 2 | 218520 | 105535 | +0 | -0 | **111084** |
+| ASN.China | DIRECT | 3 | 15647 | 10123 | +0 | -0 | **5447** |
 
 ## 合并组成
 
@@ -44,6 +44,7 @@
 - **Game** (数字游戏): Steam, SteamCN, Game, Blizzard, Rockstar, PlayStation, Epic, WildRift, Supercell, EA, Garena, Gog, HoYoverse, Assassin'sCreed-Origins, NGA, GameDownload, Sony, Xbox
 - **China** (全球直连): TencentLoLMobile, GameDownloadCN, 12306, KugouKuwo, Alibaba_Domain, Baidu, BaiDuTieBa, iQIYI, LeTV, MOOMusic, NetEaseMusic, NetEase, TencentVideo, Tencent, Youku, WeTV, ABC, CCTV, DingTalk, Hupu, AliPay, DouBan, GaoDe, JingDong, MeiTuan, Sina, SMZDM, Weibo, BiliBili, WeChat, ChinaMedia, Pinduoduo, XiaoMi, ByteDance
 - **ChinaMax_Domain** (全球直连): ChinaMax_Domain, ChinaMax_Domain
+- **ASN.China** (DIRECT): ASN.China, ASN.China, ASN.China
 
 ## 从大厂合集中剔除的子服务规则
 

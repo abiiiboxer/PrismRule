@@ -2,6 +2,167 @@
 
 记录每次自动更新与手动增删的具体规则变动（北京时间 UTC+8，仅保留最近 60 次记录）。
 
+## 2026-12-25 11:25 (UTC+8)
+
+### ChinaMax_Domain (全球直连) [+0 / -91]
+
+- `- .05bf51fa911012.beer`
+- `- .05cc8c4cc1023.beer`
+- `- .073e5367a10292.beer`
+- `- .108addf0811012.beer`
+- `- .10de7e1f17f512b2.com`
+- `- .10ec4a74b10281.beer`
+- `- .122c3e52810272.beer`
+- `- .123juzi.com`
+- `- .13c283b0710281.beer`
+- `- .14776ac8e1022.beer`
+- `- .163.link`
+- `- .17083731a1019.beer`
+- `- .17293879b10261.beer`
+- `- .185c72b7d750569a.com`
+- `- .18db5cd8710292.beer`
+- `- .2559e5f081017.beer`
+- `- .4132c3c4011021.beer`
+- `- .4ccd82a0d11031.beer`
+- `- .4d64c7aff11031.beer`
+- `- .55d0548671023.beer`
+- `- .574e313cc10272.beer`
+- `- .60301c31eca86940.com`
+- `- .603966.com`
+- `- .632121d3c4f46e67.com`
+- `- .64ptd74095.com`
+- `- .65b01705c10261.beer`
+- `- .8100ab16d11021.beer`
+- `- .81ek.com`
+- `- .81rzqh.cfd`
+- `- .8254ce48211021.beer`
+- `- .8ee1834c110272.beer`
+- `- .8f72500e910271.beer`
+- `- .aa84c23fc4aa335a.com`
+- `- .aac3442de07869c0.com`
+- `- .abacaipu.com`
+- `- .abcxyzkk.xyz`
+- `- .ac6891953e265977.com`
+- `- .ae5de9f6f1021.beer`
+- `- .af8d4587126e00c0.com`
+- `- .afbd4a3905a4a9a5.com`
+- `- .afca6b82c11032.beer`
+- `- .bengfa.biz`
+- `- .bh8cg18i96.com`
+- `- .bkiije.com`
+- `- .e5a743f9511d287d.com`
+- `- .ebbf2f9101016.beer`
+- `- .ec4e54545d0e31fa.com`
+- `- .ee067e33bd637916.com`
+- `- .ee409d6370bfc826.com`
+- `- .ee6da7410adfd3aa.com`
+- *... 其余删除 41 条省略（完整记录见对应 Git Commit）*
+
+### ASN.China (DIRECT) [+5447 / -5076]
+
+- `+ IP-ASN,10111`
+- `+ IP-ASN,10206`
+- `+ IP-ASN,10212`
+- `+ IP-ASN,10981`
+- `+ IP-ASN,131137`
+- `+ IP-ASN,131285`
+- `+ IP-ASN,131325`
+- `+ IP-ASN,131482`
+- `+ IP-ASN,131483`
+- `+ IP-ASN,131484`
+- `+ IP-ASN,131486`
+- `+ IP-ASN,131489`
+- `+ IP-ASN,131490`
+- `+ IP-ASN,131495`
+- `+ IP-ASN,131497`
+- `+ IP-ASN,131503`
+- `+ IP-ASN,131506`
+- `+ IP-ASN,131511`
+- `+ IP-ASN,131512`
+- `+ IP-ASN,131516`
+- `+ IP-ASN,131519`
+- `+ IP-ASN,131521`
+- `+ IP-ASN,131522`
+- `+ IP-ASN,131524`
+- `+ IP-ASN,131525`
+- `+ IP-ASN,131526`
+- `+ IP-ASN,131535`
+- `+ IP-ASN,131536`
+- `+ IP-ASN,131539`
+- `+ IP-ASN,131541`
+- `+ IP-ASN,131542`
+- `+ IP-ASN,131544`
+- `+ IP-ASN,131558`
+- `+ IP-ASN,131562`
+- `+ IP-ASN,131565`
+- `+ IP-ASN,131567`
+- `+ IP-ASN,131568`
+- `+ IP-ASN,131574`
+- `+ IP-ASN,131577`
+- `+ IP-ASN,131578`
+- `+ IP-ASN,132019`
+- `+ IP-ASN,132147`
+- `+ IP-ASN,132153`
+- `+ IP-ASN,132203`
+- `+ IP-ASN,132225`
+- `+ IP-ASN,132437`
+- `+ IP-ASN,132479`
+- `+ IP-ASN,132510`
+- `+ IP-ASN,132525`
+- `+ IP-ASN,132536`
+- *... 其余新增 5397 条省略（完整记录见对应 Git Commit）*
+- `- IP-ASN,10111 // Zeofast Network （现上海吉实信息技术有限公司）`
+- `- IP-ASN,10206 // 中国联通 中卫云`
+- `- IP-ASN,10212 // 中国企业通讯`
+- `- IP-ASN,131137 // Inspur Software Group 有限公司`
+- `- IP-ASN,131171 // Everlife Networks`
+- `- IP-ASN,131285 // CHINATELECOM 湖北省 Shengji5G网络`
+- `- IP-ASN,131325 // 昆明`
+- `- IP-ASN,131477 // 上海华娟信息技术有限公司`
+- `- IP-ASN,131482 // 杭州 Aron Teconology 有限公司`
+- `- IP-ASN,131484 // Ubisoft 上海`
+- `- IP-ASN,131486 // 北京京东360度电子商务有限公司`
+- `- IP-ASN,131495 // 北京 nine cloud infinite 网络科技有限公司`
+- `- IP-ASN,131497 // 大众（中国）投资有限公司`
+- `- IP-ASN,131503 // 中国航空技术进出口总公司`
+- `- IP-ASN,131506 // 黑龙江广播电视网络有限公司`
+- `- IP-ASN,131512 // 北京 Xinchi Technology 有限公司`
+- `- IP-ASN,131519 // 海信`
+- `- IP-ASN,131521 // Haitong Securities 有限公司`
+- `- IP-ASN,131522 // 北京 Yovole 云计算Technology 有限公司`
+- `- IP-ASN,131524 // 上海普捷通讯科技有限公司`
+- `- IP-ASN,131525 // 南京 Tuniu Technology 有限公司.`
+- `- IP-ASN,131535 // 北京博盛拓网络科技有限公司`
+- `- IP-ASN,131536 // 上海 Great Wall Broadband Network Service 有限公司`
+- `- IP-ASN,131541 //`
+- `- IP-ASN,131542 //`
+- `- IP-ASN,131558 // Wal-mart (China) Investment 有限公司`
+- `- IP-ASN,131562 // APNIC 32位ASN Block`
+- `- IP-ASN,131567 // Fnetlink International 有限公司`
+- `- IP-ASN,131574 // 北京 Haiyu Technology 有限公司..`
+- `- IP-ASN,131577 // APNIC 32位ASN Block`
+- `- IP-ASN,131578 // 北京外国语大学`
+- `- IP-ASN,132019 // Earth 网络科技(上海) 有限公司`
+- `- IP-ASN,132147 // 蜀马路3号`
+- `- IP-ASN,132153 // 蜀马路3号`
+- `- IP-ASN,132203 // 科技中医大道腾讯大厦`
+- `- IP-ASN,132225 // 中国电信`
+- `- IP-ASN,132352 // meshlab.net – MEGATRANS`
+- `- IP-ASN,132437 // 安顺路10号`
+- `- IP-ASN,132510 // IDC山西中国移动通信公司`
+- `- IP-ASN,132525 // 黑龙江移动通信有限公司`
+- `- IP-ASN,132553 // 中国石油大学（华东）`
+- `- IP-ASN,132623 // Tsukeru Networks`
+- `- IP-ASN,132698 // 深圳 Balian 网络科技有限公司`
+- `- IP-ASN,132719 // 成都西维数码科技有限公司`
+- `- IP-ASN,132833 // 中国电信`
+- `- IP-ASN,132886 // 聊城大学`
+- `- IP-ASN,133111 // CERNET 内容分发网络（CCDN）`
+- `- IP-ASN,133118 // 中国联通IP网络`
+- `- IP-ASN,133119 // 中国联通IP网络`
+- `- IP-ASN,133194 // 连接集线器科技（上海）有限公司`
+- *... 其余删除 5026 条省略（完整记录见对应 Git Commit）*
+
 ## 2026-12-25 11:01 (UTC+8)
 
 ### AI (人工智能) [+0 / -2]

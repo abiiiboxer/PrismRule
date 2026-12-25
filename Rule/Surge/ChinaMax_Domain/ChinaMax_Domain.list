@@ -1,9 +1,9 @@
 # NAME: ChinaMax_Domain
 # POLICY: 全球直连
-# UPDATED: 2026-12-25 03:01:29 UTC
+# UPDATED: 2026-12-25 03:25:51 UTC
 # DOMAIN: 272
-# DOMAIN-SUFFIX: 110903
-# TOTAL: 111175
+# DOMAIN-SUFFIX: 110812
+# TOTAL: 111084
 # SOURCE: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/rule/Surge/ChinaMax/ChinaMax_Domain.list
 # SOURCE: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
 .0.zone
@@ -564,10 +564,8 @@
 .0597seo.com
 .0598777.com
 .0598yu.com
-.05bf51fa911012.beer
 .05bq.com
 .05by3k248.xin
-.05cc8c4cc1023.beer
 .05idc.com
 .05info.com
 .05ja1g16464.xin
@@ -653,7 +651,6 @@
 .073980.com
 .0739qq.com
 .0739tt.com
-.073e5367a10292.beer
 .073img.com
 .073pic.com
 .07430743.com
@@ -1144,7 +1141,6 @@
 .10666114.net
 .1073.com
 .1088hg41.com
-.108addf0811012.beer
 .108ai.com
 .108mir.com
 .108pk.com
@@ -1157,8 +1153,6 @@
 .109876543210.com
 .109ya.com
 .10bests.com
-.10de7e1f17f512b2.com
-.10ec4a74b10281.beer
 .10fang.com
 .10gjkj.com
 .10gt.com
@@ -1352,7 +1346,6 @@
 .122521.com
 .12272.vip
 .122bid.com
-.122c3e52810272.beer
 .122cn.net
 .122law.com
 .122w.net
@@ -1437,7 +1430,6 @@
 .123haiwai.com
 .123hao.com
 .123huaiyun.com
-.123juzi.com
 .123kanfang.com
 .123langlang.com
 .123meiyan.com
@@ -1597,7 +1589,6 @@
 .139y.com
 .139zhuti.com
 .13a.com
-.13c283b0710281.beer
 .13cr.com
 .13ejob.com
 .13freight.com
@@ -1618,7 +1609,6 @@
 .14498.com
 .1451cn.com
 .146368.com
-.14776ac8e1022.beer
 .148-law.com
 .148353.vip
 .148com.com
@@ -1700,7 +1690,6 @@
 .163.com
 .163.fm
 .163.gg
-.163.link
 .163.lu
 .163.net
 .163110.com
@@ -1837,7 +1826,6 @@
 .170.com
 .17025.org
 .170601.xyz
-.17083731a1019.beer
 .170hi.com
 .170mv.com
 .170tao.com
@@ -1860,7 +1848,6 @@
 .171tax.com
 .171win.net
 .17207.com
-.17293879b10261.beer
 .172haoka.vip
 .172l.com
 .172mix.com
@@ -2149,7 +2136,6 @@
 .18488.com
 .185185.com
 .1857qc.net
-.185c72b7d750569a.com
 .18665348887.com
 .186688.com
 .1873game.com
@@ -2192,7 +2178,6 @@
 .18art.art
 .18av.com
 .18daxue.com
-.18db5cd8710292.beer
 .18dx.com
 .18ebank.com
 .18fd54f1b1114.beer
@@ -2828,7 +2813,6 @@
 .254game.com
 .255616.com
 .25565.net
-.2559e5f081017.beer
 .256app.com
 .256cha.com
 .25752.com
@@ -4141,7 +4125,6 @@
 .41113.com
 .41188844.com
 .411au.com
-.4132c3c4011021.beer
 .413xkyd.com
 .416548ebbf96c1b9.com
 .417628.org
@@ -4350,11 +4333,9 @@
 .4b4d913d9b6506e9.com
 .4c43edd99cd8bb40.com
 .4c44.com
-.4ccd82a0d11031.beer
 .4cm.cc
 .4cnzz.com
 .4cun.com
-.4d64c7aff11031.beer
 .4dai.com
 .4db.com
 .4do71q84l1.com
@@ -5546,7 +5527,6 @@
 .5599785.com
 .55b5f319e26f3e37.com
 .55bbs.com
-.55d0548671023.beer
 .55d32c2b010271.beer
 .55dai.com
 .55doc.com
@@ -5659,7 +5639,6 @@
 .571xz.com
 .57273vy9x0.com
 .57357.vip
-.574e313cc10272.beer
 .576.com
 .57608.com
 .57648.com
@@ -6082,11 +6061,9 @@
 .601book.com
 .602.com
 .602img.com
-.60301c31eca86940.com
 .60353595.com
 .603603b.com
 .603603d.com
-.603966.com
 .603ee.com
 .6044faac164dbe06.com
 .605-zy.com
@@ -6179,7 +6156,6 @@
 .630book.com
 .630read.com
 .630zw.org
-.632121d3c4f46e67.com
 .63243.com
 .632news.com
 .6333.tv
@@ -6220,7 +6196,6 @@
 .64ma.com
 .64mv.com
 .64pay.com
-.64ptd74095.com
 .6501111.com
 .65119.com
 .651700.com
@@ -6240,7 +6215,6 @@
 .65875.com
 .659595.com
 .65993zubo26633.com
-.65b01705c10261.beer
 .65box.com
 .65ec0ea7f04562ad.com
 .65liuxue.com
@@ -7175,7 +7149,6 @@
 .80xg.com
 .80xs.la
 .80zw.info
-.8100ab16d11021.beer
 .810840.com
 .811sisp.com
 .81241g43cj.world
@@ -7213,7 +7186,6 @@
 .81art.com
 .81book.com
 .81comdns.com
-.81ek.com
 .81gfchina.com
 .81guofang.com
 .81hongshi.com
@@ -7222,7 +7194,6 @@
 .81lcd.com
 .81man.com
 .81pan.com
-.81rzqh.cfd
 .81tech.com
 .81xy.com
 .81zhongwenx.com
@@ -7237,7 +7208,6 @@
 .822644.com
 .8228.tv
 .82335966.com
-.8254ce48211021.beer
 .8264.com
 .82676666.com
 .82686677.com
@@ -7567,9 +7537,7 @@
 .8dwww.com
 .8e8z.com
 .8eda52911f4518b6.com
-.8ee1834c110272.beer
 .8europe.com
-.8f72500e910271.beer
 .8faa7.com
 .8fe.com
 .8ggq.com
@@ -8643,7 +8611,6 @@
 .aa6666.com
 .aa6f0397a3cf50d7.com
 .aa77kk.com
-.aa84c23fc4aa335a.com
 .aaalawfirm.com
 .aaalogisticsgroup.com
 .aaareplicawatch.com
@@ -8652,7 +8619,6 @@
 .aaayun.com
 .aabb.com
 .aabqn.com
-.aac3442de07869c0.com
 .aacoptics.com
 .aactp.net
 .aad5.com
@@ -8688,7 +8654,6 @@
 .ab126.com
 .ab365.com
 .abaa.cc
-.abacaipu.com
 .abachem.com
 .abackup.com
 .abaoge.com
@@ -8724,7 +8689,6 @@
 .abctime.com
 .abctougu.com
 .abcve.com
-.abcxyzkk.xyz
 .abcydia.com
 .abd007.com
 .abddn.com
@@ -8782,7 +8746,6 @@
 .ac.fun
 .ac268.com
 .ac57.com
-.ac6891953e265977.com
 .acabridge.net
 .acachina.com
 .academypublication.com
@@ -9130,7 +9093,6 @@
 .ae1234.com
 .ae256.com
 .ae3a6d6e09359c15.com
-.ae5de9f6f1021.beer
 .ae60.com
 .ae7b5112dd1be127.com
 .aebell.com
@@ -9181,14 +9143,11 @@
 .af36.com
 .af360.com
 .af4bfc60f11011.beer
-.af8d4587126e00c0.com
 .afaisouth.com
 .afang.com
 .afanti100.com
 .afarway.com
-.afbd4a3905a4a9a5.com
 .afca-asia.org
-.afca6b82c11032.beer
 .afcec.com
 .afdian.com
 .afdian.net
@@ -13926,7 +13885,6 @@
 .benfuip.com
 .bengbufan.com
 .bengden.com
-.bengfa.biz
 .benghuai.com
 .bengku.com
 .bengou.com
@@ -14233,7 +14191,6 @@
 .bh3.com
 .bh5.com
 .bh568.com
-.bh8cg18i96.com
 .bh8sel.com
 .bhabb.com
 .bhbd-alliance.org
@@ -15464,7 +15421,6 @@
 .bkd898.com
 .bkdou.com
 .bkeconomy.com
-.bkiije.com
 .bkill.com
 .bkill.net
 .bkjk-inc.com
@@ -29577,7 +29533,6 @@
 .e4e4c4415fd53198.com
 .e5413.com
 .e5865f69dee0.xyz
-.e5a743f9511d287d.com
 .e5hc.com
 .e5n.com
 .e600.com
@@ -29821,7 +29776,6 @@
 .ebaoquan.org
 .ebaotech.com
 .ebasset.com
-.ebbf2f9101016.beer
 .ebchina.com
 .ebchinaintl.com
 .ebchinatech.com
@@ -29878,7 +29832,6 @@
 .ec.com
 .ec07yxgd11.com
 .ec3s.com
-.ec4e54545d0e31fa.com
 .ec8j.com
 .ecac1cd921021.beer
 .ecadi.com
@@ -30200,13 +30153,9 @@
 .eduzs.net
 .edwiv.com
 .edxmy.cc
-.ee067e33bd637916.com
 .ee123.net
 .ee1234.com
-.ee409d6370bfc826.com
 .ee68.com
-.ee6da7410adfd3aa.com
-.ee702ec398aaecfd.com
 .ee99.net
 .eeban.com
 .eebbk.com
@@ -30703,7 +30652,6 @@
 .endurance-shinmaywa.com
 .enec.net
 .enelcn.com
-.energy-greenland.com
 .energy-root.com
 .energy-zj.com
 .energychina.press
@@ -35872,27 +35820,19 @@
 .gfnormal05aq.com
 .gfnormal05ar.com
 .gfnormal05as.com
-.gfnormal05at.com
 .gfnormal06aa.com
 .gfnormal06ab.com
 .gfnormal06ac.com
-.gfnormal06ad.com
-.gfnormal06ae.com
 .gfnormal06af.com
 .gfnormal06ag.com
-.gfnormal06ah.com
 .gfnormal06ai.com
 .gfnormal06aj.com
-.gfnormal06al.com
-.gfnormal06ao.com
-.gfnormal06ap.com
 .gfnormal06as.com
 .gfnormal06at.com
 .gfnormal07ab.com
 .gfnormal07ac.com
 .gfnormal07ah.com
 .gfnormal07ai.com
-.gfnormal07aj.com
 .gfnormal07al.com
 .gfnormal07ap.com
 .gfnormal07aq.com
@@ -35900,21 +35840,16 @@
 .gfnormal08aa.com
 .gfnormal08ad.com
 .gfnormal08ag.com
-.gfnormal08aj.com
-.gfnormal08al.com
 .gfnormal08as.com
 .gfnormal08at.com
 .gfnormal09ab.com
-.gfnormal09ad.com
 .gfnormal09af.com
 .gfnormal09ag.com
 .gfnormal09ah.com
 .gfnormal09ai.com
 .gfnormal09aj.com
-.gfnormal09ao.com
 .gfnormal09aq.com
 .gfnormal09ar.com
-.gfnormal09as.com
 .gforward.org
 .gfoxsoft.net
 .gfren.org
@@ -35940,12 +35875,10 @@
 .gfvip02aa.com
 .gfvip02ac.com
 .gfvip02ad.com
-.gfvip02ae.com
 .gfvip02af.com
 .gfvip02aj.com
 .gfvip02am.com
 .gfvip02ao.com
-.gfvip02ap.com
 .gfvip02at.com
 .gfvip03ab.com
 .gfvip03ac.com
@@ -35974,14 +35907,11 @@
 .gfvip05am.com
 .gfvip05an.com
 .gfvip05ar.com
-.gfvip05at.com
 .gfvip06ad.com
 .gfvip06ae.com
 .gfvip06ah.com
 .gfvip06aj.com
-.gfvip06ak.com
 .gfvip06aq.com
-.gfvip06ar.com
 .gfvip06as.com
 .gfvip06at.com
 .gfvip07ab.com
@@ -35991,7 +35921,6 @@
 .gfvip07al.com
 .gfvip07an.com
 .gfvip07ap.com
-.gfvip07aq.com
 .gfvip07ar.com
 .gfvip07at.com
 .gfvip08aa.com
@@ -36151,7 +36080,6 @@
 .ghoffice.com
 .ghost-him.com
 .ghost11.com
-.ghost32.net
 .ghost64.com
 .ghostchu.com
 .ghostoact.com
@@ -36163,7 +36091,6 @@
 .ghoxz.com
 .ghparking.com
 .ghpepower.com
-.ghproxy.cc
 .ghpym.com
 .ghrepower.com
 .ghrlib.com
@@ -36863,7 +36790,6 @@
 .goldenken.com
 .goldenladies.com
 .goldenname.com
-.goldennumis.store
 .goldenseaair.com
 .goldentec.com
 .goldenthroat.com
@@ -37109,7 +37035,6 @@
 .gosuncdn.net
 .gosuncn.com
 .gosunm.com
-.got001.com
 .gotechcn.com
 .gotechina.com
 .goten.com
@@ -37188,7 +37113,6 @@
 .gowinlease.com
 .gowlc.net
 .gowmo.com
-.goxytrbz.com
 .goyihu.com
 .goyoo.com
 .gozap.com
@@ -37267,7 +37191,6 @@
 .gqsoso.com
 .gqt168.com
 .gqyvyq.com
-.gqzewmsk8yma18.com
 .gr-hospital.com
 .gr3xuaov74khb.com
 .gra-moissanitesorg.com
@@ -63487,7 +63410,6 @@
 .miraclevision.com
 .miraclevision.net
 .miracomotor.com
-.mirahomes.shop
 .miraiemby.com
 .miravia.es
 .miredian.com
@@ -63510,7 +63432,6 @@
 .misrm.com
 .misrm.net
 .missevan.com
-.missfresh.net
 .misshachina.com
 .misshcl.com
 .missionhillschina.com
@@ -63600,7 +63521,6 @@
 .mizuda.com
 .mj110.net
 .mj365.club
-.mj365.site
 .mj365.vip
 .mj567.com
 .mj85.com
@@ -67794,7 +67714,6 @@
 .nxls.com
 .nxly766.com
 .nxmy.com
-.nxnba.com
 .nxnews.net
 .nxnmedia.com
 .nxnresearch.com
@@ -81057,7 +80976,6 @@
 .solepic.com
 .soletower.com
 .soliao.com
-.solidifyk.com
 .solidigm-asdf.com
 .solidigm-nvme.com
 .solidigm-zxcv.com
@@ -81256,7 +81174,6 @@
 .souha.net
 .souho.cc
 .souho.net
-.souiaico.com
 .souidc.com
 .souidc.org
 .soukecheng.net
@@ -85063,7 +84980,6 @@
 .telecomhr.com
 .telecomjs.com
 .telefen.com
-.telegramtoke.com
 .telehr.com
 .teleinfoo.com
 .telekoml.cfd
@@ -85095,7 +85011,6 @@
 .temox.com
 .temp.im
 .tempersyi.com
-.temyee.com
 .ten.design
 .tenag.com
 .tenant-zone-dev.com
@@ -85437,7 +85352,6 @@
 .terabuy.com
 .terapark.com
 .terapines.com
-.terebratulid.com
 .terencemusic.com
 .teridge.com
 .terminal.icu
@@ -85483,7 +85397,6 @@
 .tetrisone.com
 .tetuijiudian.com
 .tevachem.com
-.tewsiext.com
 .tex68.com
 .texasholdemcup.com
 .texasholdemcup.net
@@ -86090,7 +86003,6 @@
 .tiebaimg.com
 .tiebanzi.com
 .tiebaobei.com
-.tiedan2019.com
 .tiegu.com
 .tiejiang.org
 .tiejunmedia.com
@@ -86317,7 +86229,6 @@
 .tj-model.com
 .tj-un.com
 .tj0573.com
-.tj1-miui-bn-stage01.kscn
 .tj20.com
 .tj2022.com
 .tj316bxg.com
@@ -86595,7 +86506,6 @@
 .tm1949.com
 .tm401k.com
 .tm51.com
-.tm5ad.com
 .tmaill.com
 .tmall.com
 .tmall.hk
@@ -86818,7 +86728,6 @@
 .tonglingwulian.com
 .tongmengge.com
 .tongmengguo.com
-.tongniguoji.com
 .tongoiltools.com
 .tongpiao.com
 .tongquee.com
