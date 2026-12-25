@@ -1,7 +1,7 @@
 ﻿<#
   自动更新前的安全校验脚本 (不通过则以非 0 退出码中止, 阻止推送)
   1. 校验所有托管的 Surge / Clash 规则集均存在且非空
-  2. 校验与上次提交 (HEAD) 相比, 单个规则集条数未异常暴跌 (>30%)
+  2. 校验与上次提交 (HEAD) 相比, 单个规则集条数未异常暴跌 (>40%)
   3. 校验核心域名分流断言全部命中预期策略组
 #>
 $ErrorActionPreference = 'Stop'
@@ -36,7 +36,7 @@ foreach ($name in $expected) {
     if ($cCount -eq 0) { $errors.Add("Clash 规则集为空: $name") }
     if (-not ($cLines -contains 'payload:')) { $errors.Add("Clash YAML 缺少 payload: $name") }
 
-    # 与 HEAD 对比, 防止上游 404/故障导致规则暴跌超过 30%
+    # 与 HEAD 对比, 防止上游 404/故障导致规则暴跌超过 40%
     $oldEap = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     $prev = git -C $root show "HEAD:Rule/Surge/$name/$name.list" 2>$null
@@ -48,6 +48,20 @@ foreach ($name in $expected) {
             $errors.Add("规则集 $name 条数异常暴跌: $prevCount -> $sCount (跌幅超过 40%)")
         }
     }
+}
+
+# 1.5 专项防回归校验: ASN.China 不含 no-resolve; Egern 原生 DOMAIN-SET 存在且非空
+$asnPath = Join-Path $root 'Rule/Surge/ASN.China/ASN.China.list'
+if (Test-Path $asnPath) {
+    $asnNoRes = @([IO.File]::ReadAllLines($asnPath, $utf8) | Where-Object { $_ -and -not $_.StartsWith('#') -and $_ -match ',no-resolve\b' }).Count
+    if ($asnNoRes -gt 0) { $errors.Add("ASN.China 含 $asnNoRes 条带 no-resolve 的规则 (会导致域名请求跳过 ASN 匹配)") }
+}
+$egernCmPath = Join-Path $root 'Rule/Surge/ChinaMax_Domain/ChinaMax_Domain_Egern.yaml'
+if (-not (Test-Path $egernCmPath)) {
+    $errors.Add("缺少 Egern 原生规则集: $egernCmPath")
+} else {
+    $egernCount = @([IO.File]::ReadAllLines($egernCmPath, $utf8) | Where-Object { $_ -match '^\s*-\s+' }).Count
+    if ($egernCount -eq 0) { $errors.Add("Egern 原生规则集为空: ChinaMax_Domain_Egern.yaml") }
 }
 
 # 2. 核心域名分流断言

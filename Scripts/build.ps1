@@ -109,20 +109,20 @@ if (-not $NoDownload) {
     if ($PSVersionTable.PSVersion.Major -ge 7) {
         $failed = $entries | ForEach-Object -Parallel {
             $e = $_
-            for ($try = 1; $try -le 3; $try++) {
+            for ($try = 1; $try -le 5; $try++) {
                 try { Invoke-WebRequest -Uri $e.Url -OutFile $e.Cache -TimeoutSec 60; return }
                 catch {
-                    if ($try -eq 3) { return "下载失败: $($e.Url) $_" }
-                    Start-Sleep 3
+                    if ($try -eq 5) { return "下载失败: $($e.Url) $_" }
+                    Start-Sleep ($try * 3)
                 }
             }
-        } -ThrottleLimit 16
+        } -ThrottleLimit 8
         if ($failed) { throw ($failed -join "`n") }
     } else {
         foreach ($e in $entries) {
-            for ($try = 1; $try -le 3; $try++) {
+            for ($try = 1; $try -le 5; $try++) {
                 try { Invoke-WebRequest -Uri $e.Url -OutFile $e.Cache -UseBasicParsing -TimeoutSec 60; break }
-                catch { if ($try -eq 3) { throw "下载失败: $($e.Url) $_" }; Start-Sleep 3 }
+                catch { if ($try -eq 5) { throw "下载失败: $($e.Url) $_" }; Start-Sleep ($try * 3) }
             }
         }
     }
@@ -699,14 +699,21 @@ if ($groups.ContainsKey('ChinaMax_Domain')) {
                         "https://dns.alidns.com/resolve?name=$dom&type=NS",
                         "https://doh.pub/resolve?name=$dom&type=NS"
                     )) {
-                        try {
-                            $resp = Invoke-RestMethod -Uri $ep -TimeoutSec 6
-                            if ($resp.Status -eq 3) { $nxCount++ }
-                            else { return }
-                        } catch { return }
+                        $status = $null
+                        for ($try = 1; $try -le 2; $try++) {
+                            try {
+                                $resp = Invoke-RestMethod -Uri $ep -TimeoutSec 6
+                                $status = $resp.Status
+                                break
+                            } catch {
+                                if ($try -eq 1) { Start-Sleep -Milliseconds 300 }
+                            }
+                        }
+                        if ($status -eq 3) { $nxCount++ }
+                        else { return }
                     }
                     if ($nxCount -eq 2) { return $dom }
-                } -ThrottleLimit 24
+                } -ThrottleLimit 12
 
                 foreach ($d in $newDead) {
                     if ($d -and $deadSet.Add($d)) { $deadCacheChanged = $true }
